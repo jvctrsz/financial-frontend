@@ -57,11 +57,9 @@ export const PasswordInput = ({
           type="button"
           onClick={togglePasswordVisibility}
           disabled={disabled}
-          aria-label={
-            isPasswordVisible ? "Ocultar senha" : "Mostrar senha"
-          }
+          aria-label={isPasswordVisible ? "Ocultar senha" : "Mostrar senha"}
           aria-pressed={isPasswordVisible}
-          className="flex size-9 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-primary-soft hover:text-primary disabled:cursor-not-allowed disabled:text-placeholder"
+          className="flex size-9 items-center justify-center rounded-r-xl rounded-l-lg text-text-secondary transition-colors hover:bg-primary-soft hover:text-primary disabled:cursor-not-allowed disabled:text-placeholder"
         >
           {isPasswordVisible ? (
             <EyeSlashIcon className="size-5" aria-hidden="true" />
