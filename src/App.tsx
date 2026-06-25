@@ -1,9 +1,6 @@
-import { useState } from "react";
 import { Input, PasswordInput } from "./components/ui";
 
-function App() {
-  const [count, setCount] = useState(0);
-
+const App = () => {
   return (
     <>
       <Input
@@ -22,6 +19,6 @@ function App() {
       />
     </>
   );
-}
+};
 
 export default App;

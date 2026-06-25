@@ -1,6 +1,7 @@
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
 import { type ChangeEvent, useState } from "react";
 import { cn } from "../../utils/cn";
+import { Label } from "./Label";
 
 export interface PasswordInputProps {
   name: string;
@@ -30,13 +31,16 @@ export const PasswordInput = ({
   };
 
   return (
-    <div className={cn("flex flex-col gap-1.5", className)}>
-      {label && (
-        <label className="text-sm font-semibold text-app-text" htmlFor={name}>
-          {label}
-        </label>
-      )}
-      <div className="relative">
+    <div className={cn("flex flex-col", className)}>
+      {label && <Label htmlFor={name}>{label}</Label>}
+      <div
+        className={cn(
+          "flex w-full items-center rounded-xl border border-app-border bg-surface transition-colors focus-within:border-primary focus-within:shadow-focus-primary",
+          disabled && "bg-primary-soft text-text-secondary",
+          error &&
+            "border-danger focus-within:border-danger focus-within:shadow-focus-danger",
+        )}
+      >
         <input
           id={name}
           name={name}
@@ -47,10 +51,7 @@ export const PasswordInput = ({
           disabled={disabled}
           aria-invalid={!!error}
           aria-describedby={error ? `${name}-error` : undefined}
-          className={cn(
-            "w-full rounded-xl border border-app-border bg-surface px-4 py-3 pr-12 text-sm text-app-text outline-none transition-colors placeholder:text-placeholder focus:border-primary focus:shadow-focus-primary disabled:cursor-not-allowed disabled:bg-primary-soft disabled:text-text-secondary",
-            error && "border-danger focus:border-danger focus:shadow-focus-danger",
-          )}
+          className="w-full bg-transparent p-2 text-sm text-app-text outline-none placeholder:text-placeholder disabled:cursor-not-allowed disabled:text-text-secondary"
         />
         <button
           type="button"
@@ -60,7 +61,7 @@ export const PasswordInput = ({
             isPasswordVisible ? "Ocultar senha" : "Mostrar senha"
           }
           aria-pressed={isPasswordVisible}
-          className="absolute right-2 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-primary-soft hover:text-primary disabled:cursor-not-allowed disabled:text-placeholder"
+          className="flex size-9 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-primary-soft hover:text-primary disabled:cursor-not-allowed disabled:text-placeholder"
         >
           {isPasswordVisible ? (
             <EyeSlashIcon className="size-5" aria-hidden="true" />
@@ -71,7 +72,7 @@ export const PasswordInput = ({
       </div>
       {error && (
         <span id={`${name}-error`} className="text-xs font-medium text-danger">
-          {error}
+          {label ? `${label} ${error}` : error}
         </span>
       )}
     </div>
