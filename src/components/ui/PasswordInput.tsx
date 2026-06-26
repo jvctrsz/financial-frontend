@@ -1,17 +1,13 @@
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
-import { type ChangeEvent, useState } from "react";
+import { type InputHTMLAttributes, useState } from "react";
 import { cn } from "../../utils/cn";
 import { Label } from "./Label";
 
-export interface PasswordInputProps {
+export interface PasswordInputProps
+  extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
   name: string;
   label?: string;
-  value: string;
-  onChange: (event: ChangeEvent<HTMLInputElement>) => void;
-  placeholder?: string;
-  disabled?: boolean;
   error?: string;
-  className?: string;
 }
 
 export const PasswordInput = ({
@@ -23,6 +19,7 @@ export const PasswordInput = ({
   disabled,
   error,
   className,
+  ...inputProps
 }: PasswordInputProps) => {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
@@ -51,6 +48,7 @@ export const PasswordInput = ({
           disabled={disabled}
           aria-invalid={!!error}
           aria-describedby={error ? `${name}-error` : undefined}
+          {...inputProps}
           className="w-full bg-transparent p-2 text-sm text-app-text outline-none placeholder:text-placeholder disabled:cursor-not-allowed disabled:text-text-secondary"
         />
         <button
