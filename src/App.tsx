@@ -1,24 +1,8 @@
-import { Input, PasswordInput } from "./components/ui";
+import { RouterProvider } from "react-router-dom";
+import { router } from "@/routes/index.tsx";
 
 const App = () => {
-  return (
-    <div className="p-2">
-      <Input
-        name="teste"
-        label="Teste"
-        value="teste"
-        onChange={() => {}}
-        error="true"
-      />
-      <PasswordInput
-        name="teste"
-        label="Teste"
-        value="teste"
-        onChange={() => {}}
-        error="true"
-      />
-    </div>
-  );
+  return <RouterProvider router={router} />;
 };
 
 export default App;
