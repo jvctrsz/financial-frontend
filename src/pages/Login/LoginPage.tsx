@@ -1,24 +1,40 @@
 import { Form, Formik, type FormikHelpers } from "formik";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import LoginFields from "./LoginFields";
 import LoginSubmitButton from "./LoginSubmitButton";
-import { normalizeLoginPayload } from "./utils/functions";
 import { loginSchema } from "./utils/validation";
 import { type LoginFormValues } from "./utils/types";
 import { Panel } from "@/components/ui";
+import { login } from "@/api/auth";
+import { useSetAtom } from "jotai";
+import { accessTokenAtom, authStatusAtom } from "@/atoms/auth";
 
 const LoginPage = () => {
+  const navigate = useNavigate();
+  const setAccessToken = useSetAtom(accessTokenAtom);
+  const setAuthStatus = useSetAtom(authStatusAtom);
+
   const initialValues: LoginFormValues = {
     email: "",
     password: "",
   };
 
-  const handleSubmit = (
+  const handleSubmit = async (
     values: LoginFormValues,
     { setSubmitting }: FormikHelpers<LoginFormValues>,
   ) => {
-    console.log(normalizeLoginPayload(values));
-    setSubmitting(false);
+    try {
+      const { accessToken } = await login(values);
+      setAccessToken(accessToken);
+      setAuthStatus("authenticated");
+
+      navigate("/", { replace: true });
+    } catch (error) {
+      setAccessToken(null);
+      setAuthStatus("unauthenticated");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
