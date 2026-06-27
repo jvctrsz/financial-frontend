@@ -61,7 +61,7 @@ const LoginPage = () => {
               </Button>
               <p className="text-center text-sm text-text-secondary">
                 Não tem conta?{" "}
-                <Link to="/register" className="font-semibold text-primary">
+                <Link to="/registrar" className="font-semibold text-primary">
                   Criar conta
                 </Link>
               </p>
