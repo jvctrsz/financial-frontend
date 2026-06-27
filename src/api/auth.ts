@@ -18,9 +18,13 @@ export const login = async (payload: LoginFormValues) => {
   return data;
 };
 
-export const refreshToken = async () => {
-  const { data } = await axios.post(`${baseUrl}/auth/refresh`, undefined, {
-    withCredentials: true,
-  });
+export const refreshAccessToken = async () => {
+  const { data } = await axios.post<AccessToken>(
+    `${baseUrl}/auth/refresh`,
+    undefined,
+    {
+      withCredentials: true,
+    },
+  );
   return data;
 };
