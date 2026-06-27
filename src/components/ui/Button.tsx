@@ -9,8 +9,8 @@ export interface ButtonProps
 
 export const Button = ({
   children,
-  loading,
-  disabled,
+  loading = false,
+  disabled = false,
   className,
   type = "button",
   ...buttonProps
@@ -21,11 +21,12 @@ export const Button = ({
     <button
       type={type}
       disabled={isDisabled}
+      aria-busy={loading}
+      {...buttonProps}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-xl border-0 bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-light disabled:cursor-not-allowed disabled:bg-primary-light disabled:text-primary-soft",
+        "inline-flex items-center justify-center gap-2 rounded-xl border-0 bg-primary px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-light disabled:cursor-not-allowed disabled:bg-primary-light disabled:text-primary-soft",
         className,
       )}
-      {...buttonProps}
     >
       {loading ? "Carregando..." : children}
     </button>

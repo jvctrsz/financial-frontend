@@ -58,7 +58,6 @@ const RegisterPage = () => {
                 type="submit"
                 disabled={isSubmitting}
                 loading={isSubmitting}
-                className="w-full py-3 text-base"
               >
                 Entrar
               </Button>
