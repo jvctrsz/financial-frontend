@@ -2,7 +2,7 @@ import { refreshAccessToken } from "@/api/auth";
 import { accessTokenAtom, authStatusAtom } from "@/atoms/auth";
 import PageFallback from "@/components/ui/PageFallback";
 import { useAtom, useSetAtom } from "jotai";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 interface AuthBootstrapProps {
   children: ReactNode;
@@ -11,8 +11,12 @@ interface AuthBootstrapProps {
 const AuthBootstrap = ({ children }: AuthBootstrapProps) => {
   const [authStatus, setAuthStatus] = useAtom(authStatusAtom);
   const setAccessToken = useSetAtom(accessTokenAtom);
+  const hasBootstrapped = useRef(false);
 
   useEffect(() => {
+    if (hasBootstrapped.current) return;
+    hasBootstrapped.current = true;
+
     const bootstrap = async () => {
       try {
         const { accessToken } = await refreshAccessToken();
