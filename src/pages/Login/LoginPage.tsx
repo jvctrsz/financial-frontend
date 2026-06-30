@@ -8,6 +8,8 @@ import { login } from "@/api/auth";
 import { useSetAtom } from "jotai";
 import { accessTokenAtom, authStatusAtom } from "@/atoms/auth";
 import { AuthSidePage } from "@/components/domain";
+import treatGenericError from "@/utils/treatGenericError";
+import toast from "react-hot-toast";
 
 const LoginPage = () => {
   const navigate = useNavigate();
@@ -28,10 +30,12 @@ const LoginPage = () => {
       setAccessToken(accessToken);
       setAuthStatus("authenticated");
 
+      toast.success("Login realizado com sucesso.");
       navigate("/", { replace: true });
     } catch (error) {
       setAccessToken(null);
       setAuthStatus("unauthenticated");
+      treatGenericError(error);
     } finally {
       setSubmitting(false);
     }

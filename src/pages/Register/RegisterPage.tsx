@@ -9,6 +9,8 @@ import { useSetAtom } from "jotai";
 import { accessTokenAtom, authStatusAtom } from "@/atoms/auth";
 import { normalizeRegisterPayload } from "./utils/functions";
 import { AuthSidePage } from "@/components/domain";
+import treatGenericError from "@/utils/treatGenericError";
+import toast from "react-hot-toast";
 
 const RegisterPage = () => {
   const navigate = useNavigate();
@@ -31,10 +33,12 @@ const RegisterPage = () => {
       setAccessToken(accessToken);
       setAuthStatus("authenticated");
 
+      toast.success("Registro realizado com sucesso.");
       navigate("/", { replace: true });
     } catch (error) {
       setAccessToken(null);
       setAuthStatus("unauthenticated");
+      treatGenericError(error);
     } finally {
       setSubmitting(false);
     }
