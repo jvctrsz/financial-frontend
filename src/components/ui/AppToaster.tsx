@@ -1,7 +1,6 @@
 import {
   Toaster,
   resolveValue,
-  toast as hotToast,
   type Toast as HotToast,
   type ToastType,
 } from "react-hot-toast";
