@@ -5,16 +5,13 @@ import { loginSchema } from "./utils/validation";
 import { type LoginFormValues } from "./utils/types";
 import { Button, Panel } from "@/components/ui";
 import { login } from "@/api/auth";
-import { useSetAtom } from "jotai";
-import { accessTokenAtom, authStatusAtom } from "@/atoms/auth";
+import { authenticUser, unauthenticUser } from "@/atoms/auth";
 import { AuthSidePage } from "@/components/domain";
 import treatGenericError from "@/utils/treatGenericError";
 import toast from "react-hot-toast";
 
 const LoginPage = () => {
   const navigate = useNavigate();
-  const setAccessToken = useSetAtom(accessTokenAtom);
-  const setAuthStatus = useSetAtom(authStatusAtom);
 
   const initialValues: LoginFormValues = {
     email: "",
@@ -27,14 +24,12 @@ const LoginPage = () => {
   ) => {
     try {
       const { accessToken } = await login(values);
-      setAccessToken(accessToken);
-      setAuthStatus("authenticated");
+      authenticUser(accessToken);
 
       toast.success("Login realizado com sucesso.");
       navigate("/", { replace: true });
     } catch (error) {
-      setAccessToken(null);
-      setAuthStatus("unauthenticated");
+      unauthenticUser();
       treatGenericError(error);
     } finally {
       setSubmitting(false);

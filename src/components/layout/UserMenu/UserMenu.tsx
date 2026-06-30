@@ -6,9 +6,8 @@ import {
 import { ArrowRightStartOnRectangleIcon } from "@heroicons/react/24/solid";
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { logout } from "@/api/auth";
-import { accessTokenAtom, authStatusAtom } from "@/atoms/auth";
+import { unauthenticUser } from "@/atoms/auth";
 import treatGenericError from "@/utils/treatGenericError";
-import { useSetAtom } from "jotai";
 import { useNavigate } from "react-router-dom";
 import UserMenuItem from "./UserMenuItem";
 import { cn } from "@/utils/cn";
@@ -17,12 +16,9 @@ const USER_NAME = "Usuário";
 
 const UserMenu = () => {
   const navigate = useNavigate();
-  const setAccessToken = useSetAtom(accessTokenAtom);
-  const setAuthStatus = useSetAtom(authStatusAtom);
 
   const clearSession = () => {
-    setAccessToken(null);
-    setAuthStatus("unauthenticated");
+    unauthenticUser();
     navigate("/login", { replace: true });
   };
 

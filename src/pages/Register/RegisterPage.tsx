@@ -5,8 +5,7 @@ import { registerSchema } from "./utils/validation";
 import { type RegisterFormValues } from "./utils/types";
 import { Button, Panel } from "@/components/ui";
 import { register } from "@/api/auth";
-import { useSetAtom } from "jotai";
-import { accessTokenAtom, authStatusAtom } from "@/atoms/auth";
+import { authenticUser, unauthenticUser } from "@/atoms/auth";
 import { normalizeRegisterPayload } from "./utils/functions";
 import { AuthSidePage } from "@/components/domain";
 import treatGenericError from "@/utils/treatGenericError";
@@ -14,8 +13,6 @@ import toast from "react-hot-toast";
 
 const RegisterPage = () => {
   const navigate = useNavigate();
-  const setAccessToken = useSetAtom(accessTokenAtom);
-  const setAuthStatus = useSetAtom(authStatusAtom);
 
   const initialValues: RegisterFormValues = {
     name: "",
@@ -30,14 +27,12 @@ const RegisterPage = () => {
   ) => {
     try {
       const { accessToken } = await register(normalizeRegisterPayload(values));
-      setAccessToken(accessToken);
-      setAuthStatus("authenticated");
+      authenticUser(accessToken);
 
       toast.success("Registro realizado com sucesso.");
       navigate("/", { replace: true });
     } catch (error) {
-      setAccessToken(null);
-      setAuthStatus("unauthenticated");
+      unauthenticUser();
       treatGenericError(error);
     } finally {
       setSubmitting(false);
