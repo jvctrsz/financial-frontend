@@ -40,3 +40,9 @@ export const refreshAccessToken = async () => {
   );
   return data;
 };
+
+export const logout = async () => {
+  await axios.post(`${baseUrl}/auth/logout`, undefined, {
+    withCredentials: true,
+  });
+};
