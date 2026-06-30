@@ -1,4 +1,5 @@
 import AuthLayout from "@/layouts/AuthLayout";
+import AppLayout from "@/layouts/AppLayout";
 import { lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import ProtectedRoutes from "./components/ProtectedRoutes";
@@ -16,6 +17,11 @@ export const router = createBrowserRouter([
   },
   {
     element: <ProtectedRoutes />,
-    children: [{ path: "/", element: <></> }],
+    children: [
+      {
+        element: <AppLayout />,
+        children: [{ path: "/", element: <></> }],
+      },
+    ],
   },
 ]);
