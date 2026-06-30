@@ -1,0 +1,1 @@
+export { AuthSidePage } from "./AuthSidePage";

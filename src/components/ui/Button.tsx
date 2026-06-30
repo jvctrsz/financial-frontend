@@ -1,8 +1,7 @@
 import { type ButtonHTMLAttributes, type ReactNode } from "react";
 import { cn } from "@/utils/cn";
 
-export interface ButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
   loading?: boolean;
 }
