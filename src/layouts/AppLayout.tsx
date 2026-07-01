@@ -1,12 +1,19 @@
 import { Bars3Icon } from "@heroicons/react/24/outline";
 import { useState } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 import Sidebar from "@/components/layout/Sidebar/Sidebar";
 import UserMenu from "@/components/layout/UserMenu/UserMenu";
-import { Outlet } from "react-router-dom";
+
+const PAGE_TITLES: Record<string, string> = {
+  "/": "Inicio",
+  "/cartoes": "Cartões",
+};
 
 const AppLayout = () => {
+  const location = useLocation();
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const pageTitle = PAGE_TITLES[location.pathname] ?? "Zaimu";
 
   const openMobileSidebar = () => setIsMobileSidebarOpen(true);
   const closeMobileSidebar = () => setIsMobileSidebarOpen(false);
@@ -42,7 +49,9 @@ const AppLayout = () => {
             >
               <Bars3Icon className="size-5" />
             </button>
-            <h1 className="truncate text-lg font-bold md:text-2xl">Início</h1>
+            <h1 className="truncate text-lg font-bold md:text-2xl">
+              {pageTitle}
+            </h1>
           </div>
           <UserMenu />
         </header>
