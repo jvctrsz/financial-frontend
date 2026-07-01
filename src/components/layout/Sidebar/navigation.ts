@@ -1,4 +1,8 @@
-import { BanknotesIcon, HomeIcon } from "@heroicons/react/24/outline";
+import {
+  BanknotesIcon,
+  CreditCardIcon,
+  HomeIcon,
+} from "@heroicons/react/24/outline";
 import { type NavItem } from "./types";
 
 export const NAVIGATION: NavItem[] = [
@@ -11,5 +15,10 @@ export const NAVIGATION: NavItem[] = [
     label: "Transações",
     icon: BanknotesIcon,
     path: "/transactions",
+  },
+  {
+    label: "Cartões",
+    icon: CreditCardIcon,
+    path: "/cartoes",
   },
 ];
