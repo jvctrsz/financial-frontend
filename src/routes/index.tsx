@@ -3,24 +3,32 @@ import AppLayout from "@/layouts/AppLayout";
 import { lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import ProtectedRoutes from "./components/ProtectedRoutes";
+import { withSuspense } from "./withSuspense";
 
+const ErrorPage = lazy(() => import("@/pages/Error/ErrorPage"));
 const LoginPage = lazy(() => import("@/pages/Login/LoginPage"));
+const NotFoundPage = lazy(() => import("@/pages/NotFound/NotFoundPage"));
 const RegisterPage = lazy(() => import("@/pages/Register/RegisterPage"));
 
 export const router = createBrowserRouter([
   {
     element: <AuthLayout />,
+    errorElement: withSuspense(<ErrorPage />),
     children: [
-      { path: "/login", element: <LoginPage /> },
-      { path: "/registrar", element: <RegisterPage /> },
+      { path: "/login", element: withSuspense(<LoginPage />) },
+      { path: "/registrar", element: withSuspense(<RegisterPage />) },
     ],
   },
   {
     element: <ProtectedRoutes />,
+    errorElement: withSuspense(<ErrorPage />),
     children: [
       {
         element: <AppLayout />,
-        children: [{ path: "/", element: <></> }],
+        children: [
+          { path: "/", element: <></> },
+          { path: "*", element: withSuspense(<NotFoundPage />) },
+        ],
       },
     ],
   },
