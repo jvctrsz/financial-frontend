@@ -1,4 +1,7 @@
 export { AppToaster } from "./AppToaster";
+export { AutoModal } from "./AutoModal/AutoModal";
+export { AutoModalFormActions } from "./AutoModal/AutoModalFormActions";
+export { useAutoModal } from "./AutoModal/context";
 export { Button } from "./Button";
 export { Input } from "./Input";
 export { Label } from "./Label";
