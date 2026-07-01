@@ -3,12 +3,11 @@ import {
   ExclamationTriangleIcon,
   InformationCircleIcon,
   XCircleIcon,
-  XMarkIcon,
 } from "@heroicons/react/24/outline";
 import type { ElementType } from "react";
 import { cn } from "@/utils/cn";
 
-export type ToastVariant = "success" | "danger" | "warning" | "info";
+type ToastVariant = "success" | "danger" | "warning" | "info";
 
 export interface ToastProps {
   variant: ToastVariant;

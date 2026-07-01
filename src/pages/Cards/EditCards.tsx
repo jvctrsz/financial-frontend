@@ -1,0 +1,77 @@
+import { Form, Formik, type FormikHelpers } from "formik";
+import toast from "react-hot-toast";
+import { Button, useAutoModal } from "@/components/ui";
+import { updateCard } from "@/api/cards";
+import { type Card } from "@/types/api";
+import treatGenericError from "@/utils/treatGenericError";
+import CardFields from "./CardFields";
+import { normalizeCardPayload } from "./utils/functions";
+import { cardSchema } from "./utils/validation";
+import { type CardFormValues } from "./utils/types";
+
+interface EditCardsProps {
+  mutate: () => Promise<unknown>;
+}
+
+const EditCards = ({ mutate }: EditCardsProps) => {
+  const { data: card, hide } = useAutoModal<Card>();
+
+  const initialValues: CardFormValues = {
+    name: card?.name ?? "",
+    closingDay: card ? String(card.closingDay) : "",
+  };
+
+  const handleSubmit = async (
+    values: CardFormValues,
+    { setSubmitting }: FormikHelpers<CardFormValues>,
+  ) => {
+    if (!card) {
+      setSubmitting(false);
+      return;
+    }
+
+    try {
+      await updateCard(card.id, normalizeCardPayload(values));
+      toast.success("Cartão atualizado com sucesso.");
+      await mutate();
+      hide();
+    } catch (error) {
+      treatGenericError(error);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <Formik
+      initialValues={initialValues}
+      enableReinitialize
+      validationSchema={cardSchema}
+      onSubmit={handleSubmit}
+    >
+      {({ isSubmitting }) => (
+        <Form className="flex flex-col gap-5">
+          <CardFields />
+          <div className="flex justify-end gap-2">
+            <Button
+              type="button"
+              onClick={hide}
+              className="bg-app-bg text-app-text hover:bg-primary-soft"
+            >
+              Cancelar
+            </Button>
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              loading={isSubmitting}
+            >
+              Salvar
+            </Button>
+          </div>
+        </Form>
+      )}
+    </Formik>
+  );
+};
+
+export default EditCards;

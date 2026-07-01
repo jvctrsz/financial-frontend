@@ -4,7 +4,9 @@ import {
   type Toast as HotToast,
   type ToastType,
 } from "react-hot-toast";
-import { Toast, type ToastVariant } from "./Toast";
+import { Toast } from "./Toast";
+
+type ToastVariant = "success" | "danger" | "warning" | "info";
 
 interface AppToasterVariantConfig {
   variant: ToastVariant;
