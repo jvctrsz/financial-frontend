@@ -1,29 +1,37 @@
 import { type ButtonHTMLAttributes, type ReactNode } from "react";
+import {
+  COLOR_TYPE_STYLES,
+  type ColorType,
+} from "@/components/ui/theme/colorStyles";
 import { cn } from "@/utils/cn";
+import { Theme, type ThemeColors } from "@/utils/theme";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
+  color?: ThemeColors;
+  colorType?: ColorType;
   loading?: boolean;
 }
 
 export const Button = ({
   children,
+  color = Theme.config.color,
+  colorType = "primary",
   loading = false,
   disabled = false,
   className,
   type = "button",
   ...buttonProps
 }: ButtonProps) => {
-  const isDisabled = disabled || loading;
-
   return (
     <button
       type={type}
-      disabled={isDisabled}
+      disabled={disabled || loading}
       aria-busy={loading}
       {...buttonProps}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-xl border-0 bg-primary px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-light disabled:cursor-not-allowed disabled:bg-primary-light disabled:text-primary-soft",
+        "inline-flex items-center justify-center gap-2 rounded-xl border-0 px-5 p-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60",
+        COLOR_TYPE_STYLES[colorType][color],
         className,
       )}
     >
