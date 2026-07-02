@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
-import { AutoModal, Button } from "@/components/ui";
+import { AutoModal, Button, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { setDefaultCard } from "@/api/cards";
 import { useCards } from "@/hooks/useCards";
@@ -34,42 +34,24 @@ const CardsPage = () => {
   };
 
   return (
-    <>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-app-text">Cartões</h1>
-          <p className="text-sm text-app-text-secondary">
-            Gerencie os cartões usados nas faturas e transações de crédito.
-          </p>
-        </div>
+    <Panel
+      title="Cartões"
+      subtitle="Gerencie os cartões usados nas faturas e transações de crédito."
+      actions={
         <Button type="button" onClick={openAddCards}>
           <PlusIcon className="size-4" />
           Novo cartão
         </Button>
-      </div>
-
-      {isLoading && (
-        <div className="rounded-2xl border border-app-border bg-surface p-6 text-sm text-app-text-secondary shadow-card">
-          Carregando cartões...
-        </div>
-      )}
-
-      {error && (
-        <div className="rounded-2xl border border-danger-soft bg-surface p-6 text-sm text-danger shadow-card">
-          Não foi possível carregar os cartões.
-        </div>
-      )}
-
-      {!isLoading && !error && cards.length === 0 && (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-app-border bg-surface p-10 text-center shadow-card">
-          <p className="text-sm text-app-text-secondary">
-            Nenhum cartão cadastrado ainda.
-          </p>
-          <Button type="button" onClick={openAddCards}>
-            <PlusIcon className="size-4" />
-            Novo cartão
-          </Button>
-        </div>
+      }
+      isLoading={isLoading}
+      hasError={!!error}
+      wrapperClassName="max-w-none p-6 shadow-card"
+      className="flex flex-col gap-4"
+    >
+      {cards.length === 0 && (
+        <p className="text-sm text-app-text-secondary flex flex-col items-center gap-4 p-10 text-center">
+          Nenhum cartão cadastrado ainda.
+        </p>
       )}
 
       {cards.length > 0 && (
@@ -92,7 +74,7 @@ const CardsPage = () => {
       <AutoModal ref={editCardsRef}>
         <EditCards mutate={mutate} />
       </AutoModal>
-    </>
+    </Panel>
   );
 };
 
