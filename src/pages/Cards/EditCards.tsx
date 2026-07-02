@@ -60,7 +60,8 @@ const EditCards = ({ mutate }: EditCardsProps) => {
                 <Button
                   type="button"
                   onClick={hide}
-                  className="bg-app-bg text-app-text hover:bg-primary-soft"
+                  color="gray"
+                  colorType="secondary"
                 >
                   Cancelar
                 </Button>
