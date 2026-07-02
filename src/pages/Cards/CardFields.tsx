@@ -7,7 +7,7 @@ const CardFields = () => {
     useFormikContext<CardFormValues>();
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gapped">
       <Input
         name="name"
         label="Nome"

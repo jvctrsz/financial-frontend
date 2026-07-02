@@ -35,7 +35,7 @@ const CardsPage = () => {
 
   return (
     <>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="mb-6 flex flex-wrap items-center justify-between gapped">
         <div>
           <h1 className="text-2xl font-bold text-app-text">Cartões</h1>
           <p className="text-sm text-app-text-secondary">
@@ -61,11 +61,11 @@ const CardsPage = () => {
       )}
 
       {!isLoading && !error && cards.length === 0 && (
-        <div className="rounded-2xl border border-app-border bg-surface p-10 text-center shadow-card">
+        <div className="flex flex-col items-center rounded-2xl border border-app-border bg-surface p-10 text-center shadow-card gapped">
           <p className="text-sm text-app-text-secondary">
             Nenhum cartão cadastrado ainda.
           </p>
-          <Button type="button" onClick={openAddCards} className="mt-5">
+          <Button type="button" onClick={openAddCards}>
             <PlusIcon className="size-4" />
             Novo cartão
           </Button>
@@ -73,7 +73,7 @@ const CardsPage = () => {
       )}
 
       {cards.length > 0 && (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid md:grid-cols-2 xl:grid-cols-3 gapped">
           {cards.map((card) => (
             <CardRow
               key={card.id}

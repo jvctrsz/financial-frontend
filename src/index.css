@@ -1,2 +1,28 @@
 @config "../tailwind.config.js";
 @import "tailwindcss";
+
+@layer utilities {
+  .gapped {
+    @apply gap-2 sm:gap-4;
+  }
+
+  .gapped-sm {
+    @apply gap-1 sm:gap-2;
+  }
+
+  .padded {
+    @apply p-2 sm:p-4;
+  }
+
+  .padded-sm {
+    @apply p-1 sm:p-2;
+  }
+
+  .spaced {
+    @apply gap-2 p-2 sm:gap-4 sm:p-4;
+  }
+
+  .spaced-sm {
+    @apply gap-1 p-1 sm:gap-2 sm:p-2;
+  }
+}

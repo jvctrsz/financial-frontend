@@ -50,7 +50,7 @@ const EditCards = ({ mutate }: EditCardsProps) => {
       onSubmit={handleSubmit}
     >
       {({ isSubmitting }) => (
-        <Form className="flex flex-col gap-5">
+        <Form className="flex flex-col gapped">
           <CardFields />
           <div className="flex justify-end gap-2">
             <Button
