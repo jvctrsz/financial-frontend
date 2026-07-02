@@ -1,6 +1,13 @@
 @config "../tailwind.config.js";
 @import "tailwindcss";
 
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
 @layer utilities {
   .gapped {
     @apply gap-2 sm:gap-4;
