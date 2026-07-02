@@ -2,6 +2,13 @@ export default {
   theme: {
     extend: {
       colors: {
+        brown: {
+          50: "#FAF7F2",
+          100: "#F1E7D8",
+          200: "#E4D0B4",
+          600: "#8B5E34",
+          700: "#704728",
+        },
         primary: "#6C5CE7",
         "primary-light": "#A29BFE",
         "primary-soft": "#EFEBFC",
