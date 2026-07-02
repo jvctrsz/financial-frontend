@@ -31,7 +31,7 @@ export const Panel = ({
   return (
     <div
       className={cn(
-        "flex w-full max-w-sm flex-col gap-4 rounded-2xl border border-app-border p-4",
+        "flex w-full max-w-sm flex-col gap-4 rounded-2xl border border-app-border bg-surface p-4",
         wrapperClassName,
       )}
     >

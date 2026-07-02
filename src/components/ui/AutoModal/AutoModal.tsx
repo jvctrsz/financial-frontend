@@ -36,9 +36,7 @@ export const AutoModal = forwardRef<AutoModalRef, AutoModalProps>(
         <Dialog open={isOpen} onClose={hide} className="relative z-50">
           <div className="fixed inset-0 bg-app-text/45 backdrop-blur-sm" />
           <div className="fixed inset-0 flex items-center justify-center p-5">
-            <DialogPanel className="w-full max-w-md rounded-2xl bg-surface p-7 shadow-preview">
-              {children}
-            </DialogPanel>
+            <DialogPanel className="w-full max-w-md">{children}</DialogPanel>
           </div>
         </Dialog>
       </AutoModalContext.Provider>
