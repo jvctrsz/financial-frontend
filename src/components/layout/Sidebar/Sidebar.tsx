@@ -91,7 +91,7 @@ const Sidebar = ({
           </span>
           {collapsed && (
             <span className="pointer-events-none absolute left-full top-1/2 z-50 ml-3 hidden -translate-y-1/2 whitespace-nowrap rounded-lg bg-app-text px-2.5 py-1.5 text-xs font-medium text-white opacity-0 transition-opacity md:group-hover:block md:group-hover:opacity-100">
-              Tela de Login
+              Sair
             </span>
           )}
         </Link>
