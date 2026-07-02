@@ -1,6 +1,6 @@
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
-import { Button, useAutoModal } from "@/components/ui";
+import { Button, CloseButton, Panel, useAutoModal } from "@/components/ui";
 import { updateCard } from "@/api/cards";
 import { type Card } from "@/types/api";
 import treatGenericError from "@/utils/treatGenericError";
@@ -50,24 +50,32 @@ const EditCards = ({ mutate }: EditCardsProps) => {
       onSubmit={handleSubmit}
     >
       {({ isSubmitting }) => (
-        <Form className="flex flex-col gapped">
-          <CardFields />
-          <div className="flex justify-end gap-2">
-            <Button
-              type="button"
-              onClick={hide}
-              className="bg-app-bg text-app-text hover:bg-primary-soft"
-            >
-              Cancelar
-            </Button>
-            <Button
-              type="submit"
-              disabled={isSubmitting}
-              loading={isSubmitting}
-            >
-              Salvar
-            </Button>
-          </div>
+        <Form>
+          <Panel
+            title="Editar cartão"
+            actions={<CloseButton />}
+            wrapperClassName="max-w-md p-7 shadow-preview"
+            footer={
+              <div className="flex justify-end gap-2">
+                <Button
+                  type="button"
+                  onClick={hide}
+                  className="bg-app-bg text-app-text hover:bg-primary-soft"
+                >
+                  Cancelar
+                </Button>
+                <Button
+                  type="submit"
+                  disabled={isSubmitting}
+                  loading={isSubmitting}
+                >
+                  Salvar
+                </Button>
+              </div>
+            }
+          >
+            <CardFields />
+          </Panel>
         </Form>
       )}
     </Formik>
