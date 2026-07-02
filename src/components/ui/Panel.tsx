@@ -1,10 +1,16 @@
 import { cn } from "@/utils/cn";
 import type { ReactNode } from "react";
+import { ErrorState } from "./ErrorState";
+import { Loading } from "./Loading";
 
 export interface PanelProps {
   children?: ReactNode;
   title?: ReactNode;
   subtitle?: string;
+  actions?: ReactNode;
+  footer?: ReactNode;
+  isLoading?: boolean;
+  hasError?: boolean;
   wrapperClassName?: string;
   className?: string;
 }
@@ -13,23 +19,41 @@ export const Panel = ({
   children,
   subtitle,
   title,
+  actions,
+  footer,
+  isLoading,
+  hasError,
   className,
   wrapperClassName,
 }: PanelProps) => {
+  const hasHeader = title || subtitle || actions;
+
   return (
     <div
       className={cn(
-        "flex w-full max-w-sm flex-col gap-4 p-4 rounded-2xl border border-app-border",
+        "flex w-full max-w-sm flex-col gap-4 rounded-2xl border border-app-border p-4",
         wrapperClassName,
       )}
     >
-      <div className="flex flex-col">
-        <div className="flex items-center gap-3 text-2xl font-extrabold text-app-text">
-          {title}
+      {hasHeader && (
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-col">
+            {title && (
+              <div className="flex items-center gap-3 text-2xl font-extrabold text-app-text">
+                {title}
+              </div>
+            )}
+            {subtitle && (
+              <p className="text-sm text-text-secondary">{subtitle}</p>
+            )}
+          </div>
+          {actions && <div className="flex items-center gap-2">{actions}</div>}
         </div>
-        {subtitle && <p className="text-sm text-text-secondary">{subtitle}</p>}
-      </div>
-      <div className={className}>{children && children}</div>
+      )}
+      {hasError && <ErrorState />}
+      {!hasError && isLoading && <Loading />}
+      {!hasError && !isLoading && <div className={className}>{children}</div>}
+      {footer}
     </div>
   );
 };
