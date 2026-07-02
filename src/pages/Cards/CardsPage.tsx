@@ -86,10 +86,10 @@ const CardsPage = () => {
         </div>
       )}
 
-      <AutoModal ref={addCardsRef} title="Novo cartão">
+      <AutoModal ref={addCardsRef}>
         <AddCards mutate={mutate} />
       </AutoModal>
-      <AutoModal ref={editCardsRef} title="Editar cartão">
+      <AutoModal ref={editCardsRef}>
         <EditCards mutate={mutate} />
       </AutoModal>
     </>
