@@ -7,3 +7,4 @@ export { Label } from "./Label";
 export { Panel } from "./Panel";
 export { PasswordInput } from "./PasswordInput";
 export { Toast } from "./Toast";
+export { CloseButton } from "./CloseButton";
