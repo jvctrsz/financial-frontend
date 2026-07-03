@@ -1,14 +1,10 @@
-import {
-  ChevronDownIcon,
-  PlusIcon,
-  TrashIcon,
-} from "@heroicons/react/24/outline";
+import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import {
   Disclosure,
   DisclosureButton,
   DisclosurePanel,
 } from "@headlessui/react";
-import { Button, IconButtons } from "@/components/ui";
+import { IconButton } from "@/components/ui";
 import { type Category, type CategoryTreeNode } from "@/types/api";
 import { cn } from "@/utils/cn";
 
@@ -50,12 +46,12 @@ const CategoryRow = ({
             </DisclosureButton>
 
             <div className="flex flex-wrap gap-2 md:justify-end">
-              <IconButtons
+              <IconButton
                 aria-label="Adicionar subcategoria"
                 name="add"
                 onClick={() => onAddSubcategory(category)}
               />
-              <IconButtons
+              <IconButton
                 aria-label="Remover Categoria"
                 name="remove"
                 disabled={hasChildren}
@@ -75,7 +71,7 @@ const CategoryRow = ({
                   <span className="text-sm font-medium text-app-text">
                     {subcategory.name}
                   </span>
-                  <IconButtons
+                  <IconButton
                     aria-label="Remover subcategoria"
                     name="remove"
                     onClick={() => onDelete(subcategory)}

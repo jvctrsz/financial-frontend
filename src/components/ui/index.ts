@@ -11,4 +11,4 @@ export { Panel } from "./Panel";
 export { PasswordInput } from "./PasswordInput";
 export { Toast } from "./Toast";
 export { CloseButton } from "./CloseButton";
-export { IconButtons } from "./IconButtons";
+export { IconButton } from "./IconButton";

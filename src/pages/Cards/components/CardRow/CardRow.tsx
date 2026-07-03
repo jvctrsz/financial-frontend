@@ -1,11 +1,7 @@
-import {
-  CreditCardIcon,
-  PencilSquareIcon,
-  StarIcon,
-  TrashIcon,
-} from "@heroicons/react/24/outline";
-import { cn } from "@/utils/cn";
+import { CreditCardIcon, StarIcon } from "@heroicons/react/24/outline";
+import { IconButtons } from "@/components/ui";
 import { type Card } from "@/types/api";
+import { cn } from "@/utils/cn";
 
 interface CardRowProps {
   card: Card;
@@ -42,34 +38,25 @@ const CardRow = ({ card, onEdit, onSetDefault, onDelete }: CardRowProps) => {
 
       <div className="absolute right-3 top-3 flex gap-1 opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100">
         {!card.isDefault && (
-          <button
-            type="button"
+          <IconButtons
+            name="favorite"
             onClick={() => onSetDefault(card)}
             title="Definir como padrão"
             aria-label="Definir como padrão"
-            className="flex size-9 items-center justify-center rounded-xl bg-white text-success shadow-card transition-colors hover:bg-success-soft"
-          >
-            <StarIcon className="size-4" />
-          </button>
+          />
         )}
-        <button
-          type="button"
+        <IconButtons
+          name="edit"
           onClick={() => onEdit(card)}
           title="Editar"
-          aria-label="Editar cartao"
-          className="flex size-9 items-center justify-center rounded-xl bg-white text-app-text-secondary shadow-card transition-colors hover:bg-app-bg hover:text-app-text"
-        >
-          <PencilSquareIcon className="size-4" />
-        </button>
-        <button
-          type="button"
+          aria-label="Editar cartão"
+        />
+        <IconButtons
+          name="remove"
           onClick={onDelete}
           title="Excluir"
-          aria-label="Excluir cartao"
-          className="flex size-9 items-center justify-center rounded-xl bg-white text-danger shadow-card transition-colors hover:bg-danger-soft"
-        >
-          <TrashIcon className="size-4" />
-        </button>
+          aria-label="Excluir cartão"
+        />
       </div>
     </article>
   );

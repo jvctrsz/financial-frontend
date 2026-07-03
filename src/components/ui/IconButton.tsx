@@ -1,0 +1,82 @@
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { type ThemeColors } from "@/utils/theme";
+import { COLOR_TYPE_STYLES, type ColorType } from "./theme/colorStyles";
+import { cn } from "@/utils/cn";
+import {
+  EyeIcon,
+  PencilSquareIcon,
+  PlusCircleIcon,
+  StarIcon,
+  TrashIcon,
+} from "@heroicons/react/24/solid";
+
+type IconsNames = "add" | "edit" | "favorite" | "remove" | "view";
+
+export interface IconButtonProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "children"
+> {
+  name: IconsNames;
+  colorType?: ColorType;
+}
+
+const ICON_STYLES: Record<
+  IconsNames,
+  { icon: ReactNode; color: ThemeColors; label: string }
+> = {
+  add: {
+    icon: <PlusCircleIcon className="size-4" />,
+    color: "violet",
+    label: "Adicionar",
+  },
+  edit: {
+    icon: <PencilSquareIcon className="size-4" />,
+    color: "gray",
+    label: "Editar",
+  },
+  favorite: {
+    icon: <StarIcon className="size-4" />,
+    color: "green",
+    label: "Definir como padrão",
+  },
+  remove: {
+    icon: <TrashIcon className="size-4" />,
+    color: "red",
+    label: "Remover",
+  },
+  view: {
+    icon: <EyeIcon className="size-4" />,
+    color: "blue",
+    label: "Visualizar",
+  },
+};
+
+export const IconButton = ({
+  colorType = "secondary",
+  disabled = false,
+  className,
+  name,
+  type = "button",
+  "aria-label": ariaLabel,
+  title,
+  ...buttonProps
+}: IconButtonProps) => {
+  const { color, icon, label } = ICON_STYLES[name];
+
+  return (
+    <button
+      type={type}
+      disabled={disabled}
+      aria-label={ariaLabel ?? label}
+      title={title ?? label}
+      {...buttonProps}
+      className={cn(
+        "inline-flex size-9 items-center justify-center rounded-xl border-0 shadow-card transition-colors disabled:cursor-not-allowed disabled:opacity-60",
+        COLOR_TYPE_STYLES[colorType][color],
+        className,
+      )}
+    >
+      {icon}
+    </button>
+  );
+};
