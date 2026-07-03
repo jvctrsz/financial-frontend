@@ -7,8 +7,6 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui";
 
 const ErrorPage = () => {
-  const reloadPage = () => window.location.reload();
-
   return (
     <main className="flex min-h-screen items-center justify-center bg-app-bg p-4 text-app-text">
       <section className="flex w-full max-w-lg flex-col items-center rounded-2xl border border-app-border bg-surface p-6 text-center shadow-card md:p-8">
@@ -25,7 +23,11 @@ const ErrorPage = () => {
         </p>
 
         <div className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <Button type="button" onClick={reloadPage} className="w-full sm:w-auto">
+          <Button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="w-full sm:w-auto"
+          >
             <ArrowPathIcon className="size-4" />
             Tentar novamente
           </Button>

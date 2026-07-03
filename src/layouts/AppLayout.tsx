@@ -15,25 +15,22 @@ const AppLayout = () => {
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const pageTitle = PAGE_TITLES[location.pathname] ?? "Zaimu";
 
-  const openMobileSidebar = () => setIsMobileSidebarOpen(true);
-  const closeMobileSidebar = () => setIsMobileSidebarOpen(false);
-  const toggleSidebarCollapsed = () =>
-    setIsSidebarCollapsed((currentCollapsed) => !currentCollapsed);
-
   return (
     <div className="flex min-h-screen bg-app-bg text-app-text">
       <Sidebar
         collapsed={isSidebarCollapsed}
         mobileOpen={isMobileSidebarOpen}
-        onCloseMobile={closeMobileSidebar}
-        onToggleCollapsed={toggleSidebarCollapsed}
+        onCloseMobile={() => setIsMobileSidebarOpen(false)}
+        onToggleCollapsed={() =>
+          setIsSidebarCollapsed((currentCollapsed) => !currentCollapsed)
+        }
       />
 
       {isMobileSidebarOpen && (
         <button
           type="button"
           aria-label="Fechar sidebar"
-          onClick={closeMobileSidebar}
+          onClick={() => setIsMobileSidebarOpen(false)}
           className="fixed inset-0 z-40 bg-app-text/45 md:hidden"
         />
       )}
@@ -43,7 +40,7 @@ const AppLayout = () => {
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
-              onClick={openMobileSidebar}
+              onClick={() => setIsMobileSidebarOpen(true)}
               aria-label="Abrir sidebar"
               className="flex size-10 shrink-0 items-center justify-center rounded-xl text-app-text transition-colors hover:bg-app-bg md:hidden"
             >

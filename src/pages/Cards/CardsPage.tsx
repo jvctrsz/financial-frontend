@@ -18,9 +18,6 @@ const CardsPage = () => {
   const confirmRef = useRef<ConfirmModalRef<string>>(null);
   const { data: cards = [], error, isLoading, mutate } = useCards();
 
-  const openAddCards = () => addCardsRef.current?.show();
-  const openEditCards = (card: Card) => editCardsRef.current?.show(card);
-
   const handleSetDefault = async (card: Card) => {
     try {
       await setDefaultCard(card.id);
@@ -50,7 +47,7 @@ const CardsPage = () => {
       title="Cartões"
       subtitle="Gerencie os cartões usados nas faturas e transações de crédito."
       actions={
-        <Button type="button" onClick={openAddCards}>
+        <Button type="button" onClick={() => addCardsRef.current?.show()}>
           <PlusIcon className="size-4" />
           Novo cartão
         </Button>
@@ -72,7 +69,7 @@ const CardsPage = () => {
             <CardRow
               key={card.id}
               card={card}
-              onEdit={openEditCards}
+              onEdit={(currentCard) => editCardsRef.current?.show(currentCard)}
               onSetDefault={handleSetDefault}
               onDelete={() => confirmRef.current?.show(card.name)}
             />

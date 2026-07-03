@@ -23,10 +23,6 @@ export const PasswordInput = ({
 }: PasswordInputProps) => {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
-  const togglePasswordVisibility = () => {
-    setIsPasswordVisible((currentVisibility) => !currentVisibility);
-  };
-
   return (
     <div className={cn("flex flex-col", className)}>
       {label && <Label htmlFor={name}>{label}</Label>}
@@ -53,7 +49,9 @@ export const PasswordInput = ({
         />
         <button
           type="button"
-          onClick={togglePasswordVisibility}
+          onClick={() =>
+            setIsPasswordVisible((currentVisibility) => !currentVisibility)
+          }
           disabled={disabled}
           aria-label={isPasswordVisible ? "Ocultar senha" : "Mostrar senha"}
           aria-pressed={isPasswordVisible}
