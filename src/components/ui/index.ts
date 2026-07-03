@@ -2,6 +2,7 @@ export { AppToaster } from "./AppToaster";
 export { AutoModal } from "./AutoModal/AutoModal";
 export { useAutoModal } from "./AutoModal/context";
 export { Button } from "./Button";
+export { ConfirmModal } from "./ConfirmModal/ConfirmModal";
 export { ErrorState } from "./ErrorState";
 export { Input } from "./Input";
 export { Label } from "./Label";

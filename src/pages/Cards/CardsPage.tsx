@@ -1,9 +1,10 @@
 import { useRef } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
-import { AutoModal, Button, Panel } from "@/components/ui";
+import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
-import { setDefaultCard } from "@/api/cards";
+import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
+import { deleteCard, setDefaultCard } from "@/api/cards";
 import { useCards } from "@/hooks/useCards";
 import { type Card } from "@/types/api";
 import treatGenericError from "@/utils/treatGenericError";
@@ -14,6 +15,7 @@ import CardRow from "./components/CardRow/CardRow";
 const CardsPage = () => {
   const addCardsRef = useRef<AutoModalRef>(null);
   const editCardsRef = useRef<AutoModalRef>(null);
+  const confirmRef = useRef<ConfirmModalRef<string>>(null);
   const { data: cards = [], error, isLoading, mutate } = useCards();
 
   const openAddCards = () => addCardsRef.current?.show();
@@ -29,8 +31,18 @@ const CardsPage = () => {
     }
   };
 
-  const handleDelete = () => {
-    // TODO: abrir o componente global de confirmação antes de chamar DELETE /cards/:id.
+  const handleConfirmRemove = async (cardName: string) => {
+    const card = cards.find((currentCard) => currentCard.name === cardName);
+
+    if (!card) return;
+
+    try {
+      await deleteCard(card.id);
+      toast.success("Cartão excluído com sucesso.");
+      await mutate();
+    } catch (error) {
+      treatGenericError(error);
+    }
   };
 
   return (
@@ -62,7 +74,7 @@ const CardsPage = () => {
               card={card}
               onEdit={openEditCards}
               onSetDefault={handleSetDefault}
-              onDelete={handleDelete}
+              onDelete={() => confirmRef.current?.show(card.name)}
             />
           ))}
         </div>
@@ -74,6 +86,13 @@ const CardsPage = () => {
       <AutoModal ref={editCardsRef}>
         <EditCards mutate={mutate} />
       </AutoModal>
+      <ConfirmModal
+        ref={confirmRef}
+        title="Excluir cartão"
+        description="Deseja realmente excluir o cartão <strong>[VALUE]</strong>? Esta ação não pode ser desfeita."
+        confirmLabel="Excluir"
+        onConfirm={handleConfirmRemove}
+      />
     </Panel>
   );
 };

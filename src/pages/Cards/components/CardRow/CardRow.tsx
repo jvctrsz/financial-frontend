@@ -11,7 +11,7 @@ interface CardRowProps {
   card: Card;
   onEdit: (card: Card) => void;
   onSetDefault: (card: Card) => void;
-  onDelete: (card: Card) => void;
+  onDelete: () => void;
 }
 
 const CardRow = ({ card, onEdit, onSetDefault, onDelete }: CardRowProps) => {
@@ -63,7 +63,7 @@ const CardRow = ({ card, onEdit, onSetDefault, onDelete }: CardRowProps) => {
         </button>
         <button
           type="button"
-          onClick={() => onDelete(card)}
+          onClick={onDelete}
           title="Excluir"
           aria-label="Excluir cartao"
           className="flex size-9 items-center justify-center rounded-xl bg-white text-danger shadow-card transition-colors hover:bg-danger-soft"
