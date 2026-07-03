@@ -8,7 +8,7 @@ import {
   DisclosureButton,
   DisclosurePanel,
 } from "@headlessui/react";
-import { Button } from "@/components/ui";
+import { Button, IconButtons } from "@/components/ui";
 import { type Category, type CategoryTreeNode } from "@/types/api";
 import { cn } from "@/utils/cn";
 
@@ -29,7 +29,10 @@ const CategoryRow = ({
     : "Excluir categoria";
 
   return (
-    <Disclosure as="article" className="border-b border-app-border last:border-b-0">
+    <Disclosure
+      as="article"
+      className="border-b border-app-border last:border-b-0"
+    >
       {({ open }) => (
         <>
           <div className="flex flex-col gap-3 py-4 md:flex-row md:items-center md:justify-between">
@@ -41,30 +44,24 @@ const CategoryRow = ({
                   !hasChildren && "opacity-35",
                 )}
               />
-              <span className="font-semibold text-app-text">{category.name}</span>
+              <span className="font-semibold text-app-text">
+                {category.name}
+              </span>
             </DisclosureButton>
 
             <div className="flex flex-wrap gap-2 md:justify-end">
-              <Button
-                type="button"
-                color="transparent"
-                colorType="secondary"
+              <IconButtons
+                aria-label="Adicionar subcategoria"
+                name="add"
                 onClick={() => onAddSubcategory(category)}
-              >
-                <PlusIcon className="size-4" />
-                Adicionar subcategoria
-              </Button>
-              <Button
-                type="button"
-                color="red"
-                colorType="secondary"
+              />
+              <IconButtons
+                aria-label="Remover Categoria"
+                name="remove"
                 disabled={hasChildren}
                 title={deleteTitle}
                 onClick={() => onDelete(category)}
-              >
-                <TrashIcon className="size-4" />
-                Excluir
-              </Button>
+              />
             </div>
           </div>
 
@@ -78,16 +75,11 @@ const CategoryRow = ({
                   <span className="text-sm font-medium text-app-text">
                     {subcategory.name}
                   </span>
-                  <Button
-                    type="button"
-                    color="red"
-                    colorType="secondary"
-                    title="Excluir subcategoria"
+                  <IconButtons
+                    aria-label="Remover subcategoria"
+                    name="remove"
                     onClick={() => onDelete(subcategory)}
-                  >
-                    <TrashIcon className="size-4" />
-                    Excluir
-                  </Button>
+                  />
                 </div>
               ))}
             </DisclosurePanel>
