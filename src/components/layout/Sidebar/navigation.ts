@@ -2,6 +2,7 @@ import {
   BanknotesIcon,
   CreditCardIcon,
   HomeIcon,
+  CurrencyDollarIcon,
   TagIcon,
 } from "@heroicons/react/24/outline";
 import { type NavItem } from "./types";
@@ -26,5 +27,10 @@ export const NAVIGATION: NavItem[] = [
     label: "Categorias",
     icon: TagIcon,
     path: "/categorias",
+  },
+  {
+    label: "Salários",
+    icon: CurrencyDollarIcon,
+    path: "/salarios",
   },
 ];

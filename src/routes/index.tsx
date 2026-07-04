@@ -11,6 +11,7 @@ const CategoriesPage = lazy(() => import("@/pages/Categories"));
 const LoginPage = lazy(() => import("@/pages/Login/LoginPage"));
 const NotFoundPage = lazy(() => import("@/pages/NotFound/NotFoundPage"));
 const RegisterPage = lazy(() => import("@/pages/Register/RegisterPage"));
+const SalariesPage = lazy(() => import("@/pages/Salaries/SalariesPage"));
 
 export const router = createBrowserRouter([
   {
@@ -31,6 +32,7 @@ export const router = createBrowserRouter([
           { path: "/", element: <></> },
           { path: "/cartoes", element: withSuspense(<CardsPage />) },
           { path: "/categorias", element: withSuspense(<CategoriesPage />) },
+          { path: "/salarios", element: withSuspense(<SalariesPage />) },
           { path: "*", element: withSuspense(<NotFoundPage />) },
         ],
       },

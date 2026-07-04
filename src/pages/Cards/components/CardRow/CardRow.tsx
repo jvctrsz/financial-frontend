@@ -1,5 +1,5 @@
 import { CreditCardIcon, StarIcon } from "@heroicons/react/24/outline";
-import { IconButtons } from "@/components/ui";
+import { IconButton } from "@/components/ui";
 import { type Card } from "@/types/api";
 import { cn } from "@/utils/cn";
 
@@ -38,20 +38,20 @@ const CardRow = ({ card, onEdit, onSetDefault, onDelete }: CardRowProps) => {
 
       <div className="absolute right-3 top-3 flex gap-1 opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100">
         {!card.isDefault && (
-          <IconButtons
+          <IconButton
             name="favorite"
             onClick={() => onSetDefault(card)}
             title="Definir como padrão"
             aria-label="Definir como padrão"
           />
         )}
-        <IconButtons
+        <IconButton
           name="edit"
           onClick={() => onEdit(card)}
           title="Editar"
           aria-label="Editar cartão"
         />
-        <IconButtons
+        <IconButton
           name="remove"
           onClick={onDelete}
           title="Excluir"
