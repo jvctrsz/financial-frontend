@@ -22,9 +22,9 @@ const AddSalary = ({ mutate }: AddSalaryProps) => {
   const salarySchema = object({
     amount: number()
       .typeError("deve ser um número.")
-      .required("é um campo obrigatório")
+      .required("é um campo obrigatório.")
       .moreThan(0, "deve ser maior que 0."),
-    paidAt: string().required("é um campo obrigatório"),
+    paidAt: string().required("é um campo obrigatório."),
   });
 
   const handleSubmit = async (

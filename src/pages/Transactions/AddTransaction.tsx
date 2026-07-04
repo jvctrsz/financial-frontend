@@ -28,14 +28,14 @@ const AddTransaction = ({ mutate }: AddTransactionProps) => {
   const transactionSchema = object({
     type: mixed<TransactionType>()
       .oneOf(["CREDIT", "DEBIT", "PIX"])
-      .required("é um campo obrigatório"),
+      .required("é um campo obrigatório."),
     amount: number()
       .typeError("deve ser um número.")
-      .required("é um campo obrigatório")
+      .required("é um campo obrigatório.")
       .moreThan(0, "deve ser maior que 0."),
-    description: string().required("é um campo obrigatório"),
-    transactionDate: string().required("é um campo obrigatório"),
-    categoryId: string().required("é um campo obrigatório"),
+    description: string().required("é um campo obrigatório."),
+    transactionDate: string().required("é um campo obrigatório."),
+    categoryId: string().required("é um campo obrigatório."),
     cardId: string(),
   });
 

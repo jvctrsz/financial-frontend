@@ -28,7 +28,7 @@ const AddCategory = ({ mutate }: AddCategoryProps) => {
   };
 
   const categorySchema = object({
-    name: string().required("é um campo obrigatório"),
+    name: string().required("é um campo obrigatório."),
   });
 
   const handleSubmit = async (
