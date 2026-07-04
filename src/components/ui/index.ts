@@ -1,5 +1,6 @@
 export { AppToaster } from "./AppToaster";
 export { AutoModal } from "./AutoModal/AutoModal";
+export { Badge } from "./Badge";
 export { useAutoModal } from "./AutoModal/context";
 export { Button } from "./Button";
 export { ConfirmModal } from "./ConfirmModal/ConfirmModal";
