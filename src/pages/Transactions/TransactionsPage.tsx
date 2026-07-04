@@ -1,9 +1,12 @@
+import { useRef } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
-import { Button, Panel } from "@/components/ui";
+import { AutoModal, Button, Panel } from "@/components/ui";
+import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { useTransactions } from "@/hooks/useTransactions";
 import { type Transaction } from "@/types/api";
 import { cn } from "@/utils/cn";
 import { formatCurrency } from "@/utils/currency";
+import AddTransaction from "./AddTransaction";
 
 const TRANSACTION_TYPE_LABEL: Record<Transaction["type"], string> = {
   CREDIT: "Crédito",
@@ -12,14 +15,20 @@ const TRANSACTION_TYPE_LABEL: Record<Transaction["type"], string> = {
 };
 
 const TransactionsPage = () => {
-  const { data: transactions = [], error, isLoading } = useTransactions();
+  const addModalRef = useRef<AutoModalRef>(null);
+  const {
+    data: transactions = [],
+    error,
+    isLoading,
+    mutate,
+  } = useTransactions();
 
   return (
     <Panel
       title="Transações"
       subtitle="Acompanhe as movimentações do período atual em uma visão consolidada."
       actions={
-        <Button type="button">
+        <Button type="button" onClick={() => addModalRef.current?.show()}>
           <PlusIcon className="size-4" />
           Nova transação
         </Button>
@@ -74,6 +83,9 @@ const TransactionsPage = () => {
             </div>
           </div>
         ))}
+      <AutoModal ref={addModalRef}>
+        <AddTransaction mutate={mutate} />
+      </AutoModal>
     </Panel>
   );
 };
