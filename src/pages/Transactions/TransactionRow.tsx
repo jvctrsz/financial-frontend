@@ -3,14 +3,13 @@ import {
   CalendarDaysIcon,
   CreditCardIcon,
 } from "@heroicons/react/24/outline";
-import { IconButton } from "@/components/ui";
+import { Badge, IconButton } from "@/components/ui";
 import { type Transaction } from "@/types/api";
-import { cn } from "@/utils/cn";
 import { formatCurrency } from "@/utils/currency";
 import { formatShortDate } from "@/utils/date";
 import {
+  TRANSACTION_TYPE_COLORS,
   TRANSACTION_TYPE_LABEL,
-  TRANSACTION_TYPE_STYLES,
 } from "./utils/functions";
 
 interface TransactionRowProps {
@@ -40,30 +39,16 @@ const TransactionRow = ({
             <strong className="wrap-break-word text-sm font-semibold text-app-text">
               {transaction.description}
             </strong>
-            <span
-              className={cn(
-                "inline-flex w-fit rounded-full px-3 py-1 text-xs font-semibold",
-                TRANSACTION_TYPE_STYLES[transaction.type],
-              )}
-            >
+            <Badge color={TRANSACTION_TYPE_COLORS[transaction.type]}>
               {TRANSACTION_TYPE_LABEL[transaction.type]}
-            </span>
+            </Badge>
             {hasFixedExpense && (
-              <span className="inline-flex w-fit rounded-full bg-warning-soft px-3 py-1 text-xs font-semibold text-warning">
-                Fixo
-              </span>
+              <Badge color="amber">Fixo</Badge>
             )}
             {hasFixedExpense && transaction.paid !== null && (
-              <span
-                className={cn(
-                  "inline-flex w-fit rounded-full px-3 py-1 text-xs font-semibold",
-                  transaction.paid
-                    ? "bg-success-soft text-success"
-                    : "bg-app-bg text-app-text-secondary",
-                )}
-              >
+              <Badge color={transaction.paid ? "green" : "gray"}>
                 {transaction.paid ? "Pago" : "Pendente"}
-              </span>
+              </Badge>
             )}
           </div>
 
