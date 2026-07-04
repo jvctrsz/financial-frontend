@@ -1,0 +1,53 @@
+import { BanknotesIcon } from "@heroicons/react/24/outline";
+import { type Salary } from "@/types/api";
+import { cn } from "@/utils/cn";
+import { formatCurrency } from "@/utils/currency";
+import { formatLongDate } from "@/utils/date";
+
+interface SalaryRowProps {
+  salary: Salary;
+  isCurrent: boolean;
+}
+
+const SalaryRow = ({ salary, isCurrent }: SalaryRowProps) => {
+  const amount = formatCurrency(salary.amount);
+  const paidAt = formatLongDate(salary.paidAt);
+
+  return (
+    <article
+      className={cn(
+        "flex w-full flex-col gap-3 md:flex-row md:items-center md:justify-between",
+        isCurrent
+          ? "rounded-xl border border-primary bg-primary-soft p-4"
+          : "border-b border-app-border py-4 last:border-b-0",
+      )}
+    >
+      <div className="flex min-w-0 flex-1 items-center gap-3">
+        <div
+          className={cn(
+            "flex size-10 shrink-0 items-center justify-center rounded-xl bg-app-bg text-app-text-secondary",
+            isCurrent && "bg-surface text-primary",
+          )}
+        >
+          <BanknotesIcon className="size-5" />
+        </div>
+        <div className="flex min-w-0 flex-col">
+          <span className="wrap-break-word text-sm font-semibold text-app-text">
+            {amount}
+          </span>
+          <span className="text-xs text-app-text-secondary">
+            Recebido em {paidAt}
+          </span>
+        </div>
+      </div>
+
+      {isCurrent && (
+        <span className="inline-flex w-fit shrink-0 rounded-full bg-surface px-3 py-1 text-xs font-semibold text-primary">
+          Vigente
+        </span>
+      )}
+    </article>
+  );
+};
+
+export default SalaryRow;
