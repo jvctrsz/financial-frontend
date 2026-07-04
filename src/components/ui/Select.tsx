@@ -1,0 +1,91 @@
+import {
+  Listbox,
+  ListboxButton,
+  ListboxOption,
+  ListboxOptions,
+} from "@headlessui/react";
+import { CheckIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
+import { cn } from "@/utils/cn";
+import { Label } from "./Label";
+
+export interface SelectOption {
+  value: string;
+  label: string;
+}
+
+export interface SelectProps {
+  name: string;
+  label?: string;
+  value: string;
+  onChange: (value: string) => void;
+  options: SelectOption[];
+  placeholder?: string;
+  disabled?: boolean;
+  error?: string;
+  className?: string;
+}
+
+export const Select = ({
+  name,
+  label,
+  value,
+  onChange,
+  options,
+  placeholder = "Selecione",
+  disabled,
+  error,
+  className,
+}: SelectProps) => {
+  const selectedOption = options.find((option) => option.value === value);
+
+  return (
+    <div className={cn("flex flex-col", className)}>
+      {label && <Label htmlFor={name}>{label}</Label>}
+      <Listbox value={value} onChange={onChange} disabled={disabled}>
+        <div className="relative">
+          <ListboxButton
+            id={name}
+            className={cn(
+              "flex w-full items-center justify-between gap-3 rounded-xl border border-app-border bg-surface p-2 text-left text-sm text-app-text outline-none transition-colors focus:border-primary focus:shadow-focus-primary disabled:cursor-not-allowed disabled:bg-primary-soft disabled:text-text-secondary",
+              error &&
+                "border-danger focus:border-danger focus:shadow-focus-danger",
+            )}
+          >
+            <span
+              className={cn("truncate", !selectedOption && "text-placeholder")}
+            >
+              {selectedOption?.label ?? placeholder}
+            </span>
+            <ChevronDownIcon className="size-4 text-app-text-secondary" />
+          </ListboxButton>
+          <ListboxOptions className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-xl border border-app-border bg-surface p-1 text-sm text-app-text shadow-preview">
+            {options.map((option) => (
+              <ListboxOption
+                key={option.value}
+                value={option.value}
+                className={({ focus }) =>
+                  cn(
+                    "flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2",
+                    focus && "bg-primary-soft",
+                  )
+                }
+              >
+                {({ selected }) => (
+                  <>
+                    <span>{option.label}</span>
+                    {selected && <CheckIcon className="size-4 text-primary" />}
+                  </>
+                )}
+              </ListboxOption>
+            ))}
+          </ListboxOptions>
+        </div>
+      </Listbox>
+      {error && (
+        <span id={`${name}-error`} className="text-xs font-medium text-danger">
+          {label ? `${label} ${error}` : error}
+        </span>
+      )}
+    </div>
+  );
+};

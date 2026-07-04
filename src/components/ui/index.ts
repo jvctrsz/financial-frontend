@@ -9,6 +9,7 @@ export { Label } from "./Label";
 export { Loading } from "./Loading";
 export { Panel } from "./Panel";
 export { PasswordInput } from "./PasswordInput";
+export { Select } from "./Select";
 export { Toast } from "./Toast";
 export { CloseButton } from "./CloseButton";
 export { IconButton } from "./IconButton";
