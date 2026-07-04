@@ -3,6 +3,7 @@ import {
   CalendarDaysIcon,
   CreditCardIcon,
 } from "@heroicons/react/24/outline";
+import { IconButton } from "@/components/ui";
 import { type Transaction } from "@/types/api";
 import { cn } from "@/utils/cn";
 import { formatCurrency } from "@/utils/currency";
@@ -16,12 +17,14 @@ interface TransactionRowProps {
   transaction: Transaction;
   categoryName: string;
   cardName?: string;
+  onRemove: () => void;
 }
 
 const TransactionRow = ({
   transaction,
   categoryName,
   cardName,
+  onRemove,
 }: TransactionRowProps) => {
   const transactionDate = formatShortDate(transaction.transactionDate);
   const hasFixedExpense = transaction.fixedExpenseId !== null;
@@ -84,6 +87,12 @@ const TransactionRow = ({
         <strong className="text-sm font-bold text-danger">
           - {formatCurrency(transaction.amount)}
         </strong>
+        <IconButton
+          aria-label="Remover transação"
+          name="remove"
+          title="Remover transação"
+          onClick={onRemove}
+        />
       </div>
     </article>
   );

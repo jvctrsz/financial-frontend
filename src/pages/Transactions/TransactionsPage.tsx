@@ -1,15 +1,20 @@
 import { useRef } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
-import { AutoModal, Button, Panel } from "@/components/ui";
+import toast from "react-hot-toast";
+import { deleteTransaction } from "@/api/transactions";
+import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
+import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useCards } from "@/hooks/useCards";
 import { useCategoryOptions } from "@/hooks/useCategoryOptions";
 import { useTransactions } from "@/hooks/useTransactions";
+import treatGenericError from "@/utils/treatGenericError";
 import AddTransaction from "./AddTransaction";
 import TransactionRow from "./TransactionRow";
 
 const TransactionsPage = () => {
   const addModalRef = useRef<AutoModalRef>(null);
+  const confirmRef = useRef<ConfirmModalRef<string>>(null);
   const { data: cards = [] } = useCards();
   const { options: categoryOptions } = useCategoryOptions();
   const {
@@ -18,6 +23,22 @@ const TransactionsPage = () => {
     isLoading,
     mutate,
   } = useTransactions();
+
+  const handleConfirmRemove = async (transactionId: string) => {
+    const transaction = transactions.find(
+      (transaction) => transaction.id === transactionId,
+    );
+
+    if (!transaction) return;
+
+    try {
+      await deleteTransaction(transaction.id);
+      toast.success("Transação excluída com sucesso.");
+      await mutate();
+    } catch (error) {
+      treatGenericError(error);
+    }
+  };
 
   return (
     <Panel
@@ -54,11 +75,20 @@ const TransactionsPage = () => {
             cardName={
               cards.find((card) => card.id === transaction.cardId)?.name
             }
+            onRemove={() => confirmRef.current?.show(transaction.id)}
           />
         ))}
       <AutoModal ref={addModalRef}>
         <AddTransaction mutate={mutate} />
       </AutoModal>
+      <ConfirmModal
+        ref={confirmRef}
+        title="Excluir transação"
+        description="Deseja realmente excluir esta transação? Esta ação não pode ser desfeita."
+        showInput={false}
+        confirmLabel="Excluir"
+        onConfirm={handleConfirmRemove}
+      />
     </Panel>
   );
 };
