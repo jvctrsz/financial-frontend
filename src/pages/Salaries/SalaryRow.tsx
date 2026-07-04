@@ -1,4 +1,5 @@
 import { BanknotesIcon } from "@heroicons/react/24/outline";
+import { IconButton } from "@/components/ui";
 import { type Salary } from "@/types/api";
 import { cn } from "@/utils/cn";
 import { formatCurrency } from "@/utils/currency";
@@ -7,11 +8,21 @@ import { formatLongDate } from "@/utils/date";
 interface SalaryRowProps {
   salary: Salary;
   isCurrent: boolean;
+  canRemove: boolean;
+  onRemove: () => void;
 }
 
-const SalaryRow = ({ salary, isCurrent }: SalaryRowProps) => {
+const SalaryRow = ({
+  salary,
+  isCurrent,
+  canRemove,
+  onRemove,
+}: SalaryRowProps) => {
   const amount = formatCurrency(salary.amount);
   const paidAt = formatLongDate(salary.paidAt);
+  const removeTitle = canRemove
+    ? "Remover salário"
+    : "Apenas o salário mais recente pode ser removido.";
 
   return (
     <article
@@ -41,11 +52,20 @@ const SalaryRow = ({ salary, isCurrent }: SalaryRowProps) => {
         </div>
       </div>
 
-      {isCurrent && (
-        <span className="inline-flex w-fit shrink-0 rounded-full bg-surface px-3 py-1 text-xs font-semibold text-primary">
-          Vigente
-        </span>
-      )}
+      <div className="flex items-center gap-2 md:justify-end">
+        {isCurrent && (
+          <span className="inline-flex w-fit shrink-0 rounded-full bg-surface px-3 py-1 text-xs font-semibold text-primary">
+            Vigente
+          </span>
+        )}
+        <IconButton
+          aria-label="Remover salário"
+          name="remove"
+          disabled={!canRemove}
+          title={removeTitle}
+          onClick={onRemove}
+        />
+      </div>
     </article>
   );
 };
