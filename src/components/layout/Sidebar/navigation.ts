@@ -16,7 +16,7 @@ export const NAVIGATION: NavItem[] = [
   {
     label: "Transações",
     icon: BanknotesIcon,
-    path: "/transactions",
+    path: "/transacoes",
   },
   {
     label: "Cartões",

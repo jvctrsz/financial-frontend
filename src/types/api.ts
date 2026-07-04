@@ -40,6 +40,33 @@ export interface FinancialPeriod {
   createdAt: string;
 }
 
+export type TransactionType = "CREDIT" | "DEBIT" | "PIX";
+
+export interface Transaction {
+  id: string;
+  userId: string;
+  categoryId: string;
+  cardId: string | null;
+  periodId: string | null;
+  installmentExpenseId: string | null;
+  fixedExpenseId: string | null;
+  type: TransactionType;
+  amount: string;
+  description: string;
+  transactionDate: string;
+  billingDate: string;
+  paid: boolean | null;
+  deletedAt: string | null;
+  createdAt: string;
+}
+
+export interface BalanceReport {
+  available: number;
+  periodId: string;
+  periodStart: string;
+  periodEnd: string | null;
+}
+
 export interface CreateSalaryResponse {
   salary: Salary;
   period: FinancialPeriod;
