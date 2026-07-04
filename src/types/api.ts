@@ -60,6 +60,28 @@ export interface Transaction {
   createdAt: string;
 }
 
+export interface InstallmentExpense {
+  id: string;
+  userId: string;
+  categoryId: string;
+  cardId: string | null;
+  description: string;
+  totalAmount: string;
+  installmentAmount: string;
+  totalInstallments: number;
+  startMonth: string;
+  deletedAt: string | null;
+  createdAt: string;
+  category: {
+    id: string;
+    name: string;
+  };
+  card: {
+    id: string;
+    name: string;
+  } | null;
+}
+
 export interface BalanceReport {
   available: number;
   periodId: string;
