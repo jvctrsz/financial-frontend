@@ -4,12 +4,7 @@ import { type SelectOption } from "@/components/ui/Select";
 import { useCards } from "@/hooks/useCards";
 import { useCategoryOptions } from "@/hooks/useCategoryOptions";
 import { type TransactionFormValues } from "./types";
-
-const TRANSACTION_TYPE_OPTIONS: SelectOption[] = [
-  { value: "DEBIT", label: "Débito" },
-  { value: "CREDIT", label: "Crédito" },
-  { value: "PIX", label: "PIX" },
-];
+import { TRANSACTION_TYPE_OPTIONS } from "./utils/functions";
 
 const TransactionFields = () => {
   const { options: categoryOptions, isLoading: isCategoriesLoading } =
