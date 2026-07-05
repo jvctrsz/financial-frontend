@@ -6,7 +6,6 @@ export interface InstallmentExpensePayload {
   totalAmount: number;
   installmentAmount: number;
   totalInstallments: number;
-  startMonth: string;
   categoryId: string;
   cardId?: string | null;
 }

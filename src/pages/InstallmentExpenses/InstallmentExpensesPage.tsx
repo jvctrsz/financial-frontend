@@ -1,19 +1,24 @@
+import { useRef } from "react";
 import {
   CalendarDaysIcon,
   CreditCardIcon,
   PlusIcon,
   RectangleStackIcon,
 } from "@heroicons/react/24/outline";
-import { Badge, Button, Panel } from "@/components/ui";
+import { AutoModal, Badge, Button, Panel } from "@/components/ui";
+import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { useInstallmentExpenses } from "@/hooks/useInstallmentExpenses";
 import { formatCurrency } from "@/utils/currency";
 import { formatLongDate } from "@/utils/date";
+import AddInstallmentExpense from "./AddInstallmentExpense";
 
 const InstallmentExpensesPage = () => {
+  const addModalRef = useRef<AutoModalRef>(null);
   const {
     data: installmentExpenses = [],
     error,
     isLoading,
+    mutate,
   } = useInstallmentExpenses();
 
   return (
@@ -21,7 +26,7 @@ const InstallmentExpensesPage = () => {
       title="Gastos parcelados"
       subtitle="Acompanhe compras divididas em parcelas e os lançamentos futuros gerados por elas."
       actions={
-        <Button type="button">
+        <Button type="button" onClick={() => addModalRef.current?.show()}>
           <PlusIcon className="size-4" />
           Novo gasto
         </Button>
@@ -85,6 +90,9 @@ const InstallmentExpensesPage = () => {
             </div>
           </article>
         ))}
+      <AutoModal ref={addModalRef}>
+        <AddInstallmentExpense mutate={mutate} />
+      </AutoModal>
     </Panel>
   );
 };
