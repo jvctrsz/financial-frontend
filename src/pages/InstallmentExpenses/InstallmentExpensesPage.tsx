@@ -1,19 +1,40 @@
 import { useRef } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
-import { AutoModal, Button, Panel } from "@/components/ui";
+import toast from "react-hot-toast";
+import { deleteInstallmentExpense } from "@/api/installmentExpenses";
+import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
+import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useInstallmentExpenses } from "@/hooks/useInstallmentExpenses";
+import treatGenericError from "@/utils/treatGenericError";
 import AddInstallmentExpense from "./AddInstallmentExpense";
 import InstallmentExpenseRow from "./InstallmentExpenseRow";
 
 const InstallmentExpensesPage = () => {
   const addModalRef = useRef<AutoModalRef>(null);
+  const confirmRef = useRef<ConfirmModalRef<string>>(null);
   const {
     data: installmentExpenses = [],
     error,
     isLoading,
     mutate,
   } = useInstallmentExpenses();
+
+  const handleConfirmRemove = async (installmentExpenseId: string) => {
+    const installmentExpense = installmentExpenses.find(
+      (installmentExpense) => installmentExpense.id === installmentExpenseId,
+    );
+
+    if (!installmentExpense) return;
+
+    try {
+      await deleteInstallmentExpense(installmentExpense.id);
+      toast.success("Gasto parcelado excluído com sucesso.");
+      await mutate();
+    } catch (error) {
+      treatGenericError(error);
+    }
+  };
 
   return (
     <Panel
@@ -41,11 +62,20 @@ const InstallmentExpensesPage = () => {
           <InstallmentExpenseRow
             key={installmentExpense.id}
             installmentExpense={installmentExpense}
+            onRemove={() => confirmRef.current?.show(installmentExpense.id)}
           />
         ))}
       <AutoModal ref={addModalRef}>
         <AddInstallmentExpense mutate={mutate} />
       </AutoModal>
+      <ConfirmModal
+        ref={confirmRef}
+        title="Excluir gasto parcelado"
+        description="Deseja realmente excluir este gasto parcelado? As parcelas ja lancadas serao preservadas; apenas parcelas futuras serao removidas."
+        showInput={false}
+        confirmLabel="Excluir"
+        onConfirm={handleConfirmRemove}
+      />
     </Panel>
   );
 };

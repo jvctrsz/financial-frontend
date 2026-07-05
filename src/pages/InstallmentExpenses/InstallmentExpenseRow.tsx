@@ -3,17 +3,19 @@ import {
   CreditCardIcon,
   RectangleStackIcon,
 } from "@heroicons/react/24/outline";
-import { Badge } from "@/components/ui";
+import { Badge, IconButton } from "@/components/ui";
 import { type InstallmentExpense } from "@/types/api";
 import { formatCurrency } from "@/utils/currency";
 import { formatLongDate } from "@/utils/date";
 
 interface InstallmentExpenseRowProps {
   installmentExpense: InstallmentExpense;
+  onRemove: () => void;
 }
 
 const InstallmentExpenseRow = ({
   installmentExpense,
+  onRemove,
 }: InstallmentExpenseRowProps) => {
   const startMonth = formatLongDate(installmentExpense.startMonth);
 
@@ -58,6 +60,12 @@ const InstallmentExpenseRow = ({
             Total: {formatCurrency(installmentExpense.totalAmount)}
           </span>
         </div>
+        <IconButton
+          aria-label="Remover gasto parcelado"
+          name="remove"
+          title="Remover gasto parcelado"
+          onClick={onRemove}
+        />
       </div>
     </article>
   );
