@@ -27,10 +27,10 @@ const SalaryRow = ({
   return (
     <article
       className={cn(
-        "flex w-full flex-col gap-3 md:flex-row md:items-center md:justify-between",
+        "flex w-full flex-col gap-3 p-4 md:flex-row md:items-center md:justify-between",
         isCurrent
-          ? "rounded-xl border border-primary bg-primary-soft p-4"
-          : "border-b border-app-border py-4 last:border-b-0",
+          ? "rounded-xl border border-primary bg-primary-soft"
+          : "border-b border-app-border last:border-b-0",
       )}
     >
       <div className="flex min-w-0 flex-1 items-center gap-3">
