@@ -126,8 +126,8 @@ const ConfirmModalInner = <T,>(
           </div>
         }
       >
-        <div className="flex items-start gap-3">
-          {icon}
+        <div className="flex flex-col sm:flex-row items-start gap-3">
+          <div className="shrink-0">{icon}</div>
           <p className="text-sm text-text-secondary">{parsedDescription}</p>
         </div>
         {showInput && (
