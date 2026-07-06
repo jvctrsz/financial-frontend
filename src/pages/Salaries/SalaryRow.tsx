@@ -3,7 +3,7 @@ import { IconButton } from "@/components/ui";
 import { type Salary } from "@/types/api";
 import { cn } from "@/utils/cn";
 import { formatCurrency } from "@/utils/currency";
-import { formatLongDate } from "@/utils/date";
+import { formatDateWithMonthName } from "@/utils/date";
 
 interface SalaryRowProps {
   salary: Salary;
@@ -19,7 +19,7 @@ const SalaryRow = ({
   onRemove,
 }: SalaryRowProps) => {
   const amount = formatCurrency(salary.amount);
-  const paidAt = formatLongDate(salary.paidAt);
+  const paidAt = formatDateWithMonthName(salary.paidAt);
   const removeTitle = canRemove
     ? "Remover salário"
     : "Apenas o salário mais recente pode ser removido.";

@@ -6,7 +6,7 @@ import {
 import { Badge, IconButton } from "@/components/ui";
 import { type InstallmentExpense } from "@/types/api";
 import { formatCurrency } from "@/utils/currency";
-import { formatLongDate } from "@/utils/date";
+import { formatDateWithMonthName } from "@/utils/date";
 
 interface InstallmentExpenseRowProps {
   installmentExpense: InstallmentExpense;
@@ -17,7 +17,7 @@ const InstallmentExpenseRow = ({
   installmentExpense,
   onRemove,
 }: InstallmentExpenseRowProps) => {
-  const startMonth = formatLongDate(installmentExpense.startMonth);
+  const startMonth = formatDateWithMonthName(installmentExpense.startMonth);
 
   return (
     <article className="flex flex-col gap-3 border-b border-app-border py-4 last:border-b-0 md:flex-row md:items-center md:justify-between">

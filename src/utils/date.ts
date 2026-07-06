@@ -1,14 +1,20 @@
-import { format, parseISO } from "date-fns";
+import { format, parse } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
-export const formatLongDate = (date: string | Date) => {
-  const parsedDate = typeof date === "string" ? parseISO(date) : date;
+const API_DATE_FORMAT = "yyyy-MM-dd";
 
-  return format(parsedDate, "dd 'de' MMMM 'de' yyyy", { locale: ptBR });
+const parseDateOnly = (date: string | Date) => {
+  if (date instanceof Date) return date;
+
+  return parse(date.split("T")[0], API_DATE_FORMAT, new Date());
 };
 
-export const formatShortDate = (date: string | Date) => {
-  const parsedDate = typeof date === "string" ? parseISO(date) : date;
+export const formatDateWithMonthName = (date: string | Date) => {
+  return format(parseDateOnly(date), "dd 'de' MMMM 'de' yyyy", {
+    locale: ptBR,
+  });
+};
 
-  return format(parsedDate, "dd/MM/yyyy", { locale: ptBR });
+export const formatDateAsDayMonthYear = (date: string | Date) => {
+  return format(parseDateOnly(date), "dd/MM/yyyy", { locale: ptBR });
 };

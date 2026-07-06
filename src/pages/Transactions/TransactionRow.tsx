@@ -6,7 +6,7 @@ import {
 import { Badge, IconButton } from "@/components/ui";
 import { type Transaction } from "@/types/api";
 import { formatCurrency } from "@/utils/currency";
-import { formatShortDate } from "@/utils/date";
+import { formatDateAsDayMonthYear } from "@/utils/date";
 import {
   TRANSACTION_TYPE_COLORS,
   TRANSACTION_TYPE_LABEL,
@@ -25,7 +25,7 @@ const TransactionRow = ({
   cardName,
   onRemove,
 }: TransactionRowProps) => {
-  const transactionDate = formatShortDate(transaction.transactionDate);
+  const transactionDate = formatDateAsDayMonthYear(transaction.transactionDate);
   const hasFixedExpense = transaction.fixedExpenseId !== null;
 
   return (
