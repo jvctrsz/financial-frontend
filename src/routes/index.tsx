@@ -8,6 +8,7 @@ import { withSuspense } from "./withSuspense";
 const ErrorPage = lazy(() => import("@/pages/Error/ErrorPage"));
 const CardsPage = lazy(() => import("@/pages/Cards/CardsPage"));
 const CategoriesPage = lazy(() => import("@/pages/Categories"));
+const HomePage = lazy(() => import("@/pages/Home/HomePage"));
 const InstallmentExpensesPage = lazy(
   () => import("@/pages/InstallmentExpenses/InstallmentExpensesPage"),
 );
@@ -35,7 +36,7 @@ export const router = createBrowserRouter([
       {
         element: <AppLayout />,
         children: [
-          { path: "/", element: <></> },
+          { path: "/", element: withSuspense(<HomePage />) },
           { path: "/cartoes", element: withSuspense(<CardsPage />) },
           { path: "/categorias", element: withSuspense(<CategoriesPage />) },
           {

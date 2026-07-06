@@ -25,5 +25,6 @@ export const useTransactions = () => {
     isLoading: isBalanceLoading || (!!periodId && isTransactionsLoading),
     mutate,
     periodId,
+    balanceReport,
   };
 };
