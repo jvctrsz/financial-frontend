@@ -1,7 +1,6 @@
 import { useFormikContext } from "formik";
 import { Input, Select } from "@/components/ui";
-import { type SelectOption } from "@/components/ui/Select";
-import { useCards } from "@/hooks/useCards";
+import { useCardOptions } from "@/hooks/useCardOptions";
 import { useCategoryOptions } from "@/hooks/useCategoryOptions";
 import { type TransactionFormValues } from "./types";
 import { TRANSACTION_TYPE_OPTIONS } from "./utils/functions";
@@ -9,14 +8,9 @@ import { TRANSACTION_TYPE_OPTIONS } from "./utils/functions";
 const TransactionFields = () => {
   const { options: categoryOptions, isLoading: isCategoriesLoading } =
     useCategoryOptions();
-  const { data: cards = [], isLoading: isCardsLoading } = useCards();
+  const { options: cardOptions, isLoading: isCardsLoading } = useCardOptions();
   const { values, errors, touched, handleChange, setFieldValue } =
     useFormikContext<TransactionFormValues>();
-
-  const cardOptions: SelectOption[] = [
-    { value: "", label: "Sem cartão" },
-    ...cards.map((card) => ({ value: card.id, label: card.name })),
-  ];
 
   const handleTypeChange = (type: string) => {
     setFieldValue("type", type);

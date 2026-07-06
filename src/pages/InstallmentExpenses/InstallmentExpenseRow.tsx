@@ -40,7 +40,7 @@ const InstallmentExpenseRow = ({
             <span>{installmentExpense.category.name}</span>
             <span className="inline-flex items-center gap-1">
               <CalendarDaysIcon className="size-3.5" />
-              Inicio em {startMonth}
+              Início em {startMonth}
             </span>
             {isBoleto && <Badge color="gray">Boleto</Badge>}
             {!isBoleto && installmentExpense.card && (

@@ -71,7 +71,7 @@ const InstallmentExpensesPage = () => {
       <ConfirmModal
         ref={confirmRef}
         title="Excluir gasto parcelado"
-        description="Deseja realmente excluir este gasto parcelado? As parcelas ja lancadas serao preservadas; apenas parcelas futuras serao removidas."
+        description="Deseja realmente excluir este gasto parcelado? As parcelas já lançadas serão preservadas; apenas parcelas futuras serão removidas."
         showInput={false}
         confirmLabel="Excluir"
         onConfirm={handleConfirmRemove}

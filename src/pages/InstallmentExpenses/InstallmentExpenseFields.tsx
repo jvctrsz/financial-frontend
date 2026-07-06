@@ -2,7 +2,7 @@ import { type ChangeEvent } from "react";
 import { useFormikContext } from "formik";
 import { Input, Select } from "@/components/ui";
 import { type SelectOption } from "@/components/ui/Select";
-import { useCards } from "@/hooks/useCards";
+import { useCardOptions } from "@/hooks/useCardOptions";
 import { useCategoryOptions } from "@/hooks/useCategoryOptions";
 import { type InstallmentExpenseFormValues } from "./types";
 import { getCalculatedInstallmentAmount } from "./utils/functions";
@@ -15,14 +15,9 @@ const PAYMENT_METHOD_OPTIONS: SelectOption[] = [
 const InstallmentExpenseFields = () => {
   const { options: categoryOptions, isLoading: isCategoriesLoading } =
     useCategoryOptions();
-  const { data: cards = [], isLoading: isCardsLoading } = useCards();
+  const { options: cardOptions, isLoading: isCardsLoading } = useCardOptions();
   const { values, errors, touched, handleChange, setFieldValue } =
     useFormikContext<InstallmentExpenseFormValues>();
-
-  const cardOptions: SelectOption[] = [
-    { value: "", label: "Usar cartão padrão" },
-    ...cards.map((card) => ({ value: card.id, label: card.name })),
-  ];
 
   const isCreditCard = values.paymentMethod === "CREDIT_CARD";
 
