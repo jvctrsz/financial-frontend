@@ -10,7 +10,7 @@ const HomeCardPreview = ({ card }: HomeCardPreviewProps) => {
   return (
     <article
       className={cn(
-        "flex min-h-32 flex-col justify-between rounded-2xl p-5 text-surface shadow-card bg-linear-to-br",
+        "flex min-h-32 flex-col justify-between rounded-lg p-5 text-surface shadow-card bg-linear-to-br",
         card.isDefault
           ? "from-primary to-primary-light"
           : "from-success to-primary",
@@ -19,7 +19,7 @@ const HomeCardPreview = ({ card }: HomeCardPreviewProps) => {
       <div className="flex items-start justify-between gap-3">
         <CreditCardIcon className="size-6 shrink-0 opacity-85" />
         {card.isDefault && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-surface/25 px-3 py-1 text-xs font-semibold text-surface">
+          <span className="inline-flex items-center gap-1 rounded-lg bg-surface/25 px-3 py-1 text-xs font-semibold text-surface">
             <StarIcon className="size-3" />
             Padrão
           </span>

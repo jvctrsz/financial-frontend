@@ -21,17 +21,17 @@ const HomeTransactionRow = ({
   const transactionDate = formatDateAsDayMonthYear(transaction.transactionDate);
 
   return (
-    <article className="flex items-center gap-3 border-b border-app-border py-3 last:border-b-0">
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+    <article className="flex flex-col gap-3 border-b border-app-border pb-3 last:border-b-0 sm:flex-row sm:items-start">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
         <ArrowsRightLeftIcon className="size-5" />
       </span>
 
       <div className="min-w-0 flex-1">
-        <h3 className="truncate text-sm font-semibold text-app-text">
+        <h3 className="wrap-break-word text-sm font-semibold text-app-text">
           {transaction.description}
         </h3>
         <div className="flex flex-wrap items-center gap-2 text-xs text-app-text-secondary">
-          <span>{categoryName}</span>
+          <span className="wrap-break-word">{categoryName}</span>
           <span className="inline-flex items-center gap-1">
             <CalendarDaysIcon className="size-3.5" />
             {transactionDate}
@@ -45,7 +45,7 @@ const HomeTransactionRow = ({
         </div>
       </div>
 
-      <strong className="shrink-0 text-sm font-bold text-danger">
+      <strong className="shrink-0 text-sm font-bold text-danger sm:text-right">
         - {formatCurrency(transaction.amount)}
       </strong>
     </article>

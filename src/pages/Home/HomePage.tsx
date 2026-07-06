@@ -59,24 +59,24 @@ const HomePage = () => {
 
   return (
     <Panel
-      title="Inicio"
-      subtitle="Visao geral do período atual com saldos, resumo e movimentações recentes."
+      title="Início"
+      subtitle="Visão geral do período atual com saldos, resumo e movimentações recentes."
       isLoading={isLoading}
       hasError={hasError}
       wrapperClassName="max-w-none p-6 shadow-card"
       className="flex flex-col gap-6"
     >
-      <section className="relative overflow-hidden rounded-2xl border border-primary bg-gradient-to-br from-primary to-primary-light p-6 text-surface shadow-soft md:p-8">
+      <section className="relative overflow-hidden rounded-lg border border-primary bg-linear-to-br from-primary to-primary-light p-6 text-surface shadow-soft md:p-8">
         <div className="relative flex flex-col gap-3">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase text-surface/85">
             <BanknotesIcon className="size-4" />
-            Disponivel neste período
+            Disponível neste período
           </div>
-          <strong className="text-4xl font-extrabold md:text-5xl">
+          <strong className="wrap-break-word text-4xl font-extrabold md:text-5xl">
             {formatCurrency(balanceReport?.available ?? 0)}
           </strong>
-          <p className="flex items-center gap-2 text-sm text-surface/85">
-            <CalendarDaysIcon className="size-4" />
+          <p className="flex items-start gap-2 text-sm text-surface/85">
+            <CalendarDaysIcon className="size-4 shrink-0" />
             {balanceReport?.periodStart
               ? `Período atual: ${formatDateWithMonthName(
                   balanceReport.periodStart,
@@ -97,7 +97,7 @@ const HomePage = () => {
         actions={
           <Link
             to="/cartoes"
-            className="inline-flex items-center gap-2 rounded-xl px-3 p-2 text-sm font-semibold text-app-text-secondary transition-colors hover:bg-app-bg hover:text-app-text"
+            className="inline-flex items-center gap-2 rounded-lg px-3 p-2 text-sm font-semibold text-app-text-secondary transition-colors hover:bg-app-bg hover:text-app-text"
           >
             Ver cartões
             <ArrowRightIcon className="size-4" />
@@ -166,10 +166,10 @@ const HomePage = () => {
           actions={
             <Link
               to="/transacoes"
-              className="inline-flex items-center gap-2 rounded-xl px-3 p-2 text-sm font-semibold text-app-text-secondary transition-colors hover:bg-app-bg hover:text-app-text"
+              className="inline-flex items-center gap-2 rounded-lg px-2 py-0.5 text-xs font-semibold text-app-text-secondary transition-colors hover:bg-app-bg hover:text-app-text"
             >
               Ver todas
-              <ArrowRightIcon className="size-4" />
+              <ArrowRightIcon className="size-3.5" />
             </Link>
           }
           wrapperClassName="max-w-none p-5 shadow-card"
