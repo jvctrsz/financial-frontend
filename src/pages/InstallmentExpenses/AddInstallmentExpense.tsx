@@ -19,6 +19,7 @@ const AddInstallmentExpense = ({ mutate }: AddInstallmentExpenseProps) => {
     totalAmount: "",
     installmentAmount: "",
     totalInstallments: "",
+    paymentMethod: "",
     categoryId: "",
     cardId: "",
   };
@@ -38,6 +39,9 @@ const AddInstallmentExpense = ({ mutate }: AddInstallmentExpenseProps) => {
       .required("é um campo obrigatório.")
       .integer("deve ser um número inteiro.")
       .moreThan(0, "deve ser maior que 0."),
+    paymentMethod: string()
+      .oneOf(["CREDIT_CARD", "BOLETO"])
+      .required("é um campo obrigatório."),
     categoryId: string().required("é um campo obrigatório."),
     cardId: string(),
   });
@@ -47,15 +51,22 @@ const AddInstallmentExpense = ({ mutate }: AddInstallmentExpenseProps) => {
     { setSubmitting }: FormikHelpers<InstallmentExpenseFormValues>,
   ) => {
     try {
+      if (!values.paymentMethod) return;
+
       await createInstallmentExpense({
         description: values.description,
         totalAmount: Number(values.totalAmount),
         installmentAmount: Number(values.installmentAmount),
         totalInstallments: Number(values.totalInstallments),
+        paymentMethod: values.paymentMethod,
         categoryId: values.categoryId,
-        cardId: values.cardId || null,
+        ...(values.paymentMethod === "CREDIT_CARD" && {
+          cardId: values.cardId || null,
+        }),
       });
-      toast.success("Gasto parcelado cadastrado com sucesso.");
+      toast.success(
+        "Gasto parcelado cadastrado. A primeira parcela debita agora; as futuras entram quando os próximos salários forem cadastrados.",
+      );
       await mutate();
       hide();
     } catch (error) {

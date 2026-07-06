@@ -41,6 +41,7 @@ export interface FinancialPeriod {
 }
 
 export type TransactionType = "CREDIT" | "DEBIT" | "PIX";
+export type InstallmentExpensePaymentMethod = "CREDIT_CARD" | "BOLETO";
 
 export interface Transaction {
   id: string;
@@ -65,6 +66,7 @@ export interface InstallmentExpense {
   userId: string;
   categoryId: string;
   cardId: string | null;
+  paymentMethod: InstallmentExpensePaymentMethod;
   description: string;
   totalAmount: string;
   installmentAmount: string;

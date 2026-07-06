@@ -7,6 +7,11 @@ import { useCategoryOptions } from "@/hooks/useCategoryOptions";
 import { type InstallmentExpenseFormValues } from "./types";
 import { getCalculatedInstallmentAmount } from "./utils/functions";
 
+const PAYMENT_METHOD_OPTIONS: SelectOption[] = [
+  { value: "CREDIT_CARD", label: "Cartão de crédito" },
+  { value: "BOLETO", label: "Boleto" },
+];
+
 const InstallmentExpenseFields = () => {
   const { options: categoryOptions, isLoading: isCategoriesLoading } =
     useCategoryOptions();
@@ -15,9 +20,11 @@ const InstallmentExpenseFields = () => {
     useFormikContext<InstallmentExpenseFormValues>();
 
   const cardOptions: SelectOption[] = [
-    { value: "", label: "Sem cartão" },
+    { value: "", label: "Usar cartão padrão" },
     ...cards.map((card) => ({ value: card.id, label: card.name })),
   ];
+
+  const isCreditCard = values.paymentMethod === "CREDIT_CARD";
 
   const handleTotalAmountChange = (event: ChangeEvent<HTMLInputElement>) => {
     const totalAmount = event.target.value;
@@ -83,6 +90,35 @@ const InstallmentExpenseFields = () => {
         error={touched.installmentAmount ? errors.installmentAmount : undefined}
       />
       <Select
+        name="paymentMethod"
+        label="Forma de pagamento"
+        value={values.paymentMethod}
+        onChange={(value) => {
+          setFieldValue("paymentMethod", value);
+          setFieldValue("cardId", "");
+        }}
+        options={PAYMENT_METHOD_OPTIONS}
+        placeholder="Selecione"
+        error={touched.paymentMethod ? errors.paymentMethod : undefined}
+      />
+      {isCreditCard && (
+        <div className="flex flex-col gap-1">
+          <Select
+            name="cardId"
+            label="Cartão"
+            value={values.cardId}
+            onChange={(value) => setFieldValue("cardId", value)}
+            options={cardOptions}
+            placeholder={isCardsLoading ? "Carregando cartões" : "Selecione"}
+            disabled={isCardsLoading}
+            error={touched.cardId ? errors.cardId : undefined}
+          />
+          <span className="text-xs text-app-text-secondary">
+            Se não selecionar, seu cartão padrão será usado.
+          </span>
+        </div>
+      )}
+      <Select
         name="categoryId"
         label="Categoria"
         value={values.categoryId}
@@ -94,16 +130,10 @@ const InstallmentExpenseFields = () => {
         disabled={isCategoriesLoading}
         error={touched.categoryId ? errors.categoryId : undefined}
       />
-      <Select
-        name="cardId"
-        label="Cartão"
-        value={values.cardId}
-        onChange={(value) => setFieldValue("cardId", value)}
-        options={cardOptions}
-        placeholder={isCardsLoading ? "Carregando cartões" : "Selecione"}
-        disabled={isCardsLoading}
-        error={touched.cardId ? errors.cardId : undefined}
-      />
+      <p className="text-xs text-app-text-secondary">
+        A primeira parcela debita o saldo imediatamente; as próximas aparecem
+        conforme os salários futuros forem cadastrados.
+      </p>
     </div>
   );
 };

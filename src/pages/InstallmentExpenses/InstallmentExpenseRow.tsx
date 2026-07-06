@@ -18,6 +18,7 @@ const InstallmentExpenseRow = ({
   onRemove,
 }: InstallmentExpenseRowProps) => {
   const startMonth = formatDateWithMonthName(installmentExpense.startMonth);
+  const isBoleto = installmentExpense.paymentMethod === "BOLETO";
 
   return (
     <article className="flex flex-col gap-3 border-b border-app-border py-4 last:border-b-0 md:flex-row md:items-center md:justify-between">
@@ -41,7 +42,8 @@ const InstallmentExpenseRow = ({
               <CalendarDaysIcon className="size-3.5" />
               Inicio em {startMonth}
             </span>
-            {installmentExpense.card && (
+            {isBoleto && <Badge color="gray">Boleto</Badge>}
+            {!isBoleto && installmentExpense.card && (
               <span className="inline-flex items-center gap-1">
                 <CreditCardIcon className="size-3.5" />
                 {installmentExpense.card.name}

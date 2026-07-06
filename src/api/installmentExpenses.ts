@@ -1,11 +1,15 @@
 import api from "./client";
-import { type InstallmentExpense } from "@/types/api";
+import {
+  type InstallmentExpense,
+  type InstallmentExpensePaymentMethod,
+} from "@/types/api";
 
 export interface InstallmentExpensePayload {
   description: string;
   totalAmount: number;
   installmentAmount: number;
   totalInstallments: number;
+  paymentMethod: InstallmentExpensePaymentMethod;
   categoryId: string;
   cardId?: string | null;
 }
