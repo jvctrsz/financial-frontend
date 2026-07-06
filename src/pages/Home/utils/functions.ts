@@ -47,6 +47,12 @@ export const getCategoryLabel = (
   );
 };
 
+export const getCardLabel = (cards: Card[], cardId: string | null) => {
+  if (!cardId) return undefined;
+
+  return cards.find((card) => card.id === cardId)?.name;
+};
+
 export const getCategorySummaries = (
   transactions: Transaction[],
   categoryOptions: SelectOption[],

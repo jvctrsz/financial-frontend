@@ -1,6 +1,5 @@
 import {
   ArrowRightIcon,
-  ArrowUpIcon,
   BanknotesIcon,
   CalendarDaysIcon,
 } from "@heroicons/react/24/outline";
@@ -13,7 +12,9 @@ import { formatCurrency } from "@/utils/currency";
 import { formatDateWithMonthName } from "@/utils/date";
 import HomeCardPreview from "./components/HomeCardPreview/HomeCardPreview";
 import HomeSummaryCard from "./components/HomeSummaryCard/HomeSummaryCard";
+import HomeTransactionRow from "./components/HomeTransactionRow/HomeTransactionRow";
 import {
+  getCardLabel,
   getCategoryLabel,
   getCategorySummaries,
   getDefaultCard,
@@ -181,25 +182,15 @@ const HomePage = () => {
           )}
 
           {recentTransactions.map((transaction) => (
-            <div
+            <HomeTransactionRow
               key={transaction.id}
-              className="flex items-center gap-3 border-b border-app-border py-3 last:border-b-0"
-            >
-              <span className="flex size-10 items-center justify-center rounded-xl bg-danger-soft text-danger">
-                <ArrowUpIcon className="size-5" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <h3 className="truncate text-sm font-semibold text-app-text">
-                  {transaction.description}
-                </h3>
-                <p className="truncate text-xs text-app-text-secondary">
-                  {getCategoryLabel(categoryOptions, transaction.categoryId)}
-                </p>
-              </div>
-              <strong className="shrink-0 text-sm font-bold text-danger">
-                - {formatCurrency(transaction.amount)}
-              </strong>
-            </div>
+              transaction={transaction}
+              categoryName={getCategoryLabel(
+                categoryOptions,
+                transaction.categoryId,
+              )}
+              cardName={getCardLabel(cards, transaction.cardId)}
+            />
           ))}
         </Panel>
       </section>
