@@ -11,6 +11,7 @@ import { useCategoryOptions } from "@/hooks/useCategoryOptions";
 import { useTransactions } from "@/hooks/useTransactions";
 import { formatCurrency } from "@/utils/currency";
 import { formatDateWithMonthName } from "@/utils/date";
+import HomeCardPreview from "./components/HomeCardPreview/HomeCardPreview";
 import HomeSummaryCard from "./components/HomeSummaryCard/HomeSummaryCard";
 import {
   getCategoryLabel,
@@ -89,6 +90,35 @@ const HomePage = () => {
           <HomeSummaryCard key={summaryCard.title} summaryCard={summaryCard} />
         ))}
       </section>
+
+      <Panel
+        title={<h2 className="text-base font-bold text-app-text">Cartões</h2>}
+        actions={
+          <Link
+            to="/cartoes"
+            className="inline-flex items-center gap-2 rounded-xl px-3 p-2 text-sm font-semibold text-app-text-secondary transition-colors hover:bg-app-bg hover:text-app-text"
+          >
+            Ver cartões
+            <ArrowRightIcon className="size-4" />
+          </Link>
+        }
+        wrapperClassName="max-w-none p-5 shadow-card"
+        className="flex flex-col gap-4"
+      >
+        {cards.length === 0 && (
+          <p className="p-6 text-center text-sm text-app-text-secondary">
+            Nenhum cartão cadastrado ainda.
+          </p>
+        )}
+
+        {cards.length > 0 && (
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {cards.map((card) => (
+              <HomeCardPreview key={card.id} card={card} />
+            ))}
+          </div>
+        )}
+      </Panel>
 
       <section className="grid gap-6 xl:grid-cols-2">
         <Panel
