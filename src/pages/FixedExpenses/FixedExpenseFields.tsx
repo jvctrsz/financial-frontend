@@ -82,7 +82,7 @@ const FixedExpenseFields = () => {
       <Input
         name="endMonth"
         label="Até quando"
-        type="month"
+        type="date"
         value={values.endMonth}
         onChange={handleChange}
         error={touched.endMonth ? errors.endMonth : undefined}

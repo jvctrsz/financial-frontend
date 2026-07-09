@@ -3,7 +3,6 @@ import toast from "react-hot-toast";
 import { mixed, number, object, string } from "yup";
 import { createFixedExpense } from "@/api/fixedExpenses";
 import { Button, CloseButton, Panel, useAutoModal } from "@/components/ui";
-import { getFirstDayOfMonth } from "@/utils/date";
 import treatGenericError from "@/utils/treatGenericError";
 import FixedExpenseFields from "./FixedExpenseFields";
 import {
@@ -57,7 +56,7 @@ const AddFixedExpense = ({ mutate }: AddFixedExpenseProps) => {
           cardId: values.cardId || null,
         }),
         ...(values.endMonth && {
-          endMonth: getFirstDayOfMonth(values.endMonth),
+          endMonth: values.endMonth,
         }),
         startInCurrentPeriod: values.startInCurrentPeriod,
       });

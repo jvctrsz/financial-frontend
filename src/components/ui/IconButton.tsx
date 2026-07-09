@@ -1,21 +1,20 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { type ThemeColors } from "@/utils/theme";
-import { COLOR_TYPE_STYLES, type ColorType } from "./theme/colorStyles";
-import { cn } from "@/utils/cn";
 import {
+  CheckCircleIcon,
   EyeIcon,
   PencilSquareIcon,
   PlusCircleIcon,
   StarIcon,
   TrashIcon,
 } from "@heroicons/react/24/solid";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { cn } from "@/utils/cn";
+import { type ThemeColors } from "@/utils/theme";
+import { COLOR_TYPE_STYLES, type ColorType } from "./theme/colorStyles";
 
-type IconsNames = "add" | "edit" | "favorite" | "remove" | "view";
+type IconsNames = "add" | "edit" | "favorite" | "pay" | "remove" | "view";
 
-export interface IconButtonProps extends Omit<
-  ButtonHTMLAttributes<HTMLButtonElement>,
-  "children"
-> {
+export interface IconButtonProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
   name: IconsNames;
   colorType?: ColorType;
 }
@@ -38,6 +37,11 @@ const ICON_STYLES: Record<
     icon: <StarIcon className="size-4" />,
     color: "green",
     label: "Definir como padrão",
+  },
+  pay: {
+    icon: <CheckCircleIcon className="size-4" />,
+    color: "green",
+    label: "Marcar como pago",
   },
   remove: {
     icon: <TrashIcon className="size-4" />,

@@ -22,6 +22,11 @@ export const getTransactionsByPeriod = async (periodId: string) => {
   return data;
 };
 
+export const payTransaction = async (id: string) => {
+  const { data } = await api.patch<Transaction>(`/transactions/${id}/pay`);
+  return data;
+};
+
 export const deleteTransaction = async (id: string) => {
   const { data } = await api.delete<Transaction>(`/transactions/${id}`);
   return data;

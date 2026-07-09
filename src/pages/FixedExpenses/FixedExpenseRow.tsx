@@ -3,7 +3,7 @@ import {
   CalendarDaysIcon,
   CreditCardIcon,
 } from "@heroicons/react/24/outline";
-import { Badge } from "@/components/ui";
+import { Badge, IconButton } from "@/components/ui";
 import {
   TRANSACTION_TYPE_COLORS,
   TRANSACTION_TYPE_LABEL,
@@ -13,14 +13,20 @@ import { formatCurrency } from "@/utils/currency";
 import { formatDateWithMonthName } from "@/utils/date";
 import { type FixedExpense } from "./types";
 
-interface FixedExpenseListItemProps {
+interface FixedExpenseRowProps {
   fixedExpense: FixedExpense;
   currentTransaction?: Transaction;
+  onPay: (fixedExpenseId: string) => void;
 }
 
-const FixedExpenseListItem = ({
+const FixedExpenseRow = ({
   fixedExpense,
-}: FixedExpenseListItemProps) => {
+  currentTransaction,
+  onPay,
+}: FixedExpenseRowProps) => {
+  const isPending = currentTransaction?.paid === false;
+  const isPaid = currentTransaction?.paid === true;
+
   return (
     <article className="flex flex-col gap-3 border-b border-app-border py-4 last:border-b-0 md:flex-row md:items-center md:justify-between">
       <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -35,6 +41,8 @@ const FixedExpenseListItem = ({
             <Badge color={TRANSACTION_TYPE_COLORS[fixedExpense.paymentMethod]}>
               {TRANSACTION_TYPE_LABEL[fixedExpense.paymentMethod]}
             </Badge>
+            {isPending && <Badge color="gray">Pendente</Badge>}
+            {isPaid && <Badge color="green">Pago</Badge>}
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs text-app-text-secondary">
@@ -56,11 +64,21 @@ const FixedExpenseListItem = ({
         </div>
       </div>
 
-      <strong className="text-sm font-bold text-danger">
-        - {formatCurrency(fixedExpense.amount)}
-      </strong>
+      <div className="flex flex-wrap items-center justify-between gap-3 md:justify-end">
+        <strong className="text-sm font-bold text-danger">
+          - {formatCurrency(fixedExpense.amount)}
+        </strong>
+        {isPending && (
+          <IconButton
+            aria-label="Marcar gasto fixo como pago"
+            name="pay"
+            title="Marcar como pago"
+            onClick={() => onPay(fixedExpense.id)}
+          />
+        )}
+      </div>
     </article>
   );
 };
 
-export default FixedExpenseListItem;
+export default FixedExpenseRow;

@@ -1,15 +1,20 @@
 import { useRef } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
-import { AutoModal, Button, Panel } from "@/components/ui";
+import toast from "react-hot-toast";
+import { payTransaction } from "@/api/transactions";
+import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
+import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useFixedExpenses } from "@/hooks/useFixedExpenses";
 import { useTransactions } from "@/hooks/useTransactions";
+import treatGenericError from "@/utils/treatGenericError";
 import AddFixedExpense from "./AddFixedExpense";
-import FixedExpenseListItem from "./FixedExpenseListItem";
+import FixedExpenseRow from "./FixedExpenseRow";
 import { getTransactionByFixedExpenseId } from "./utils/functions";
 
 const FixedExpensesPage = () => {
   const addModalRef = useRef<AutoModalRef>(null);
+  const payConfirmRef = useRef<ConfirmModalRef<string>>(null);
   const {
     data: fixedExpenses = [],
     error: fixedExpensesError,
@@ -20,7 +25,25 @@ const FixedExpensesPage = () => {
     data: transactions = [],
     error: transactionsError,
     isLoading: isTransactionsLoading,
+    mutate: mutateTransactions,
   } = useTransactions();
+
+  const handleConfirmPay = async (fixedExpenseId: string) => {
+    const currentTransaction = getTransactionByFixedExpenseId(
+      transactions,
+      fixedExpenseId,
+    );
+
+    if (!currentTransaction) return;
+
+    try {
+      await payTransaction(currentTransaction.id);
+      toast.success("Gasto fixo marcado como pago.");
+      await mutateTransactions();
+    } catch (error) {
+      treatGenericError(error);
+    }
+  };
 
   return (
     <Panel
@@ -45,18 +68,28 @@ const FixedExpensesPage = () => {
 
       {fixedExpenses.length > 0 &&
         fixedExpenses.map((fixedExpense) => (
-          <FixedExpenseListItem
+          <FixedExpenseRow
             key={fixedExpense.id}
             fixedExpense={fixedExpense}
             currentTransaction={getTransactionByFixedExpenseId(
               transactions,
               fixedExpense.id,
             )}
+            onPay={() => payConfirmRef.current?.show(fixedExpense.id)}
           />
         ))}
       <AutoModal ref={addModalRef}>
         <AddFixedExpense mutate={mutate} />
       </AutoModal>
+      <ConfirmModal
+        ref={payConfirmRef}
+        mode="success"
+        title="Marcar como pago"
+        description="Deseja marcar este gasto fixo como pago no período atual?"
+        showInput={false}
+        confirmLabel="Marcar como pago"
+        onConfirm={handleConfirmPay}
+      />
     </Panel>
   );
 };
