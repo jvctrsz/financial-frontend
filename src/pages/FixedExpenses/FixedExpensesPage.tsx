@@ -1,15 +1,20 @@
+import { useRef } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
-import { Button, Panel } from "@/components/ui";
+import { AutoModal, Button, Panel } from "@/components/ui";
+import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { useFixedExpenses } from "@/hooks/useFixedExpenses";
 import { useTransactions } from "@/hooks/useTransactions";
+import AddFixedExpense from "./AddFixedExpense";
 import FixedExpenseListItem from "./FixedExpenseListItem";
 import { getTransactionByFixedExpenseId } from "./utils/functions";
 
 const FixedExpensesPage = () => {
+  const addModalRef = useRef<AutoModalRef>(null);
   const {
     data: fixedExpenses = [],
     error: fixedExpensesError,
     isLoading: isFixedExpensesLoading,
+    mutate,
   } = useFixedExpenses();
   const {
     data: transactions = [],
@@ -22,7 +27,7 @@ const FixedExpensesPage = () => {
       title="Gastos fixos"
       subtitle="Acompanhe despesas recorrentes, cartões vinculados e vigência de cada compromisso."
       actions={
-        <Button type="button" disabled>
+        <Button type="button" onClick={() => addModalRef.current?.show()}>
           <PlusIcon className="size-4" />
           Novo gasto fixo
         </Button>
@@ -49,6 +54,9 @@ const FixedExpensesPage = () => {
             )}
           />
         ))}
+      <AutoModal ref={addModalRef}>
+        <AddFixedExpense mutate={mutate} />
+      </AutoModal>
     </Panel>
   );
 };

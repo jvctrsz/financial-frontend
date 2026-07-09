@@ -30,3 +30,13 @@ export interface CreateFixedExpensePayload {
   endMonth?: string | null;
   startInCurrentPeriod: boolean;
 }
+
+export interface FixedExpenseFormValues {
+  name: string;
+  amount: string;
+  categoryId: string;
+  paymentMethod: FixedExpensePaymentMethod;
+  cardId: string;
+  endMonth: string;
+  startInCurrentPeriod: boolean;
+}
