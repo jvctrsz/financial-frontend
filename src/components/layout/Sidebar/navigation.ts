@@ -3,6 +3,7 @@ import {
   CreditCardIcon,
   HomeIcon,
   CurrencyDollarIcon,
+  CalendarDaysIcon,
   RectangleStackIcon,
   TagIcon,
 } from "@heroicons/react/24/outline";
@@ -33,6 +34,11 @@ export const NAVIGATION: NavItem[] = [
     label: "Gastos parcelados",
     icon: RectangleStackIcon,
     path: "/gastos-parcelados",
+  },
+  {
+    label: "Gastos fixos",
+    icon: CalendarDaysIcon,
+    path: "/gastos-fixos",
   },
   {
     label: "Salários",

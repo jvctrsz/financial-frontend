@@ -7,6 +7,7 @@ import UserMenu from "@/components/layout/UserMenu/UserMenu";
 const PAGE_TITLES: Record<string, string> = {
   "/": "Inicio",
   "/cartoes": "Cartões",
+  "/gastos-fixos": "Gastos fixos",
 };
 
 const AppLayout = () => {

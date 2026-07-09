@@ -9,6 +9,9 @@ const ErrorPage = lazy(() => import("@/pages/Error/ErrorPage"));
 const CardsPage = lazy(() => import("@/pages/Cards/CardsPage"));
 const CategoriesPage = lazy(() => import("@/pages/Categories"));
 const HomePage = lazy(() => import("@/pages/Home/HomePage"));
+const FixedExpensesPage = lazy(
+  () => import("@/pages/FixedExpenses/FixedExpensesPage"),
+);
 const InstallmentExpensesPage = lazy(
   () => import("@/pages/InstallmentExpenses/InstallmentExpensesPage"),
 );
@@ -42,6 +45,10 @@ export const router = createBrowserRouter([
           {
             path: "/gastos-parcelados",
             element: withSuspense(<InstallmentExpensesPage />),
+          },
+          {
+            path: "/gastos-fixos",
+            element: withSuspense(<FixedExpensesPage />),
           },
           { path: "/salarios", element: withSuspense(<SalariesPage />) },
           { path: "/transacoes", element: withSuspense(<TransactionsPage />) },
