@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
+import { deleteFixedExpense } from "@/api/fixedExpenses";
 import { payTransaction } from "@/api/transactions";
 import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
@@ -15,6 +16,7 @@ import { getTransactionByFixedExpenseId } from "./utils/functions";
 const FixedExpensesPage = () => {
   const addModalRef = useRef<AutoModalRef>(null);
   const payConfirmRef = useRef<ConfirmModalRef<string>>(null);
+  const removeConfirmRef = useRef<ConfirmModalRef<string>>(null);
   const {
     data: fixedExpenses = [],
     error: fixedExpensesError,
@@ -45,6 +47,23 @@ const FixedExpensesPage = () => {
     }
   };
 
+  const handleConfirmRemove = async (fixedExpenseId: string) => {
+    const fixedExpense = fixedExpenses.find(
+      (fixedExpense) => fixedExpense.id === fixedExpenseId,
+    );
+
+    if (!fixedExpense) return;
+
+    try {
+      await deleteFixedExpense(fixedExpense.id);
+      toast.success("Gasto fixo excluído com sucesso.");
+      await mutate();
+      await mutateTransactions();
+    } catch (error) {
+      treatGenericError(error);
+    }
+  };
+
   return (
     <Panel
       title="Gastos fixos"
@@ -52,7 +71,7 @@ const FixedExpensesPage = () => {
       actions={
         <Button type="button" onClick={() => addModalRef.current?.show()}>
           <PlusIcon className="size-4" />
-          Novo gasto fixo
+          Novo gasto
         </Button>
       }
       isLoading={isFixedExpensesLoading || isTransactionsLoading}
@@ -76,6 +95,7 @@ const FixedExpensesPage = () => {
               fixedExpense.id,
             )}
             onPay={() => payConfirmRef.current?.show(fixedExpense.id)}
+            onRemove={() => removeConfirmRef.current?.show(fixedExpense.id)}
           />
         ))}
       <AutoModal ref={addModalRef}>
@@ -89,6 +109,14 @@ const FixedExpensesPage = () => {
         showInput={false}
         confirmLabel="Marcar como pago"
         onConfirm={handleConfirmPay}
+      />
+      <ConfirmModal
+        ref={removeConfirmRef}
+        title="Excluir gasto fixo"
+        description="Deseja realmente excluir este gasto fixo? As transações passadas serão preservadas; apenas transações futuras ainda não lançadas serão removidas."
+        showInput={false}
+        confirmLabel="Excluir"
+        onConfirm={handleConfirmRemove}
       />
     </Panel>
   );

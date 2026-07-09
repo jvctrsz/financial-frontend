@@ -13,8 +13,10 @@ import { COLOR_TYPE_STYLES, type ColorType } from "./theme/colorStyles";
 
 type IconsNames = "add" | "edit" | "favorite" | "pay" | "remove" | "view";
 
-export interface IconButtonProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
+export interface IconButtonProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "children"
+> {
   name: IconsNames;
   colorType?: ColorType;
 }

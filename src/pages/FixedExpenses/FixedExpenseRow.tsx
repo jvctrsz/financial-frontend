@@ -17,12 +17,14 @@ interface FixedExpenseRowProps {
   fixedExpense: FixedExpense;
   currentTransaction?: Transaction;
   onPay: (fixedExpenseId: string) => void;
+  onRemove: (fixedExpenseId: string) => void;
 }
 
 const FixedExpenseRow = ({
   fixedExpense,
   currentTransaction,
   onPay,
+  onRemove,
 }: FixedExpenseRowProps) => {
   const isPending = currentTransaction?.paid === false;
   const isPaid = currentTransaction?.paid === true;
@@ -68,14 +70,22 @@ const FixedExpenseRow = ({
         <strong className="text-sm font-bold text-danger">
           - {formatCurrency(fixedExpense.amount)}
         </strong>
-        {isPending && (
+        <div className="flex items-center gap-2">
+          {isPending && (
+            <IconButton
+              aria-label="Marcar gasto fixo como pago"
+              name="pay"
+              title="Marcar como pago"
+              onClick={() => onPay(fixedExpense.id)}
+            />
+          )}
           <IconButton
-            aria-label="Marcar gasto fixo como pago"
-            name="pay"
-            title="Marcar como pago"
-            onClick={() => onPay(fixedExpense.id)}
+            aria-label="Remover gasto fixo"
+            name="remove"
+            title="Remover gasto fixo"
+            onClick={() => onRemove(fixedExpense.id)}
           />
-        )}
+        </div>
       </div>
     </article>
   );
