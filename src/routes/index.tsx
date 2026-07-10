@@ -15,6 +15,7 @@ const FixedExpensesPage = lazy(
 const InstallmentExpensesPage = lazy(
   () => import("@/pages/InstallmentExpenses/InstallmentExpensesPage"),
 );
+const IncomesPage = lazy(() => import("@/pages/Incomes/IncomesPage"));
 const LoginPage = lazy(() => import("@/pages/Login/LoginPage"));
 const NotFoundPage = lazy(() => import("@/pages/NotFound/NotFoundPage"));
 const RegisterPage = lazy(() => import("@/pages/Register/RegisterPage"));
@@ -50,6 +51,7 @@ export const router = createBrowserRouter([
             path: "/gastos-fixos",
             element: withSuspense(<FixedExpensesPage />),
           },
+          { path: "/entradas", element: withSuspense(<IncomesPage />) },
           { path: "/salarios", element: withSuspense(<SalariesPage />) },
           { path: "/transacoes", element: withSuspense(<TransactionsPage />) },
           { path: "*", element: withSuspense(<NotFoundPage />) },

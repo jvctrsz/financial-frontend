@@ -14,8 +14,9 @@ export const TRANSACTION_TYPE_COLORS: TransactionTypeMap<ThemeColors> = {
   PIX: "green",
 };
 
-export const TRANSACTION_TYPE_OPTIONS: SelectOption[] =
-  Object.entries(TRANSACTION_TYPE_LABEL).map(([value, label]) => ({
-    value,
-    label,
-  }));
+export const TRANSACTION_TYPE_OPTIONS: SelectOption[] = Object.entries(
+  TRANSACTION_TYPE_LABEL,
+).map(([value, label]) => ({
+  value,
+  label,
+}));
