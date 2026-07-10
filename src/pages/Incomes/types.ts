@@ -15,3 +15,10 @@ export interface CreateIncomePayload {
   month: string;
   includeInBalance: boolean;
 }
+
+export interface IncomeFormValues {
+  description: string;
+  amount: string;
+  month: string;
+  includeInBalance: boolean;
+}

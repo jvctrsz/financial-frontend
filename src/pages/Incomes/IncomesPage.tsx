@@ -1,18 +1,26 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { PlusIcon, WalletIcon } from "@heroicons/react/24/outline";
-import { Badge, Button, Input, Panel } from "@/components/ui";
+import { AutoModal, Badge, Button, Input, Panel } from "@/components/ui";
+import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { useIncomes } from "@/hooks/useIncomes";
 import { formatCurrency } from "@/utils/currency";
 import { formatDateWithMonthName } from "@/utils/date";
+import AddIncome from "./AddIncome";
 import {
   getCurrentReferenceDate,
   getReferenceMonthQuery,
 } from "./utils/functions";
 
 const IncomesPage = () => {
+  const addModalRef = useRef<AutoModalRef>(null);
   const [selectedDate, setSelectedDate] = useState(getCurrentReferenceDate);
   const selectedMonth = getReferenceMonthQuery(selectedDate);
-  const { data: incomes = [], error, isLoading } = useIncomes(selectedMonth);
+  const {
+    data: incomes = [],
+    error,
+    isLoading,
+    mutate,
+  } = useIncomes(selectedMonth);
 
   return (
     <Panel
@@ -27,7 +35,11 @@ const IncomesPage = () => {
             value={selectedDate}
             onChange={(event) => setSelectedDate(event.target.value)}
           />
-          <Button type="button" className="self-end">
+          <Button
+            type="button"
+            className="self-end"
+            onClick={() => addModalRef.current?.show()}
+          >
             <PlusIcon className="size-4" />
             Nova entrada
           </Button>
@@ -76,6 +88,9 @@ const IncomesPage = () => {
             </div>
           </article>
         ))}
+      <AutoModal ref={addModalRef}>
+        <AddIncome mutate={mutate} />
+      </AutoModal>
     </Panel>
   );
 };
