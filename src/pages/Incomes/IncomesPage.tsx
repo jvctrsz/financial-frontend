@@ -1,8 +1,12 @@
 import { useRef, useState } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
-import { AutoModal, Button, Input, Panel } from "@/components/ui";
+import toast from "react-hot-toast";
+import { deleteIncome } from "@/api/incomes";
+import { AutoModal, Button, ConfirmModal, Input, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
+import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useIncomes } from "@/hooks/useIncomes";
+import treatGenericError from "@/utils/treatGenericError";
 import AddIncome from "./AddIncome";
 import IncomeRow from "./IncomeRow";
 import {
@@ -12,6 +16,7 @@ import {
 
 const IncomesPage = () => {
   const addModalRef = useRef<AutoModalRef>(null);
+  const confirmRef = useRef<ConfirmModalRef<string>>(null);
   const [selectedDate, setSelectedDate] = useState(getCurrentReferenceDate);
   const selectedMonth = getReferenceMonthQuery(selectedDate);
   const {
@@ -20,6 +25,20 @@ const IncomesPage = () => {
     isLoading,
     mutate,
   } = useIncomes(selectedMonth);
+
+  const handleConfirmRemove = async (incomeId: string) => {
+    const income = incomes.find((income) => income.id === incomeId);
+
+    if (!income) return;
+
+    try {
+      await deleteIncome(income.id);
+      toast.success("Entrada removida com sucesso.");
+      await mutate();
+    } catch (error) {
+      treatGenericError(error);
+    }
+  };
 
   return (
     <Panel
@@ -57,11 +76,23 @@ const IncomesPage = () => {
 
       {incomes.length > 0 &&
         incomes.map((income) => (
-          <IncomeRow key={income.id} income={income} />
+          <IncomeRow
+            key={income.id}
+            income={income}
+            onRemove={() => confirmRef.current?.show(income.id)}
+          />
         ))}
       <AutoModal ref={addModalRef}>
         <AddIncome mutate={mutate} />
       </AutoModal>
+      <ConfirmModal
+        ref={confirmRef}
+        title="Remover entrada"
+        description="Deseja realmente remover esta entrada?"
+        showInput={false}
+        confirmLabel="Remover"
+        onConfirm={handleConfirmRemove}
+      />
     </Panel>
   );
 };

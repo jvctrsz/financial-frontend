@@ -1,14 +1,15 @@
 import { WalletIcon } from "@heroicons/react/24/outline";
-import { Badge } from "@/components/ui";
+import { Badge, IconButton } from "@/components/ui";
 import { formatCurrency } from "@/utils/currency";
 import { formatDateWithMonthName } from "@/utils/date";
 import { type Income } from "./types";
 
 interface IncomeRowProps {
   income: Income;
+  onRemove: () => void;
 }
 
-const IncomeRow = ({ income }: IncomeRowProps) => {
+const IncomeRow = ({ income, onRemove }: IncomeRowProps) => {
   return (
     <article className="flex w-full flex-col gap-3 border-b border-app-border p-4 last:border-b-0 md:flex-row md:items-center md:justify-between">
       <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -34,6 +35,7 @@ const IncomeRow = ({ income }: IncomeRowProps) => {
         <strong className="text-sm font-bold text-success">
           + {formatCurrency(income.amount)}
         </strong>
+        <IconButton name="remove" onClick={onRemove} />
       </div>
     </article>
   );
