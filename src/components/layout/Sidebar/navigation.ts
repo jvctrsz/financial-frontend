@@ -7,6 +7,7 @@ import {
   RectangleStackIcon,
   TagIcon,
   WalletIcon,
+  ArchiveBoxIcon,
 } from "@heroicons/react/24/outline";
 import { type NavItem } from "./types";
 
@@ -40,6 +41,11 @@ export const NAVIGATION: NavItem[] = [
     label: "Gastos fixos",
     icon: CalendarDaysIcon,
     path: "/gastos-fixos",
+  },
+  {
+    label: "Gastos à parte",
+    icon: ArchiveBoxIcon,
+    path: "/gastos-a-parte",
   },
   {
     label: "Entradas",
