@@ -54,9 +54,10 @@ const BillingReportTab = ({
 
           <section className="grid gap-5 lg:grid-cols-2">
             {report.cards.map((card) => (
-              <article
+              <Panel
                 key={card.cardId}
-                className="overflow-hidden rounded-2xl border border-app-border bg-surface shadow-card"
+                wrapperClassName="max-w-none gap-0 overflow-hidden p-0 shadow-card"
+                className="flex flex-col"
               >
                 <header className="flex flex-col gap-1 bg-linear-to-br from-primary to-primary-light p-5 text-surface">
                   <span className="text-sm font-bold">{card.cardName}</span>
@@ -90,7 +91,7 @@ const BillingReportTab = ({
                     </div>
                   ))}
                 </div>
-              </article>
+              </Panel>
             ))}
           </section>
         </>
