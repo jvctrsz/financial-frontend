@@ -1,8 +1,6 @@
 import { useState } from "react";
-import { Tab, TabGroup, TabList, TabPanel, TabPanels } from "@headlessui/react";
 import { BanknotesIcon } from "@heroicons/react/24/outline";
-import { Panel, Select } from "@/components/ui";
-import { cn } from "@/utils/cn";
+import { Panel, Select, Tabs } from "@/components/ui";
 import { formatCurrency } from "@/utils/currency";
 import {
   BILLING_CARDS,
@@ -23,25 +21,12 @@ const ReportsPage = () => {
       wrapperClassName="max-w-none p-6 shadow-card"
       className="flex flex-col gap-6"
     >
-      <TabGroup>
-        <TabList className="flex gap-1 border-b border-app-border">
-          {["Período", "Faturas"].map((label) => (
-            <Tab
-              key={label}
-              className={({ selected }) =>
-                cn(
-                  "border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-app-text-secondary outline-none transition-colors hover:text-app-text focus:bg-primary-soft",
-                  selected && "border-primary text-primary",
-                )
-              }
-            >
-              {label}
-            </Tab>
-          ))}
-        </TabList>
-
-        <TabPanels className="mt-6">
-          <TabPanel className="flex flex-col gap-6 outline-none">
+      <Tabs
+        items={[
+          {
+            label: "Período",
+            content: (
+              <div className="flex flex-col gap-6">
             <section className="grid gap-4 md:grid-cols-3">
               <div className="flex flex-col gap-2 rounded-2xl bg-linear-to-br from-primary to-primary-light p-5 text-surface shadow-soft">
                 <span className="flex items-center gap-2 text-xs font-semibold uppercase text-surface/85">
@@ -98,9 +83,13 @@ const ReportsPage = () => {
                 </div>
               ))}
             </Panel>
-          </TabPanel>
-
-          <TabPanel className="flex flex-col gap-6 outline-none">
+              </div>
+            ),
+          },
+          {
+            label: "Faturas",
+            content: (
+              <div className="flex flex-col gap-6">
             <Select
               name="billing-month"
               label="Mês da fatura"
@@ -145,9 +134,11 @@ const ReportsPage = () => {
                 </article>
               ))}
             </section>
-          </TabPanel>
-        </TabPanels>
-      </TabGroup>
+              </div>
+            ),
+          },
+        ]}
+      />
     </Panel>
   );
 };
