@@ -62,7 +62,7 @@ const UserMenu = () => {
             className="z-50 mt-2 w-52 rounded-xl border border-app-border bg-surface p-2 shadow-soft"
           >
             <UserMenuItem
-              to="/settings/profile"
+              to="/perfil"
               icon={<UserIcon className="size-4 text-app-text-secondary" />}
             >
               Perfil

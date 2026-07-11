@@ -21,6 +21,7 @@ const AsideExpensesPage = lazy(
 );
 const LoginPage = lazy(() => import("@/pages/Login/LoginPage"));
 const NotFoundPage = lazy(() => import("@/pages/NotFound/NotFoundPage"));
+const ProfilePage = lazy(() => import("@/pages/Profile/ProfilePage"));
 const RegisterPage = lazy(() => import("@/pages/Register/RegisterPage"));
 const ReportsPage = lazy(() => import("@/pages/Reports/ReportsPage"));
 const SalariesPage = lazy(() => import("@/pages/Salaries/SalariesPage"));
@@ -62,6 +63,7 @@ export const router = createBrowserRouter([
           },
           { path: "/salarios", element: withSuspense(<SalariesPage />) },
           { path: "/relatorios", element: withSuspense(<ReportsPage />) },
+          { path: "/perfil", element: withSuspense(<ProfilePage />) },
           { path: "/transacoes", element: withSuspense(<TransactionsPage />) },
           { path: "*", element: withSuspense(<NotFoundPage />) },
         ],
