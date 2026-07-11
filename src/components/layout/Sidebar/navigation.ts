@@ -8,6 +8,7 @@ import {
   TagIcon,
   WalletIcon,
   ArchiveBoxIcon,
+  ChartBarSquareIcon,
 } from "@heroicons/react/24/outline";
 import { type NavItem } from "./types";
 
@@ -56,5 +57,10 @@ export const NAVIGATION: NavItem[] = [
     label: "Salários",
     icon: CurrencyDollarIcon,
     path: "/salarios",
+  },
+  {
+    label: "Relatórios",
+    icon: ChartBarSquareIcon,
+    path: "/relatorios",
   },
 ];
