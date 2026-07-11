@@ -25,3 +25,24 @@ export interface PeriodReport {
   totals: PeriodReportTotals;
   byCategory: PeriodReportCategory[];
 }
+
+export interface BillingTransaction {
+  id: string;
+  description: string;
+  amount: number;
+  transactionDate: string;
+  billingDate: string;
+}
+
+export interface BillingCard {
+  cardId: string;
+  cardName: string;
+  total: number;
+  transactions: BillingTransaction[];
+}
+
+export interface BillingReport {
+  month: string;
+  total: number;
+  cards: BillingCard[];
+}
