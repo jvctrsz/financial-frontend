@@ -77,3 +77,27 @@ export const COLOR_TYPE_STYLES: Record<
       "border border-transparent text-app-text-secondary hover:bg-app-bg",
   },
 };
+
+export const TAB_ACTIVE_COLOR_STYLES: Record<ThemeColors, string> = {
+  brown: "border-brown-600 text-brown-600",
+  slate: "border-slate-600 text-slate-600",
+  gray: "border-gray-600 text-gray-600",
+  red: "border-red-600 text-red-600",
+  orange: "border-orange-600 text-orange-600",
+  amber: "border-amber-600 text-amber-600",
+  yellow: "border-yellow-600 text-yellow-600",
+  lime: "border-lime-600 text-lime-600",
+  green: "border-green-600 text-green-600",
+  emerald: "border-emerald-600 text-emerald-600",
+  teal: "border-teal-600 text-teal-600",
+  cyan: "border-cyan-600 text-cyan-600",
+  sky: "border-sky-600 text-sky-600",
+  blue: "border-blue-600 text-blue-600",
+  indigo: "border-indigo-600 text-indigo-600",
+  violet: "border-primary text-primary",
+  purple: "border-purple-600 text-purple-600",
+  fuchsia: "border-fuchsia-600 text-fuchsia-600",
+  pink: "border-pink-600 text-pink-600",
+  rose: "border-rose-600 text-rose-600",
+  transparent: "border-app-border text-app-text",
+};
