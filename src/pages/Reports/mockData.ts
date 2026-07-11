@@ -1,16 +1,3 @@
-export const PERIOD_SUMMARY = {
-  available: 1850,
-  incomes: 4200,
-  expenses: 2350,
-};
-
-export const CATEGORY_EXPENSES = [
-  { name: "Moradia", amount: 1200, percentage: 51 },
-  { name: "Alimentação", amount: 560, percentage: 24 },
-  { name: "Transporte", amount: 350, percentage: 15 },
-  { name: "Lazer", amount: 240, percentage: 10 },
-];
-
 export const BILLING_MONTH_OPTIONS = [
   { value: "2026-07", label: "Julho de 2026" },
   { value: "2026-06", label: "Junho de 2026" },
