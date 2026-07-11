@@ -95,3 +95,16 @@ export interface CreateSalaryResponse {
   salary: Salary;
   period: FinancialPeriod;
 }
+
+export interface CurrentUser {
+  id: string;
+  name: string;
+  email: string;
+  createdAt: string;
+}
+
+export interface UpdateUserPayload {
+  name?: string;
+  email?: string;
+  password?: string;
+}

@@ -11,11 +11,12 @@ import treatGenericError from "@/utils/treatGenericError";
 import { useNavigate } from "react-router-dom";
 import UserMenuItem from "./UserMenuItem";
 import { cn } from "@/utils/cn";
-
-const USER_NAME = "Usuário";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
 
 const UserMenu = () => {
   const navigate = useNavigate();
+  const { data: currentUser } = useCurrentUser();
+  const userName = currentUser?.name ?? "";
 
   const clearSession = () => {
     unauthenticUser();
@@ -38,11 +39,11 @@ const UserMenu = () => {
         <>
           <PopoverButton className="flex items-center gap-2.5 rounded-xl border-0 bg-transparent py-1.5 pl-1.5 pr-2 text-left transition-colors hover:bg-app-bg focus:outline-none data-open:bg-app-bg">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-primary-light to-primary text-sm font-bold text-white">
-              {USER_NAME.at(0)}
+              {userName.at(0)}
             </span>
             <span className="hidden md:block">
               <span className="block text-sm font-semibold text-app-text">
-                {USER_NAME}
+                {userName}
               </span>
               <span className="block text-xs font-normal text-app-text-secondary">
                 Gerenciar
