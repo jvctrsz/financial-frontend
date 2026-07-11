@@ -1,19 +1,34 @@
 import { useRef } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
-import { AutoModal, Button, Panel } from "@/components/ui";
+import toast from "react-hot-toast";
+import { finishAsideExpense } from "@/api/asideExpenses";
+import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
+import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useAsideExpenses } from "@/hooks/useAsideExpenses";
+import treatGenericError from "@/utils/treatGenericError";
 import AddAsideExpense from "./AddAsideExpense";
 import AsideExpenseRow from "./AsideExpenseRow";
 
 const AsideExpensesPage = () => {
   const addModalRef = useRef<AutoModalRef>(null);
+  const finishConfirmRef = useRef<ConfirmModalRef<string>>(null);
   const {
     data: asideExpenses = [],
     error,
     isLoading,
     mutate,
   } = useAsideExpenses();
+
+  const handleConfirmFinish = async (asideExpenseId: string) => {
+    try {
+      await finishAsideExpense(asideExpenseId);
+      toast.success("Recorrência finalizada com sucesso.");
+      await mutate();
+    } catch (error) {
+      treatGenericError(error);
+    }
+  };
 
   return (
     <Panel
@@ -41,11 +56,21 @@ const AsideExpensesPage = () => {
           <AsideExpenseRow
             key={asideExpense.id}
             asideExpense={asideExpense}
+            onFinish={() => finishConfirmRef.current?.show(asideExpense.id)}
           />
         ))}
       <AutoModal ref={addModalRef}>
         <AddAsideExpense mutate={mutate} />
       </AutoModal>
+      <ConfirmModal
+        ref={finishConfirmRef}
+        mode="warning"
+        title="Finalizar recorrência"
+        description="Deseja encerrar esta recorrência no mês atual? Os meses já calculados no histórico não serão afetados; apenas os períodos futuros deixarão de considerar este gasto."
+        showInput={false}
+        confirmLabel="Finalizar"
+        onConfirm={handleConfirmFinish}
+      />
     </Panel>
   );
 };

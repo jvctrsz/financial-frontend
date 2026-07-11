@@ -18,10 +18,6 @@ export interface CreateAsideExpensePayload {
   recurrent: boolean;
 }
 
-export interface FinishAsideExpensePayload {
-  endMonth?: string | null;
-}
-
 export interface AsideExpenseFormValues {
   description: string;
   amount: string;

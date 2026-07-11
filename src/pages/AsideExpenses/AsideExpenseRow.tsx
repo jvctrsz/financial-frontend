@@ -1,14 +1,18 @@
 import { BanknotesIcon } from "@heroicons/react/24/outline";
-import { Badge } from "@/components/ui";
+import { Badge, IconButton } from "@/components/ui";
 import { formatCurrency } from "@/utils/currency";
 import { formatDateWithMonthName } from "@/utils/date";
 import { type AsideExpense } from "./types";
 
 interface AsideExpenseRowProps {
   asideExpense: AsideExpense;
+  onFinish: () => void;
 }
 
-const AsideExpenseRow = ({ asideExpense }: AsideExpenseRowProps) => {
+const AsideExpenseRow = ({
+  asideExpense,
+  onFinish,
+}: AsideExpenseRowProps) => {
   return (
     <article className="flex flex-col gap-3 border-b border-app-border py-4 last:border-b-0 md:flex-row md:items-center md:justify-between">
       <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -35,9 +39,19 @@ const AsideExpenseRow = ({ asideExpense }: AsideExpenseRowProps) => {
         </div>
       </div>
 
-      <strong className="text-sm font-bold text-danger">
-        - {formatCurrency(asideExpense.amount)}
-      </strong>
+      <div className="flex items-center justify-between gap-3 md:justify-end">
+        <strong className="text-sm font-bold text-danger">
+          - {formatCurrency(asideExpense.amount)}
+        </strong>
+        {asideExpense.recurrent && (
+          <IconButton
+            name="finish"
+            aria-label="Finalizar recorrência"
+            title="Finalizar recorrência"
+            onClick={onFinish}
+          />
+        )}
+      </div>
     </article>
   );
 };

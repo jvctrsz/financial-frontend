@@ -2,7 +2,6 @@ import api from "./client";
 import {
   type AsideExpense,
   type CreateAsideExpensePayload,
-  type FinishAsideExpensePayload,
 } from "@/pages/AsideExpenses/types";
 import treatGenericError from "@/utils/treatGenericError";
 
@@ -38,14 +37,10 @@ export const deleteAsideExpense = async (id: string) => {
   }
 };
 
-export const finishAsideExpense = async (
-  id: string,
-  payload: FinishAsideExpensePayload,
-) => {
+export const finishAsideExpense = async (id: string) => {
   try {
     const { data } = await api.patch<AsideExpense>(
       `/aside-expenses/${id}/finish`,
-      payload,
     );
     return data;
   } catch (error) {
