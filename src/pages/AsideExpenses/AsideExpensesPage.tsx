@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
-import { finishAsideExpense } from "@/api/asideExpenses";
+import { deleteAsideExpense, finishAsideExpense } from "@/api/asideExpenses";
 import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
@@ -13,6 +13,7 @@ import AsideExpenseRow from "./AsideExpenseRow";
 const AsideExpensesPage = () => {
   const addModalRef = useRef<AutoModalRef>(null);
   const finishConfirmRef = useRef<ConfirmModalRef<string>>(null);
+  const removeConfirmRef = useRef<ConfirmModalRef<string>>(null);
   const {
     data: asideExpenses = [],
     error,
@@ -24,6 +25,22 @@ const AsideExpensesPage = () => {
     try {
       await finishAsideExpense(asideExpenseId);
       toast.success("Recorrência finalizada com sucesso.");
+      await mutate();
+    } catch (error) {
+      treatGenericError(error);
+    }
+  };
+
+  const handleConfirmRemove = async (asideExpenseId: string) => {
+    const asideExpense = asideExpenses.find(
+      (asideExpense) => asideExpense.id === asideExpenseId,
+    );
+
+    if (!asideExpense) return;
+
+    try {
+      await deleteAsideExpense(asideExpense.id);
+      toast.success("Gasto à parte removido com sucesso.");
       await mutate();
     } catch (error) {
       treatGenericError(error);
@@ -57,6 +74,7 @@ const AsideExpensesPage = () => {
             key={asideExpense.id}
             asideExpense={asideExpense}
             onFinish={() => finishConfirmRef.current?.show(asideExpense.id)}
+            onRemove={() => removeConfirmRef.current?.show(asideExpense.id)}
           />
         ))}
       <AutoModal ref={addModalRef}>
@@ -70,6 +88,14 @@ const AsideExpensesPage = () => {
         showInput={false}
         confirmLabel="Finalizar"
         onConfirm={handleConfirmFinish}
+      />
+      <ConfirmModal
+        ref={removeConfirmRef}
+        title="Remover gasto à parte"
+        description="Deseja realmente remover este gasto à parte? A exclusão vale para os próximos períodos, enquanto o histórico já calculado será preservado."
+        showInput={false}
+        confirmLabel="Remover"
+        onConfirm={handleConfirmRemove}
       />
     </Panel>
   );

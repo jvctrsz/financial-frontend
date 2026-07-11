@@ -7,11 +7,13 @@ import { type AsideExpense } from "./types";
 interface AsideExpenseRowProps {
   asideExpense: AsideExpense;
   onFinish: () => void;
+  onRemove: () => void;
 }
 
 const AsideExpenseRow = ({
   asideExpense,
   onFinish,
+  onRemove,
 }: AsideExpenseRowProps) => {
   return (
     <article className="flex flex-col gap-3 border-b border-app-border py-4 last:border-b-0 md:flex-row md:items-center md:justify-between">
@@ -43,14 +45,22 @@ const AsideExpenseRow = ({
         <strong className="text-sm font-bold text-danger">
           - {formatCurrency(asideExpense.amount)}
         </strong>
-        {asideExpense.recurrent && (
+        <div className="flex items-center gap-2">
+          {asideExpense.recurrent && (
+            <IconButton
+              name="finish"
+              aria-label="Finalizar recorrência"
+              title="Finalizar recorrência"
+              onClick={onFinish}
+            />
+          )}
           <IconButton
-            name="finish"
-            aria-label="Finalizar recorrência"
-            title="Finalizar recorrência"
-            onClick={onFinish}
+            name="remove"
+            aria-label="Remover gasto à parte"
+            title="Remover gasto à parte"
+            onClick={onRemove}
           />
-        )}
+        </div>
       </div>
     </article>
   );
