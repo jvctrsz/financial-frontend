@@ -65,11 +65,11 @@ const IncomesPage = () => {
       }
       isLoading={isLoading}
       hasError={!!error}
-      wrapperClassName="max-w-none p-6 shadow-card"
+      wrapperClassName="max-w-none shadow-card"
       className="flex flex-col"
     >
       {incomes.length === 0 && (
-        <p className="flex flex-col items-center gap-4 p-10 text-center text-sm text-app-text-secondary">
+        <p className="flex flex-col items-center gap-4 p-4 text-center text-sm text-app-text-secondary">
           Nenhuma entrada cadastrada para este mês.
         </p>
       )}

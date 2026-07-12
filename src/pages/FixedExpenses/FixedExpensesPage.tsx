@@ -76,11 +76,11 @@ const FixedExpensesPage = () => {
       }
       isLoading={isFixedExpensesLoading || isTransactionsLoading}
       hasError={!!fixedExpensesError || !!transactionsError}
-      wrapperClassName="max-w-none p-6 shadow-card"
+      wrapperClassName="max-w-none shadow-card"
       className="flex flex-col"
     >
       {fixedExpenses.length === 0 && (
-        <p className="flex flex-col items-center gap-4 p-10 text-center text-sm text-app-text-secondary">
+        <p className="flex flex-col items-center gap-4 p-4 text-center text-sm text-app-text-secondary">
           Nenhum gasto fixo cadastrado ainda.
         </p>
       )}

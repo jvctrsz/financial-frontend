@@ -34,6 +34,7 @@ const InstallmentExpenseRow = ({
             <Badge color="violet">
               {installmentExpense.totalInstallments} parcelas
             </Badge>
+            {isBoleto && <Badge color="gray">Boleto</Badge>}
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs text-app-text-secondary">
@@ -42,7 +43,6 @@ const InstallmentExpenseRow = ({
               <CalendarDaysIcon className="size-3.5" />
               Início em {startMonth}
             </span>
-            {isBoleto && <Badge color="gray">Boleto</Badge>}
             {!isBoleto && installmentExpense.card && (
               <span className="inline-flex items-center gap-1">
                 <CreditCardIcon className="size-3.5" />

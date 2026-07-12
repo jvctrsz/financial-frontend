@@ -26,9 +26,7 @@ const AsideExpenseRow = ({
             <strong className="wrap-break-word text-sm font-semibold text-app-text">
               {asideExpense.description}
             </strong>
-            {asideExpense.recurrent && (
-              <Badge color="violet">Recorrente</Badge>
-            )}
+            {asideExpense.recurrent && <Badge color="violet">Recorrente</Badge>}
           </div>
           <span className="text-xs text-app-text-secondary">
             A partir de {formatDateWithMonthName(asideExpense.startMonth)}
@@ -41,7 +39,7 @@ const AsideExpenseRow = ({
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-3 md:justify-end">
+      <div className="flex flex-wrap items-center justify-between gap-3 md:justify-end">
         <strong className="text-sm font-bold text-danger">
           - {formatCurrency(asideExpense.amount)}
         </strong>

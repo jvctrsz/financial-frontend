@@ -19,13 +19,16 @@ const PeriodReportTab = () => {
       }
       isLoading={isLoading}
       hasError={!!error}
-      wrapperClassName="max-w-none p-5 shadow-card"
-      className="flex flex-col gap-6"
+      wrapperClassName="max-w-none shadow-card"
+      className="flex flex-col gap-4"
     >
       {report && (
         <>
           <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-            <div className="flex flex-col gap-2 rounded-2xl bg-linear-to-br from-primary to-primary-light p-5 text-surface shadow-soft md:col-span-2 xl:col-span-1">
+            <Panel
+              wrapperClassName="max-w-none border-primary bg-linear-to-br from-primary to-primary-light text-surface shadow-soft md:col-span-2 xl:col-span-1"
+              className="flex flex-col gap-2"
+            >
               <span className="flex items-center gap-2 text-xs font-semibold uppercase text-surface/85">
                 <BanknotesIcon className="size-4" />
                 Disponível
@@ -33,39 +36,51 @@ const PeriodReportTab = () => {
               <strong className="text-2xl font-extrabold">
                 {formatCurrency(report.totals.available)}
               </strong>
-            </div>
-            <div className="flex flex-col gap-2 rounded-2xl border border-app-border bg-surface p-5 shadow-card">
+            </Panel>
+            <Panel
+              wrapperClassName="max-w-none shadow-card"
+              className="flex flex-col gap-2"
+            >
               <span className="text-sm font-semibold text-app-text-secondary">
                 Salário
               </span>
               <strong className="text-xl font-bold text-success">
                 {formatCurrency(report.totals.salary)}
               </strong>
-            </div>
-            <div className="flex flex-col gap-2 rounded-2xl border border-app-border bg-surface p-5 shadow-card">
+            </Panel>
+            <Panel
+              wrapperClassName="max-w-none shadow-card"
+              className="flex flex-col gap-2"
+            >
               <span className="text-sm font-semibold text-app-text-secondary">
                 Entradas
               </span>
               <strong className="text-xl font-bold text-success">
                 {formatCurrency(report.totals.incomes)}
               </strong>
-            </div>
-            <div className="flex flex-col gap-2 rounded-2xl border border-app-border bg-surface p-5 shadow-card">
+            </Panel>
+            <Panel
+              wrapperClassName="max-w-none shadow-card"
+              className="flex flex-col gap-2"
+            >
               <span className="text-sm font-semibold text-app-text-secondary">
                 Transações
               </span>
               <strong className="text-xl font-bold text-danger">
                 {formatCurrency(report.totals.transactions)}
               </strong>
-            </div>
-            <div className="flex flex-col gap-2 rounded-2xl border border-app-border bg-surface p-5 shadow-card">
+            </Panel>
+            <Panel
+              wrapperClassName="max-w-none shadow-card"
+              className="flex flex-col gap-2"
+            >
               <span className="text-sm font-semibold text-app-text-secondary">
                 Gastos à parte
               </span>
               <strong className="text-xl font-bold text-danger">
                 {formatCurrency(report.totals.asideExpenses)}
               </strong>
-            </div>
+            </Panel>
           </section>
 
           <Panel
@@ -74,11 +89,11 @@ const PeriodReportTab = () => {
                 Gastos por categoria
               </h3>
             }
-            wrapperClassName="max-w-none p-5 shadow-card"
+            wrapperClassName="max-w-none shadow-card"
             className="flex flex-col"
           >
             {report.byCategory.length === 0 && (
-              <p className="p-6 text-center text-sm text-app-text-secondary">
+              <p className="p-4 text-center text-sm text-app-text-secondary">
                 Nenhum gasto por categoria neste período.
               </p>
             )}
@@ -89,10 +104,10 @@ const PeriodReportTab = () => {
                 className="flex flex-col gap-3 border-b border-app-border py-4 last:border-b-0"
               >
                 <div className="flex items-center justify-between gap-4">
-                  <span className="text-sm font-bold text-app-text">
+                  <span className="wrap-break-word min-w-0 text-sm font-bold text-app-text">
                     {category.category}
                   </span>
-                  <strong className="text-sm text-danger">
+                  <strong className="shrink-0 text-sm text-danger">
                     {formatCurrency(category.total)}
                   </strong>
                 </div>
@@ -101,10 +116,10 @@ const PeriodReportTab = () => {
                     key={subcategory.subcategory}
                     className="flex items-center justify-between gap-4 pl-4 text-sm"
                   >
-                    <span className="text-app-text-secondary">
+                    <span className="wrap-break-word min-w-0 text-app-text-secondary">
                       {subcategory.subcategory}
                     </span>
-                    <span className="font-semibold text-app-text-secondary">
+                    <span className="shrink-0 font-semibold text-app-text-secondary">
                       {formatCurrency(subcategory.total)}
                     </span>
                   </div>

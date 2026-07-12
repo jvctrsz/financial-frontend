@@ -44,7 +44,7 @@ const LoginPage = () => {
     >
       {({ isSubmitting }) => (
         <Form className="grid min-h-screen md:grid-cols-2">
-          <div className="flex items-center justify-center bg-app-bg p-10">
+          <div className="flex items-center justify-center bg-app-bg p-4 md:p-10">
             <Panel
               title="Zaimu"
               subtitle="Entre na sua conta"

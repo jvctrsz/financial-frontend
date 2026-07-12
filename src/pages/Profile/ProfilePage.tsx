@@ -16,7 +16,7 @@ const ProfilePage = () => {
       <Panel
         title="Perfil"
         subtitle="Gerencie suas informações pessoais e credenciais de acesso."
-        wrapperClassName="max-w-none p-6 shadow-card"
+        wrapperClassName="max-w-none shadow-card"
         isLoading={isLoading}
         hasError={!!error}
       />
@@ -79,8 +79,8 @@ const ProfilePage = () => {
           <Panel
             title="Perfil"
             subtitle="Gerencie suas informações pessoais e credenciais de acesso."
-            wrapperClassName="max-w-none p-6 shadow-card"
-            className="flex flex-col gap-6"
+            wrapperClassName="max-w-none shadow-card"
+            className="flex flex-col gap-4"
             footer={
               <div className="flex justify-end border-t border-app-border pt-4">
                 <Button

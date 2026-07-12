@@ -68,7 +68,7 @@ const TransactionRow = ({
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-3 md:justify-end">
+      <div className="flex flex-wrap items-center justify-between gap-3 md:justify-end">
         <strong className="text-sm font-bold text-danger">
           - {formatCurrency(transaction.amount)}
         </strong>

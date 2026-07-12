@@ -1,4 +1,5 @@
 import { cn } from "@/utils/cn";
+import { Panel } from "@/components/ui";
 import { type HomeSummaryCardData } from "../../utils/summaryCards";
 
 interface HomeSummaryCardProps {
@@ -7,7 +8,10 @@ interface HomeSummaryCardProps {
 
 const HomeSummaryCard = ({ summaryCard }: HomeSummaryCardProps) => {
   return (
-    <article className="flex flex-col gap-3 rounded-lg border border-app-border bg-surface p-5 shadow-card">
+    <Panel
+      wrapperClassName="max-w-none shadow-card"
+      className="flex flex-col gap-3"
+    >
       <div className="flex items-center gap-3">
         <span
           className={cn(
@@ -32,7 +36,7 @@ const HomeSummaryCard = ({ summaryCard }: HomeSummaryCardProps) => {
       <span className="wrap-break-word text-xs font-medium text-app-text-secondary">
         {summaryCard.helper}
       </span>
-    </article>
+    </Panel>
   );
 };
 

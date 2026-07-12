@@ -63,10 +63,10 @@ const HomePage = () => {
       subtitle="Visão geral do período atual com saldos, resumo e movimentações recentes."
       isLoading={isLoading}
       hasError={hasError}
-      wrapperClassName="max-w-none p-6 shadow-card"
-      className="flex flex-col gap-6"
+      wrapperClassName="max-w-none shadow-card"
+      className="flex flex-col gap-4"
     >
-      <section className="relative overflow-hidden rounded-lg border border-primary bg-linear-to-br from-primary to-primary-light p-6 text-surface shadow-soft md:p-8">
+      <Panel wrapperClassName="relative max-w-none overflow-hidden border-primary bg-linear-to-br from-primary to-primary-light text-surface shadow-soft">
         <div className="relative flex flex-col gap-3">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase text-surface/85">
             <BanknotesIcon className="size-4" />
@@ -84,7 +84,7 @@ const HomePage = () => {
               : "Período atual não encontrado"}
           </p>
         </div>
-      </section>
+      </Panel>
 
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {summaryCards.map((summaryCard) => (
@@ -97,17 +97,17 @@ const HomePage = () => {
         actions={
           <Link
             to="/cartoes"
-            className="inline-flex items-center gap-2 rounded-lg px-3 p-2 text-sm font-semibold text-app-text-secondary transition-colors hover:bg-app-bg hover:text-app-text"
+            className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-app-text-secondary transition-colors hover:bg-app-bg hover:text-app-text"
           >
             Ver cartões
             <ArrowRightIcon className="size-4" />
           </Link>
         }
-        wrapperClassName="max-w-none p-5 shadow-card"
+        wrapperClassName="max-w-none shadow-card"
         className="flex flex-col gap-4"
       >
         {cards.length === 0 && (
-          <p className="p-6 text-center text-sm text-app-text-secondary">
+          <p className="p-4 text-center text-sm text-app-text-secondary">
             Nenhum cartão cadastrado ainda.
           </p>
         )}
@@ -121,18 +121,18 @@ const HomePage = () => {
         )}
       </Panel>
 
-      <section className="grid gap-6 xl:grid-cols-2">
+      <section className="grid gap-4 xl:grid-cols-2">
         <Panel
           title={
             <h2 className="text-base font-bold text-app-text">
               Gastos por categoria
             </h2>
           }
-          wrapperClassName="max-w-none p-5 shadow-card"
+          wrapperClassName="max-w-none shadow-card"
           className="flex flex-col gap-4"
         >
           {categorySummaries.length === 0 && (
-            <p className="p-6 text-center text-sm text-app-text-secondary">
+            <p className="p-4 text-center text-sm text-app-text-secondary">
               Nenhuma transação no período atual.
             </p>
           )}
@@ -172,11 +172,11 @@ const HomePage = () => {
               <ArrowRightIcon className="size-3.5" />
             </Link>
           }
-          wrapperClassName="max-w-none p-5 shadow-card"
+          wrapperClassName="max-w-none shadow-card"
           className="flex flex-col"
         >
           {recentTransactions.length === 0 && (
-            <p className="p-6 text-center text-sm text-app-text-secondary">
+            <p className="p-4 text-center text-sm text-app-text-secondary">
               Nenhuma transação recente neste período.
             </p>
           )}

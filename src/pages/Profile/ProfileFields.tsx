@@ -7,7 +7,7 @@ const ProfileFields = () => {
     useFormikContext<ProfileFormValues>();
 
   return (
-    <div className="flex max-w-2xl flex-col gap-6">
+    <div className="flex max-w-2xl flex-col gap-4">
       <section className="flex flex-col gap-4">
         <div>
           <h2 className="text-lg font-bold text-app-text">
@@ -38,7 +38,7 @@ const ProfileFields = () => {
         </div>
       </section>
 
-      <section className="flex flex-col gap-4 border-t border-app-border pt-6">
+      <section className="flex flex-col gap-4 border-t border-app-border pt-4">
         <div>
           <h2 className="text-lg font-bold text-app-text">Alterar senha</h2>
           <p className="text-sm text-text-secondary">

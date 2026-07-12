@@ -15,8 +15,8 @@ const ReportsPage = () => {
     <Panel
       title="Relatórios"
       subtitle="Acompanhe o resultado do período atual e consulte suas faturas mensais."
-      wrapperClassName="max-w-none p-6 shadow-card"
-      className="flex flex-col gap-6"
+      wrapperClassName="max-w-none shadow-card"
+      className="flex flex-col gap-4"
     >
       <Tabs
         items={[
