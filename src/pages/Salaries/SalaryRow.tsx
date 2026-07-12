@@ -8,19 +8,17 @@ import { formatDateWithMonthName } from "@/utils/date";
 interface SalaryRowProps {
   salary: Salary;
   isCurrent: boolean;
-  canRemove: boolean;
   onRemove: () => void;
 }
 
 const SalaryRow = ({
   salary,
   isCurrent,
-  canRemove,
   onRemove,
 }: SalaryRowProps) => {
   const amount = formatCurrency(salary.amount);
   const paidAt = formatDateWithMonthName(salary.paidAt);
-  const removeTitle = canRemove
+  const removeTitle = isCurrent
     ? "Remover salário"
     : "Apenas o salário mais recente pode ser removido.";
 
@@ -61,7 +59,7 @@ const SalaryRow = ({
         <IconButton
           aria-label="Remover salário"
           name="remove"
-          disabled={!canRemove}
+          disabled={!isCurrent}
           title={removeTitle}
           onClick={onRemove}
         />

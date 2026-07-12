@@ -58,7 +58,6 @@ const SalariesPage = () => {
             key={salary.id}
             salary={salary}
             isCurrent={salary.id === currentSalary?.id}
-            canRemove={salary.id === currentSalary?.id}
             onRemove={() => confirmRef.current?.show(salary.id)}
           />
         ))}

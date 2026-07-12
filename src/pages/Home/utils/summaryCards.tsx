@@ -34,10 +34,10 @@ export const getHomeSummaryCards = ({
 }: GetHomeSummaryCardsParams): HomeSummaryCardData[] => {
   return [
     {
-      title: "Saldo disponivel",
+      title: "Saldo disponível",
       value: formatCurrency(balanceReport?.available ?? 0),
       helper: balanceReport?.periodId
-        ? "Relatorio do período atual"
+        ? "Relatório do período atual"
         : "Período atual não encontrado",
       icon: <ArrowDownIcon className="size-5" />,
       iconClassName: "bg-success-soft text-success",
