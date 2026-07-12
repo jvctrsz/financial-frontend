@@ -5,7 +5,7 @@ import Sidebar from "@/components/layout/Sidebar/Sidebar";
 import UserMenu from "@/components/layout/UserMenu/UserMenu";
 
 const PAGE_TITLES: Record<string, string> = {
-  "/": "Inicio",
+  "/": "Início",
   "/cartoes": "Cartões",
   "/gastos-fixos": "Gastos fixos",
 };
