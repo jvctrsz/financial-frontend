@@ -43,10 +43,7 @@ const ProfilePage = () => {
 
   const handleSubmit = async (
     values: ProfileFormValues,
-    {
-      setFieldValue,
-      setSubmitting,
-    }: FormikHelpers<ProfileFormValues>,
+    { setFieldValue, setSubmitting }: FormikHelpers<ProfileFormValues>,
   ) => {
     const payload = getUpdateUserPayload(values, initialValues);
 
@@ -88,7 +85,7 @@ const ProfilePage = () => {
                   disabled={isSubmitting}
                   loading={isSubmitting}
                 >
-                  Salvar alterações
+                  Salvar
                 </Button>
               </div>
             }
