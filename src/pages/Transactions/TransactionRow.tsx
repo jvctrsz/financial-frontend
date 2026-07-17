@@ -27,6 +27,8 @@ const TransactionRow = ({
 }: TransactionRowProps) => {
   const transactionDate = formatDateAsDayMonthYear(transaction.transactionDate);
   const hasFixedExpense = transaction.fixedExpenseId !== null;
+  const isRemovable =
+    !transaction.fixedExpenseId && !transaction.installmentExpenseId;
 
   return (
     <article className="flex flex-col gap-3 border-b border-app-border py-4 last:border-b-0 md:flex-row md:items-center md:justify-between">
@@ -72,12 +74,14 @@ const TransactionRow = ({
         <strong className="text-sm font-bold text-danger">
           - {formatCurrency(transaction.amount)}
         </strong>
-        <IconButton
-          aria-label="Remover transação"
-          name="remove"
-          title="Remover transação"
-          onClick={onRemove}
-        />
+        {isRemovable && (
+          <IconButton
+            aria-label="Remover transação"
+            name="remove"
+            title="Remover transação"
+            onClick={onRemove}
+          />
+        )}
       </div>
     </article>
   );
