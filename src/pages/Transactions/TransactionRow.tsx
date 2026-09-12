@@ -44,9 +44,7 @@ const TransactionRow = ({
             <Badge color={TRANSACTION_TYPE_COLORS[transaction.type]}>
               {TRANSACTION_TYPE_LABEL[transaction.type]}
             </Badge>
-            {hasFixedExpense && (
-              <Badge color="amber">Fixo</Badge>
-            )}
+            {hasFixedExpense && <Badge color="amber">Fixo</Badge>}
             {hasFixedExpense && transaction.paid !== null && (
               <Badge color={transaction.paid ? "green" : "gray"}>
                 {transaction.paid ? "Pago" : "Pendente"}
