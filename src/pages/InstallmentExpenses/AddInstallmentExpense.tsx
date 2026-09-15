@@ -4,6 +4,7 @@ import { number, object, string } from "yup";
 import { createInstallmentExpense } from "@/api/installmentExpenses";
 import { Button, CloseButton, Panel, useAutoModal } from "@/components/ui";
 import treatGenericError from "@/utils/treatGenericError";
+import { getCurrentReferenceDate } from "@/utils/date";
 import InstallmentExpenseFields from "./InstallmentExpenseFields";
 import { type InstallmentExpenseFormValues } from "./types";
 
@@ -20,6 +21,7 @@ const AddInstallmentExpense = ({ mutate }: AddInstallmentExpenseProps) => {
     installmentAmount: "",
     totalInstallments: "",
     paymentMethod: "",
+    purchaseDate: getCurrentReferenceDate(),
     categoryId: "",
     cardId: "",
   };
@@ -42,6 +44,7 @@ const AddInstallmentExpense = ({ mutate }: AddInstallmentExpenseProps) => {
     paymentMethod: string()
       .oneOf(["CREDIT_CARD", "BOLETO"])
       .required("é um campo obrigatório."),
+    purchaseDate: string().required("é um campo obrigatório."),
     categoryId: string().required("é um campo obrigatório."),
     cardId: string(),
   });
@@ -59,14 +62,13 @@ const AddInstallmentExpense = ({ mutate }: AddInstallmentExpenseProps) => {
         installmentAmount: Number(values.installmentAmount),
         totalInstallments: Number(values.totalInstallments),
         paymentMethod: values.paymentMethod,
+        purchaseDate: values.purchaseDate,
         categoryId: values.categoryId,
         ...(values.paymentMethod === "CREDIT_CARD" && {
           cardId: values.cardId || null,
         }),
       });
-      toast.success(
-        "Gasto parcelado cadastrado. A primeira parcela debita agora; as futuras entram quando os próximos salários forem cadastrados.",
-      );
+      toast.success("Gasto parcelado cadastrado com sucesso.");
       await mutate();
       hide();
     } catch (error) {

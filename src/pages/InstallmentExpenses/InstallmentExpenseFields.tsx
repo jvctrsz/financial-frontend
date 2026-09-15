@@ -63,6 +63,14 @@ const InstallmentExpenseFields = () => {
         error={touched.totalAmount ? errors.totalAmount : undefined}
       />
       <Input
+        name="purchaseDate"
+        label="Data da compra"
+        type="date"
+        value={values.purchaseDate}
+        onChange={handleChange}
+        error={touched.purchaseDate ? errors.purchaseDate : undefined}
+      />
+      <Input
         name="totalInstallments"
         label="Total de parcelas"
         type="number"
@@ -126,8 +134,8 @@ const InstallmentExpenseFields = () => {
         error={touched.categoryId ? errors.categoryId : undefined}
       />
       <p className="text-xs text-app-text-secondary">
-        A primeira parcela debita o saldo imediatamente; as próximas aparecem
-        conforme os salários futuros forem cadastrados.
+        Todas as parcelas serão reconstruídas a partir da data real da compra,
+        inclusive para compras retroativas.
       </p>
     </div>
   );

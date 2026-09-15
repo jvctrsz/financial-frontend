@@ -22,6 +22,7 @@ const AddFixedExpense = ({ mutate }: AddFixedExpenseProps) => {
     amount: "",
     categoryId: "",
     paymentMethod: "DEBIT",
+    chargeDay: "",
     cardId: "",
     endMonth: "",
     startInCurrentPeriod: true,
@@ -37,6 +38,12 @@ const AddFixedExpense = ({ mutate }: AddFixedExpenseProps) => {
     paymentMethod: mixed<FixedExpensePaymentMethod>()
       .oneOf(["CREDIT", "DEBIT", "PIX"])
       .required("é um campo obrigatório."),
+    chargeDay: number()
+      .typeError("deve ser um número.")
+      .required("é um campo obrigatório.")
+      .integer("deve ser um número inteiro.")
+      .min(1, "deve ser no mínimo 1.")
+      .max(31, "deve ser no máximo 31."),
     cardId: string(),
     endMonth: string(),
     startInCurrentPeriod: mixed<boolean>().required(),
@@ -52,6 +59,7 @@ const AddFixedExpense = ({ mutate }: AddFixedExpenseProps) => {
         amount: Number(values.amount),
         categoryId: values.categoryId,
         paymentMethod: values.paymentMethod,
+        chargeDay: Number(values.chargeDay),
         ...(values.paymentMethod === "CREDIT" && {
           cardId: values.cardId || null,
         }),

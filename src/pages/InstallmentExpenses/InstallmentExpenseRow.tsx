@@ -17,7 +17,9 @@ const InstallmentExpenseRow = ({
   installmentExpense,
   onRemove,
 }: InstallmentExpenseRowProps) => {
-  const startMonth = formatDateWithMonthName(installmentExpense.startMonth);
+  const purchaseDate = formatDateWithMonthName(
+    installmentExpense.purchaseDate,
+  );
   const isBoleto = installmentExpense.paymentMethod === "BOLETO";
 
   return (
@@ -41,7 +43,7 @@ const InstallmentExpenseRow = ({
             <span>{installmentExpense.category.name}</span>
             <span className="inline-flex items-center gap-1">
               <CalendarDaysIcon className="size-3.5" />
-              Início em {startMonth}
+              Compra em {purchaseDate}
             </span>
             {!isBoleto && installmentExpense.card && (
               <span className="inline-flex items-center gap-1">
