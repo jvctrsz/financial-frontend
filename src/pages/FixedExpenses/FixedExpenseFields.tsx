@@ -42,6 +42,18 @@ const FixedExpenseFields = () => {
         onChange={handleChange}
         error={touched.amount ? errors.amount : undefined}
       />
+      <Input
+        name="chargeDay"
+        label="Dia da cobrança"
+        type="number"
+        min={1}
+        max={31}
+        step="1"
+        placeholder="Ex: 10"
+        value={values.chargeDay}
+        onChange={handleChange}
+        error={touched.chargeDay ? errors.chargeDay : undefined}
+      />
       <Select
         name="categoryId"
         label="Categoria"

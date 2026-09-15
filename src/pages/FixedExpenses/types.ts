@@ -8,6 +8,7 @@ export interface FixedExpense {
   name: string;
   amount: string;
   paymentMethod: FixedExpensePaymentMethod;
+  chargeDay: number;
   endMonth: string | null;
   deletedAt: string | null;
   createdAt: string;
@@ -26,6 +27,7 @@ export interface CreateFixedExpensePayload {
   amount: number;
   categoryId: string;
   paymentMethod: FixedExpensePaymentMethod;
+  chargeDay: number;
   cardId?: string | null;
   endMonth?: string | null;
   startInCurrentPeriod: boolean;
@@ -36,6 +38,7 @@ export interface FixedExpenseFormValues {
   amount: string;
   categoryId: string;
   paymentMethod: FixedExpensePaymentMethod;
+  chargeDay: string;
   cardId: string;
   endMonth: string;
   startInCurrentPeriod: boolean;

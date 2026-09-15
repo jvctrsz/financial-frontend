@@ -6,6 +6,7 @@ export interface InstallmentExpenseFormValues {
   installmentAmount: string;
   totalInstallments: string;
   paymentMethod: InstallmentExpensePaymentMethod | "";
+  purchaseDate: string;
   categoryId: string;
   cardId: string;
 }

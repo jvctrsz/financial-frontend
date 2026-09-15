@@ -10,6 +10,7 @@ export interface InstallmentExpensePayload {
   installmentAmount: number;
   totalInstallments: number;
   paymentMethod: InstallmentExpensePaymentMethod;
+  purchaseDate: string;
   categoryId: string;
   cardId?: string | null;
 }

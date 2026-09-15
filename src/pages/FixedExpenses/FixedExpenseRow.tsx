@@ -49,6 +49,10 @@ const FixedExpenseRow = ({
 
           <div className="flex flex-wrap items-center gap-2 text-xs text-app-text-secondary">
             <span>{fixedExpense.category.name}</span>
+            <span className="inline-flex items-center gap-1">
+              <CalendarDaysIcon className="size-3.5" />
+              Cobrança no dia {fixedExpense.chargeDay}
+            </span>
             {fixedExpense.card && (
               <span className="inline-flex items-center gap-1">
                 <CreditCardIcon className="size-3.5" />
