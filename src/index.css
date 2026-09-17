@@ -82,6 +82,29 @@
     font-variant-numeric: lining-nums tabular-nums;
     white-space: nowrap;
   }
+
+  .app-main {
+    max-width: 1120px;
+    padding: 40px;
+  }
+
+  .bottom-nav {
+    min-height: 72px;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@media (max-width: 1023px) {
+  .app-main {
+    max-width: 880px;
+    padding: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .app-main {
+    padding: 24px 20px calc(96px + env(safe-area-inset-bottom));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

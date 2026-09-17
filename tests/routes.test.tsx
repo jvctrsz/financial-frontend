@@ -14,7 +14,13 @@ const renderRoute = async (path: string) => {
   await act(() => router.navigate(path));
   render(
     <Provider store={jotaiStore}>
-      <SWRConfig value={{ provider: () => new Map(), shouldRetryOnError: false, revalidateOnFocus: false }}>
+      <SWRConfig
+        value={{
+          provider: () => new Map(),
+          shouldRetryOnError: false,
+          revalidateOnFocus: false,
+        }}
+      >
         <App />
       </SWRConfig>
     </Provider>,
@@ -23,16 +29,24 @@ const renderRoute = async (path: string) => {
 
 describe("rotas autenticadas com API simulada", () => {
   it.each([
-    { path: "/", title: "Início", content: "Disponível neste período" },
-    { path: "/transacoes", title: "Transações", content: "Compra comum de teste" },
+    { path: "/", title: "Meu mês", content: "Disponível neste período" },
+    {
+      path: "/transacoes",
+      title: "Lançamentos",
+      content: "Compra comum de teste",
+    },
     { path: "/cartoes", title: "Cartões", content: "Cartão Teste A" },
   ])("abre $path pelo bootstrap real", async ({ path, title, content }) => {
     await renderRoute(path);
     const main = within(await screen.findByRole("main"));
     // Os títulos atuais são divs; a migração semântica pertence às etapas visuais.
-    expect((await main.findAllByText(title, { exact: true })).length).toBeGreaterThan(0);
+    expect(
+      (await main.findAllByText(title, { exact: true })).length,
+    ).toBeGreaterThan(0);
     expect(await main.findByText(content, { exact: true })).toBeVisible();
-    expect(main.queryByText("Houve um erro ao exibir o conteúdo.")).not.toBeInTheDocument();
+    expect(
+      main.queryByText("Houve um erro ao exibir o conteúdo."),
+    ).not.toBeInTheDocument();
     expect(router.state.location.pathname).toBe(path);
     expect(apiRequests).toContain(`POST ${TEST_API_URL}/auth/refresh`);
     expect(apiRequests).toContain(`GET ${TEST_API_URL}/users/me`);
@@ -41,13 +55,20 @@ describe("rotas autenticadas com API simulada", () => {
 
   it("mostra erro local quando /cards falha, sem dados ou consulta externa", async () => {
     let failedRequests = 0;
-    server.use(http.get(`${TEST_API_URL}/cards`, () => {
-      failedRequests += 1;
-      return HttpResponse.json({ message: "Falha controlada de teste" }, { status: 500 });
-    }));
+    server.use(
+      http.get(`${TEST_API_URL}/cards`, () => {
+        failedRequests += 1;
+        return HttpResponse.json(
+          { message: "Falha controlada de teste" },
+          { status: 500 },
+        );
+      }),
+    );
     await renderRoute("/cartoes");
     const main = within(await screen.findByRole("main"));
-    expect(await main.findByText("Houve um erro ao exibir o conteúdo.")).toBeVisible();
+    expect(
+      await main.findByText("Houve um erro ao exibir o conteúdo."),
+    ).toBeVisible();
     expect(main.queryByText("Cartão Teste A")).not.toBeInTheDocument();
     expect(failedRequests).toBe(1);
   });
@@ -56,7 +77,11 @@ describe("rotas autenticadas com API simulada", () => {
     const user = userEvent.setup();
     await renderRoute("/");
     await user.click(await screen.findByRole("link", { name: "Ver todas" }));
-    expect(await within(screen.getByRole("main")).findByText("Compra parcelada de teste")).toBeVisible();
+    expect(
+      await within(screen.getByRole("main")).findByText(
+        "Compra parcelada de teste",
+      ),
+    ).toBeVisible();
     expect(router.state.location.pathname).toBe("/transacoes");
   });
 });
