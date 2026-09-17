@@ -4,7 +4,7 @@ export interface LoadingProps {
 
 export const Loading = ({ message = "Carregando..." }: LoadingProps) => {
   return (
-    <div className="rounded-2xl border border-app-border bg-surface p-6 text-sm text-app-text-secondary shadow-card">
+    <div className="rounded-xl border border-app-border bg-surface-muted p-4 text-sm text-app-text-secondary">
       {message}
     </div>
   );

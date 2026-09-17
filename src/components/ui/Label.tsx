@@ -5,7 +5,7 @@ export interface LabelProps {
 
 export const Label = ({ htmlFor, children }: LabelProps) => {
   return (
-    <label htmlFor={htmlFor} className="text-sm font-semibold text-app-text">
+    <label htmlFor={htmlFor} className="mb-2 text-sm font-semibold text-app-text">
       {children}:
     </label>
   );

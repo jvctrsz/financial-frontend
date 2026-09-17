@@ -28,7 +28,7 @@ export const PasswordInput = ({
       {label && <Label htmlFor={name}>{label}</Label>}
       <div
         className={cn(
-          "flex w-full items-center rounded-xl border border-app-border bg-surface transition-colors focus-within:border-primary focus-within:shadow-focus-primary",
+          "flex min-h-12 w-full items-center rounded-xl border border-control-border bg-surface transition-colors focus-within:border-primary focus-within:shadow-focus-primary",
           disabled && "bg-primary-soft text-text-secondary",
           error &&
             "border-danger focus-within:border-danger focus-within:shadow-focus-danger",
@@ -45,7 +45,7 @@ export const PasswordInput = ({
           aria-invalid={!!error}
           aria-describedby={error ? `${name}-error` : undefined}
           {...inputProps}
-          className="w-full bg-transparent p-2 text-sm text-app-text outline-none placeholder:text-placeholder disabled:cursor-not-allowed disabled:text-text-secondary"
+          className="w-full bg-transparent px-3 py-2 text-base text-app-text outline-none placeholder:text-placeholder disabled:cursor-not-allowed disabled:text-text-secondary"
         />
         <button
           type="button"
@@ -55,7 +55,7 @@ export const PasswordInput = ({
           disabled={disabled}
           aria-label={isPasswordVisible ? "Ocultar senha" : "Mostrar senha"}
           aria-pressed={isPasswordVisible}
-          className="flex size-9 items-center justify-center rounded-r-xl rounded-l-lg text-text-secondary transition-colors hover:bg-primary-soft hover:text-primary disabled:cursor-not-allowed disabled:text-placeholder"
+          className="flex size-11 shrink-0 items-center justify-center rounded-r-xl rounded-l-lg text-text-secondary transition-colors hover:bg-primary-soft hover:text-primary disabled:cursor-not-allowed disabled:text-placeholder"
         >
           {isPasswordVisible ? (
             <EyeSlashIcon className="size-5" aria-hidden="true" />

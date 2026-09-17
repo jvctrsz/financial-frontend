@@ -46,7 +46,7 @@ export const Select = ({
           <ListboxButton
             id={name}
             className={cn(
-              "flex w-full items-center justify-between gap-3 rounded-xl border border-app-border bg-surface p-2 text-left text-sm text-app-text outline-none transition-colors focus:border-primary focus:shadow-focus-primary disabled:cursor-not-allowed disabled:bg-primary-soft disabled:text-text-secondary",
+              "flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-control-border bg-surface px-3 py-2 text-left text-base text-app-text outline-none transition-colors focus:border-primary focus:shadow-focus-primary disabled:cursor-not-allowed disabled:bg-primary-soft disabled:text-text-secondary",
               error &&
                 "border-danger focus:border-danger focus:shadow-focus-danger",
             )}
@@ -56,7 +56,7 @@ export const Select = ({
             >
               {selectedOption?.label ?? placeholder}
             </span>
-            <ChevronDownIcon className="size-4 text-app-text-secondary" />
+            <ChevronDownIcon className="size-5 text-app-text-secondary" />
           </ListboxButton>
           <ListboxOptions className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-xl border border-app-border bg-surface p-1 text-sm text-app-text shadow-preview">
             {options.map((option) => (

@@ -11,6 +11,7 @@ export interface PanelProps {
   footer?: ReactNode;
   isLoading?: boolean;
   hasError?: boolean;
+  surface?: boolean;
   wrapperClassName?: string;
   className?: string;
 }
@@ -25,13 +26,15 @@ export const Panel = ({
   hasError,
   className,
   wrapperClassName,
+  surface = true,
 }: PanelProps) => {
   const hasHeader = title || subtitle || actions;
 
   return (
     <div
       className={cn(
-        "flex w-full max-w-sm flex-col gap-4 rounded-2xl border border-app-border bg-surface p-4",
+        "flex w-full max-w-sm flex-col gap-4 p-4",
+        surface && "rounded-2xl border border-app-border bg-surface",
         wrapperClassName,
       )}
     >
