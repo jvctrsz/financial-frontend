@@ -1,7 +1,52 @@
 @config "../tailwind.config.js";
 @import "tailwindcss";
 
+:root {
+  color-scheme: light;
+  --color-bg: #f5f3ea;
+  --color-surface: #fbfaf6;
+  --color-surface-muted: #ece9df;
+  --color-ink: #24261f;
+  --color-ink-strong: #181b16;
+  --color-text-secondary: #626459;
+  --color-text-muted: #74766b;
+  --color-border: #dcd9ce;
+  --color-control-border: #858779;
+  --color-olive: #798154;
+  --color-olive-strong: #5f6842;
+  --color-olive-ink: #475232;
+  --color-olive-soft: #e8ebd9;
+  --color-expense: #a13f26;
+  --color-expense-soft: #f3e5de;
+  --color-danger: #a12e35;
+  --color-danger-soft: #f6e5e5;
+  --color-warning: #7a571c;
+  --color-warning-soft: #f4ebd8;
+  --color-on-dark: #ffffff;
+  --color-focus: #475232;
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-ui: "DM Sans", system-ui, sans-serif;
+}
+
 @layer base {
+  html {
+    background: var(--color-bg);
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]) {
     cursor: pointer;
@@ -31,5 +76,21 @@
 
   .spaced-sm {
     @apply gap-1 p-1 sm:gap-2 sm:p-2;
+  }
+
+  .money {
+    font-variant-numeric: lining-nums tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

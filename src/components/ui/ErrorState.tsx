@@ -6,7 +6,7 @@ export const ErrorState = ({
   message = "Houve um erro ao exibir o conteúdo.",
 }: ErrorStateProps) => {
   return (
-    <div className="rounded-2xl border border-danger-soft bg-surface p-6 text-sm text-danger shadow-card">
+    <div role="alert" className="rounded-xl border border-danger-soft bg-danger-soft p-4 text-sm text-danger">
       {message}
     </div>
   );

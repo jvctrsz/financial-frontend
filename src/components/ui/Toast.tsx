@@ -69,7 +69,7 @@ export const Toast = ({
       role={config.role}
       aria-live={config.ariaLive}
       className={cn(
-        "flex w-full max-w-sm items-center gap-3 rounded-xl border border-app-border bg-surface p-4 text-app-text shadow-card",
+        "flex w-full max-w-sm items-center gap-3 rounded-xl border border-app-border bg-surface p-4 text-app-text shadow-overlay",
         className,
       )}
     >

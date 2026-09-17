@@ -1,10 +1,4 @@
-import {
-  Tab,
-  TabGroup,
-  TabList,
-  TabPanel,
-  TabPanels,
-} from "@headlessui/react";
+import { Tab, TabGroup, TabList, TabPanel, TabPanels } from "@headlessui/react";
 import type { ReactNode } from "react";
 import { TAB_ACTIVE_COLOR_STYLES } from "@/components/ui/theme/colorStyles";
 import { cn } from "@/utils/cn";
@@ -29,7 +23,7 @@ export const Tabs = ({ items, color = Theme.config.color }: TabsProps) => {
             key={item.label}
             className={({ selected }) =>
               cn(
-                "border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-app-text-secondary outline-none transition-colors hover:text-app-text focus:bg-app-bg",
+                "min-h-11 border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-app-text-secondary outline-none transition-colors hover:text-app-text focus:bg-app-bg",
                 selected && TAB_ACTIVE_COLOR_STYLES[color],
               )
             }

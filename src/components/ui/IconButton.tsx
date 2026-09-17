@@ -90,7 +90,7 @@ export const IconButton = ({
       title={title ?? label}
       {...buttonProps}
       className={cn(
-        "inline-flex size-9 items-center justify-center rounded-xl border-0 shadow-card transition-colors disabled:cursor-not-allowed disabled:opacity-60",
+        "inline-flex size-11 items-center justify-center rounded-full border-0 transition-colors disabled:cursor-not-allowed disabled:opacity-60",
         COLOR_TYPE_STYLES[colorType][color],
         className,
       )}
