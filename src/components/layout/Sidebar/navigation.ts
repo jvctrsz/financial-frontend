@@ -14,12 +14,12 @@ import { type NavItem } from "./types";
 
 export const NAVIGATION: NavItem[] = [
   {
-    label: "Início",
+    label: "Mês",
     icon: HomeIcon,
     path: "/",
   },
   {
-    label: "Transações",
+    label: "Lançamentos",
     icon: BanknotesIcon,
     path: "/transacoes",
   },

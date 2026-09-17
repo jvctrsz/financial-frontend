@@ -59,7 +59,7 @@ const HomePage = () => {
 
   return (
     <Panel
-      title="Início"
+      title="Meu mês"
       subtitle="Visão geral do período atual com saldos, resumo e movimentações recentes."
       isLoading={isLoading}
       hasError={hasError}

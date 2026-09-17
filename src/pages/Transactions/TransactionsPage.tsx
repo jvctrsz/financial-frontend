@@ -42,7 +42,7 @@ const TransactionsPage = () => {
 
   return (
     <Panel
-      title="Transações"
+      title="Lançamentos"
       subtitle="Acompanhe as movimentações do período atual em uma visão consolidada."
       actions={
         <Button type="button" onClick={() => addModalRef.current?.show()}>

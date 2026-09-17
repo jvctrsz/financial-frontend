@@ -23,15 +23,15 @@ const Sidebar = ({
   return (
     <aside
       className={cn(
-        "fixed inset-y-0 left-0 z-50 flex h-screen w-72 shrink-0 -translate-x-full flex-col border-r border-app-border bg-surface shadow-card transition-transform duration-200 md:sticky md:top-0 md:z-40 md:translate-x-0 md:shadow-none",
+        "fixed inset-y-0 left-0 z-50 flex h-screen w-72 shrink-0 -translate-x-full flex-col border-r border-app-border bg-surface shadow-card transition-transform duration-200 lg:sticky lg:top-0 lg:z-40 lg:translate-x-0 lg:shadow-none",
         mobileOpen && "translate-x-0",
-        collapsed ? "md:w-20" : "md:w-64",
+        collapsed ? "lg:w-20" : "lg:w-54",
       )}
     >
       <div
         className={cn(
           "flex h-20 items-center justify-between border-b border-app-border px-5",
-          collapsed && "md:justify-center md:px-0",
+          collapsed && "lg:justify-center lg:px-0",
         )}
       >
         <Link
@@ -42,7 +42,7 @@ const Sidebar = ({
           <span
             className={cn(
               "whitespace-nowrap text-xl font-extrabold",
-              collapsed && "md:hidden",
+              collapsed && "lg:hidden",
             )}
           >
             Zaimu
@@ -54,7 +54,7 @@ const Sidebar = ({
           onClick={onToggleCollapsed}
           aria-label={collapsed ? "Expandir sidebar" : "Colapsar sidebar"}
           className={cn(
-            "hidden size-8 shrink-0 items-center justify-center rounded-lg bg-app-bg text-app-text-secondary transition-colors hover:bg-primary-soft hover:text-primary md:flex",
+            "hidden size-8 shrink-0 items-center justify-center rounded-lg bg-app-bg text-app-text-secondary transition-colors hover:bg-primary-soft hover:text-primary lg:flex",
             collapsed &&
               "absolute right-0 translate-x-1/2 border border-app-border bg-surface shadow-card",
           )}
@@ -65,7 +65,10 @@ const Sidebar = ({
         </button>
       </div>
 
-      <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto overflow-x-hidden px-3 py-4">
+      <nav
+        aria-label="Navegação principal"
+        className="flex flex-1 flex-col gap-0.5 overflow-y-auto overflow-x-hidden px-3 py-4"
+      >
         {NAVIGATION.map((navItem) => (
           <SidebarNavItem
             key={navItem.label}
@@ -82,15 +85,15 @@ const Sidebar = ({
           onClick={onCloseMobile}
           className={cn(
             "group relative flex w-full items-center gap-3 overflow-visible rounded-xl px-3.5 py-3 text-sm font-medium text-app-text-secondary transition-colors hover:bg-app-bg hover:text-app-text",
-            collapsed && "justify-center px-0 md:px-0",
+            collapsed && "justify-center px-0 lg:px-0",
           )}
         >
           <ArrowRightStartOnRectangleIcon className="size-5 shrink-0" />
-          <span className={cn("md:inline", collapsed && "md:hidden")}>
+          <span className={cn("lg:inline", collapsed && "lg:hidden")}>
             Sair
           </span>
           {collapsed && (
-            <span className="pointer-events-none absolute left-full top-1/2 z-50 ml-3 hidden -translate-y-1/2 whitespace-nowrap rounded-lg bg-app-text px-2.5 py-1.5 text-xs font-medium text-white opacity-0 transition-opacity md:group-hover:block md:group-hover:opacity-100">
+            <span className="pointer-events-none absolute left-full top-1/2 z-50 ml-3 hidden -translate-y-1/2 whitespace-nowrap rounded-lg bg-app-text px-2.5 py-1.5 text-xs font-medium text-white opacity-0 transition-opacity lg:group-hover:block lg:group-hover:opacity-100">
               Sair
             </span>
           )}
