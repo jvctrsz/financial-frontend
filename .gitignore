@@ -26,3 +26,13 @@ dist-ssr
 *.sln
 *.sw?
 /.agents
+
+# Generated test artifacts
+/test-results/
+/playwright-report/
+/coverage/
+
+# Playwright
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
