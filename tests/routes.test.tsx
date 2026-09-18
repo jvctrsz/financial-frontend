@@ -39,7 +39,6 @@ describe("rotas autenticadas com API simulada", () => {
   ])("abre $path pelo bootstrap real", async ({ path, title, content }) => {
     await renderRoute(path);
     const main = within(await screen.findByRole("main"));
-    // Os títulos atuais são divs; a migração semântica pertence às etapas visuais.
     expect(
       (await main.findAllByText(title, { exact: true })).length,
     ).toBeGreaterThan(0);

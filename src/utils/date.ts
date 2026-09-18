@@ -4,7 +4,7 @@ import { ptBR } from "date-fns/locale";
 const API_DATE_FORMAT = "yyyy-MM-dd";
 const API_MONTH_FORMAT = "yyyy-MM";
 
-const parseDateOnly = (date: string | Date) => {
+export const parseDateOnly = (date: string | Date) => {
   if (date instanceof Date) return date;
 
   return parse(date.split("T")[0], API_DATE_FORMAT, new Date());
