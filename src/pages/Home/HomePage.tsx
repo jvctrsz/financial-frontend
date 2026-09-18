@@ -1,199 +1,75 @@
-import {
-  ArrowRightIcon,
-  BanknotesIcon,
-  CalendarDaysIcon,
-} from "@heroicons/react/24/outline";
-import { Link } from "react-router-dom";
-import { Panel } from "@/components/ui";
+import { useRef } from "react";
+import { AutoModal, Panel } from "@/components/ui";
+import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
+import PageHeader from "@/components/domain/PageHeader/PageHeader";
 import { useCards } from "@/hooks/useCards";
 import { useCategoryOptions } from "@/hooks/useCategoryOptions";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useTransactions } from "@/hooks/useTransactions";
-import { formatCurrency } from "@/utils/currency";
-import { formatDateWithMonthName } from "@/utils/date";
-import HomeCardPreview from "./components/HomeCardPreview/HomeCardPreview";
-import HomeSummaryCard from "./components/HomeSummaryCard/HomeSummaryCard";
-import HomeTransactionRow from "./components/HomeTransactionRow/HomeTransactionRow";
-import {
-  getCardLabel,
-  getCategoryLabel,
-  getCategorySummaries,
-  getDefaultCard,
-  getRecentTransactions,
-  getTransactionAmountTotal,
-} from "./utils/functions";
-import { getHomeSummaryCards } from "./utils/summaryCards";
+import { usePeriodReport } from "@/pages/Reports/hooks/usePeriodReport";
+import AddTransaction from "../Transactions/AddTransaction";
+import HomePeriodSummary from "./components/HomePeriodSummary/HomePeriodSummary";
+import HomeRecentTransactions from "./components/HomeRecentTransactions/HomeRecentTransactions";
 
 const HomePage = () => {
+  const addModalRef = useRef<AutoModalRef>(null);
+  const { data: currentUser } = useCurrentUser();
   const {
     data: transactions = [],
     error: transactionsError,
     isLoading: isTransactionsLoading,
     balanceReport,
+    mutate,
   } = useTransactions();
   const {
-    data: cards = [],
-    error: cardsError,
-    isLoading: isCardsLoading,
-  } = useCards();
+    data: periodReport,
+    error: periodError,
+    isLoading: isPeriodLoading,
+  } = usePeriodReport(balanceReport?.periodId);
+  const { data: cards = [], error: cardsError, isLoading: isCardsLoading } =
+    useCards();
   const {
     options: categoryOptions,
     error: categoriesError,
     isLoading: isCategoriesLoading,
   } = useCategoryOptions();
 
-  const totalSpent = getTransactionAmountTotal(transactions);
-  const defaultCard = getDefaultCard(cards);
-  const recentTransactions = getRecentTransactions(transactions);
-  const categorySummaries = getCategorySummaries(transactions, categoryOptions);
   const isLoading =
-    isTransactionsLoading || isCardsLoading || isCategoriesLoading;
-  const hasError = !!transactionsError || !!cardsError || !!categoriesError;
-
-  const summaryCards = getHomeSummaryCards({
-    balanceReport,
-    totalSpent,
-    transactionsCount: transactions.length,
-    cardsCount: cards.length,
-    defaultCard,
-  });
+    isTransactionsLoading ||
+    isPeriodLoading ||
+    isCardsLoading ||
+    isCategoriesLoading;
+  const hasError =
+    !!transactionsError ||
+    !!periodError ||
+    !!cardsError ||
+    !!categoriesError;
 
   return (
     <Panel
-      title="Meu mês"
-      subtitle="Visão geral do período atual com saldos, resumo e movimentações recentes."
+      surface={false}
       isLoading={isLoading}
       hasError={hasError}
-      wrapperClassName="max-w-none shadow-card"
-      className="flex flex-col gap-4"
+      wrapperClassName="max-w-none p-0"
+      className="flex flex-col gap-8"
     >
-      <Panel wrapperClassName="relative max-w-none overflow-hidden border-primary bg-linear-to-br from-primary to-primary-light text-surface shadow-soft">
-        <div className="relative flex flex-col gap-3">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase text-surface/85">
-            <BanknotesIcon className="size-4" />
-            Disponível neste período
-          </div>
-          <strong className="wrap-break-word text-4xl font-extrabold md:text-5xl">
-            {formatCurrency(balanceReport?.available ?? 0)}
-          </strong>
-          <p className="flex items-start gap-2 text-sm text-surface/85">
-            <CalendarDaysIcon className="size-4 shrink-0" />
-            {balanceReport?.periodStart
-              ? `Período atual: ${formatDateWithMonthName(
-                  balanceReport.periodStart,
-                )}`
-              : "Período atual não encontrado"}
-          </p>
-        </div>
-      </Panel>
-
-      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        {summaryCards.map((summaryCard) => (
-          <HomeSummaryCard key={summaryCard.title} summaryCard={summaryCard} />
-        ))}
-      </section>
-
-      <Panel
-        title={<h2 className="text-base font-bold text-app-text">Cartões</h2>}
-        actions={
-          <Link
-            to="/cartoes"
-            className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-app-text-secondary transition-colors hover:bg-app-bg hover:text-app-text"
-          >
-            Ver cartões
-            <ArrowRightIcon className="size-4" />
-          </Link>
-        }
-        wrapperClassName="max-w-none shadow-card"
-        className="flex flex-col gap-4"
-      >
-        {cards.length === 0 && (
-          <p className="p-4 text-center text-sm text-app-text-secondary">
-            Nenhum cartão cadastrado ainda.
-          </p>
-        )}
-
-        {cards.length > 0 && (
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {cards.map((card) => (
-              <HomeCardPreview key={card.id} card={card} />
-            ))}
-          </div>
-        )}
-      </Panel>
-
-      <section className="grid gap-4 xl:grid-cols-2">
-        <Panel
-          title={
-            <h2 className="text-base font-bold text-app-text">
-              Gastos por categoria
-            </h2>
-          }
-          wrapperClassName="max-w-none shadow-card"
-          className="flex flex-col gap-4"
-        >
-          {categorySummaries.length === 0 && (
-            <p className="p-4 text-center text-sm text-app-text-secondary">
-              Nenhuma transação no período atual.
-            </p>
-          )}
-
-          {categorySummaries.map((categorySummary) => (
-            <div
-              key={categorySummary.name}
-              className="flex flex-col gap-2 text-sm"
-            >
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-semibold text-app-text">
-                  {categorySummary.name}
-                </span>
-                <strong className="text-app-text-secondary">
-                  {categorySummary.percentage}%
-                </strong>
-              </div>
-              <p className="text-xs font-semibold text-danger">
-                {formatCurrency(categorySummary.total)}
-              </p>
-            </div>
-          ))}
-        </Panel>
-
-        <Panel
-          title={
-            <h2 className="text-base font-bold text-app-text">
-              Transações recentes
-            </h2>
-          }
-          actions={
-            <Link
-              to="/transacoes"
-              className="inline-flex items-center gap-2 rounded-lg px-2 py-0.5 text-xs font-semibold text-app-text-secondary transition-colors hover:bg-app-bg hover:text-app-text"
-            >
-              Ver todas
-              <ArrowRightIcon className="size-3.5" />
-            </Link>
-          }
-          wrapperClassName="max-w-none shadow-card"
-          className="flex flex-col"
-        >
-          {recentTransactions.length === 0 && (
-            <p className="p-4 text-center text-sm text-app-text-secondary">
-              Nenhuma transação recente neste período.
-            </p>
-          )}
-
-          {recentTransactions.map((transaction) => (
-            <HomeTransactionRow
-              key={transaction.id}
-              transaction={transaction}
-              categoryName={getCategoryLabel(
-                categoryOptions,
-                transaction.categoryId,
-              )}
-              cardName={getCardLabel(cards, transaction.cardId)}
-            />
-          ))}
-        </Panel>
-      </section>
+      <PageHeader
+        title="Meu mês"
+        subtitle={currentUser?.name ? `Olá, ${currentUser.name}` : undefined}
+      />
+      <HomePeriodSummary
+        balanceReport={balanceReport}
+        periodReport={periodReport}
+      />
+      <HomeRecentTransactions
+        cards={cards}
+        categoryOptions={categoryOptions}
+        onCreate={() => addModalRef.current?.show()}
+        transactions={transactions}
+      />
+      <AutoModal ref={addModalRef}>
+        <AddTransaction mutate={mutate} />
+      </AutoModal>
     </Panel>
   );
 };
