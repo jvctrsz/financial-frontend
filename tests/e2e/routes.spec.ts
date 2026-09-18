@@ -2,7 +2,7 @@ import { test, expect } from "./test";
 import { TEST_API_URL } from "../constants";
 
 for (const route of [
-  { path: "/", title: "Meu mês", content: "Disponível neste período" },
+  { path: "/", title: "Meu mês", content: "Disponível no período" },
   {
     path: "/transacoes",
     title: "Lançamentos",
@@ -39,7 +39,14 @@ test("navega entre as três rotas pelos links da Home", async ({ page }) => {
     page.getByText("Compra parcelada de teste", { exact: true }),
   ).toBeVisible();
   await page.goBack();
-  await page.getByRole("link", { name: "Ver cartões", exact: true }).click();
+  const cardsLink =
+    (page.viewportSize()?.width ?? 0) >= 1024
+      ? page.getByRole("link", { name: "Cartões", exact: true }).first()
+      : page.locator("nav.bottom-nav").getByRole("link", {
+          name: "Cartões",
+          exact: true,
+        });
+  await cardsLink.click();
   await expect(page).toHaveURL("/cartoes");
   await expect(page.getByRole("button", { name: "Novo cartão" })).toBeVisible();
 });
