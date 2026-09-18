@@ -1,5 +1,6 @@
 import { type SelectOption } from "@/components/ui/Select";
 import { type Card, type Transaction } from "@/types/api";
+import { sortTransactionsByDate } from "@/utils/transactions";
 
 export interface HomeCategorySummary {
   name: string;
@@ -22,18 +23,7 @@ export const getRecentTransactions = (
   transactions: Transaction[],
   limit = 4,
 ) => {
-  return [...transactions]
-    .sort((firstTransaction, secondTransaction) => {
-      const firstDate = new Date(
-        firstTransaction.transactionDate ?? firstTransaction.createdAt,
-      ).getTime();
-      const secondDate = new Date(
-        secondTransaction.transactionDate ?? secondTransaction.createdAt,
-      ).getTime();
-
-      return secondDate - firstDate;
-    })
-    .slice(0, limit);
+  return sortTransactionsByDate(transactions).slice(0, limit);
 };
 
 export const getCategoryLabel = (

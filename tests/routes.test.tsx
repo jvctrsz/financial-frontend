@@ -29,7 +29,7 @@ const renderRoute = async (path: string) => {
 
 describe("rotas autenticadas com API simulada", () => {
   it.each([
-    { path: "/", title: "Meu mês", content: "Disponível neste período" },
+    { path: "/", title: "Meu mês", content: "Disponível no período" },
     {
       path: "/transacoes",
       title: "Lançamentos",
