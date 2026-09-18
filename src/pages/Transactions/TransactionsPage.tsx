@@ -1,7 +1,9 @@
 import { useRef } from "react";
-import { PlusIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
 import { deleteTransaction } from "@/api/transactions";
+import EmptyState from "@/components/domain/EmptyState/EmptyState";
+import PageHeader from "@/components/domain/PageHeader/PageHeader";
+import PeriodLabel from "@/components/domain/PeriodLabel/PeriodLabel";
 import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
@@ -9,8 +11,10 @@ import { useCards } from "@/hooks/useCards";
 import { useCategoryOptions } from "@/hooks/useCategoryOptions";
 import { useTransactions } from "@/hooks/useTransactions";
 import treatGenericError from "@/utils/treatGenericError";
+import { groupTransactionsByDate } from "@/utils/transactions";
 import AddTransaction from "./AddTransaction";
-import TransactionRow from "./TransactionRow";
+import TransactionsGroup from "./components/TransactionsGroup/TransactionsGroup";
+import TransactionsSummary from "./components/TransactionsSummary/TransactionsSummary";
 
 const TransactionsPage = () => {
   const addModalRef = useRef<AutoModalRef>(null);
@@ -21,12 +25,13 @@ const TransactionsPage = () => {
     data: transactions = [],
     error,
     isLoading,
+    balanceReport,
     mutate,
   } = useTransactions();
 
   const handleConfirmRemove = async (transactionId: string) => {
     const transaction = transactions.find(
-      (transaction) => transaction.id === transactionId,
+      (currentTransaction) => currentTransaction.id === transactionId,
     );
 
     if (!transaction) return;
@@ -35,49 +40,64 @@ const TransactionsPage = () => {
       await deleteTransaction(transaction.id);
       toast.success("Transação excluída com sucesso.");
       await mutate();
-    } catch (error) {
-      treatGenericError(error);
+    } catch (requestError) {
+      treatGenericError(requestError);
     }
   };
 
+  const transactionGroups = groupTransactionsByDate(transactions);
+
   return (
     <Panel
-      title="Lançamentos"
-      subtitle="Acompanhe as movimentações do período atual em uma visão consolidada."
-      actions={
-        <Button type="button" onClick={() => addModalRef.current?.show()}>
-          <PlusIcon className="size-4" />
-          Nova transação
-        </Button>
-      }
+      surface={false}
       isLoading={isLoading}
       hasError={!!error}
-      wrapperClassName="max-w-none shadow-card"
-      className="flex flex-col"
+      wrapperClassName="max-w-none p-0"
+      className="flex flex-col gap-8"
     >
+      <PageHeader
+        title="Lançamentos"
+        subtitle={
+          balanceReport?.periodStart ? (
+            <PeriodLabel
+              start={balanceReport.periodStart}
+              end={balanceReport.periodEnd}
+            />
+          ) : undefined
+        }
+        actions={
+          <Button type="button" onClick={() => addModalRef.current?.show()}>
+            Novo lançamento
+          </Button>
+        }
+      />
+
       {transactions.length === 0 && (
-        <p className="flex flex-col items-center gap-4 p-4 text-center text-sm text-app-text-secondary">
-          Nenhuma transação cadastrada neste período.
-        </p>
+        <EmptyState
+          title="Nenhum lançamento neste período."
+          message="Adicione um lançamento para acompanhar suas movimentações."
+        />
       )}
 
-      {transactions.length > 0 &&
-        transactions.map((transaction) => (
-          <TransactionRow
-            key={transaction.id}
-            transaction={transaction}
-            categoryName={
-              categoryOptions.find(
-                (categoryOption) =>
-                  categoryOption.value === transaction.categoryId,
-              )?.label ?? "Categoria não encontrada"
-            }
-            cardName={
-              cards.find((card) => card.id === transaction.cardId)?.name
-            }
-            onRemove={() => confirmRef.current?.show(transaction.id)}
-          />
-        ))}
+      {transactions.length > 0 && (
+        <>
+          <TransactionsSummary transactions={transactions} />
+          <div className="flex flex-col gap-4">
+            {transactionGroups.map((transactionGroup) => (
+              <TransactionsGroup
+                key={transactionGroup.key}
+                cards={cards}
+                categoryOptions={categoryOptions}
+                group={transactionGroup}
+                onRemove={(transactionId) =>
+                  confirmRef.current?.show(transactionId)
+                }
+              />
+            ))}
+          </div>
+        </>
+      )}
+
       <AutoModal ref={addModalRef}>
         <AddTransaction mutate={mutate} />
       </AutoModal>

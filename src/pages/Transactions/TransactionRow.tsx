@@ -4,13 +4,10 @@ import {
   CreditCardIcon,
 } from "@heroicons/react/24/outline";
 import { Badge, IconButton } from "@/components/ui";
+import MoneyText from "@/components/domain/MoneyText/MoneyText";
 import { type Transaction } from "@/types/api";
-import { formatCurrency } from "@/utils/currency";
 import { formatDateAsDayMonthYear } from "@/utils/date";
-import {
-  TRANSACTION_TYPE_COLORS,
-  TRANSACTION_TYPE_LABEL,
-} from "./utils/functions";
+import { TRANSACTION_TYPE_LABEL } from "./utils/functions";
 
 interface TransactionRowProps {
   transaction: Transaction;
@@ -31,9 +28,9 @@ const TransactionRow = ({
     !transaction.fixedExpenseId && !transaction.installmentExpenseId;
 
   return (
-    <article className="flex flex-col gap-3 border-b border-app-border py-4 last:border-b-0 md:flex-row md:items-center md:justify-between">
+    <article className="flex flex-wrap items-center gap-3 border-b border-border py-4 last:border-b-0">
       <div className="flex min-w-0 flex-1 items-center gap-3">
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-app-bg text-primary">
+        <div className="flex size-8 shrink-0 items-center justify-center text-ink">
           <ArrowsRightLeftIcon className="size-5" />
         </div>
         <div className="flex min-w-0 flex-col gap-1">
@@ -41,7 +38,7 @@ const TransactionRow = ({
             <strong className="wrap-break-word text-sm font-semibold text-app-text">
               {transaction.description}
             </strong>
-            <Badge color={TRANSACTION_TYPE_COLORS[transaction.type]}>
+            <Badge color="gray">
               {TRANSACTION_TYPE_LABEL[transaction.type]}
             </Badge>
             {hasFixedExpense && <Badge color="amber">Fixo</Badge>}
@@ -49,6 +46,11 @@ const TransactionRow = ({
               <Badge color={transaction.paid ? "green" : "gray"}>
                 {transaction.paid ? "Pago" : "Pendente"}
               </Badge>
+            )}
+            {transaction.installmentNumber !== null && (
+              <span className="text-xs text-text-secondary">
+                Parcela {transaction.installmentNumber}
+              </span>
             )}
           </div>
 
@@ -68,10 +70,13 @@ const TransactionRow = ({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 md:justify-end">
-        <strong className="text-sm font-bold text-danger">
-          - {formatCurrency(transaction.amount)}
-        </strong>
+      <div className="flex items-center gap-2">
+        <MoneyText
+          value={transaction.amount}
+          tone="expense"
+          sign="minus"
+          className="text-sm font-semibold"
+        />
         {isRemovable && (
           <IconButton
             aria-label="Remover transação"

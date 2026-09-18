@@ -3,7 +3,7 @@ import { cn } from "@/utils/cn";
 
 interface PageHeaderProps {
   title: string;
-  subtitle?: string;
+  subtitle?: ReactNode;
   actions?: ReactNode;
   className?: string;
 }
@@ -25,7 +25,9 @@ const PageHeader = ({
         <h1 className="font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">
           {title}
         </h1>
-        {subtitle && <p className="text-sm text-text-secondary">{subtitle}</p>}
+        {subtitle && (
+          <div className="text-sm text-text-secondary">{subtitle}</div>
+        )}
       </div>
       {actions && (
         <div className="flex shrink-0 items-center gap-2">{actions}</div>

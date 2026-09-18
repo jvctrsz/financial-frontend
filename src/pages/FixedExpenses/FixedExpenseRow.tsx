@@ -4,10 +4,7 @@ import {
   CreditCardIcon,
 } from "@heroicons/react/24/outline";
 import { Badge, IconButton } from "@/components/ui";
-import {
-  TRANSACTION_TYPE_COLORS,
-  TRANSACTION_TYPE_LABEL,
-} from "@/pages/Transactions/utils/functions";
+import { TRANSACTION_TYPE_LABEL } from "@/pages/Transactions/utils/functions";
 import { type Transaction } from "@/types/api";
 import { formatCurrency } from "@/utils/currency";
 import { formatDateWithMonthName } from "@/utils/date";
@@ -40,7 +37,7 @@ const FixedExpenseRow = ({
             <strong className="wrap-break-word text-sm font-semibold text-app-text">
               {fixedExpense.name}
             </strong>
-            <Badge color={TRANSACTION_TYPE_COLORS[fixedExpense.paymentMethod]}>
+            <Badge color="gray">
               {TRANSACTION_TYPE_LABEL[fixedExpense.paymentMethod]}
             </Badge>
             {isPending && <Badge color="gray">Pendente</Badge>}

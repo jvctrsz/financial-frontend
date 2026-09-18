@@ -1,5 +1,5 @@
 import { type SelectOption } from "@/components/ui/Select";
-import { type ThemeColors } from "@/utils/theme";
+import { type Card, type Transaction } from "@/types/api";
 import { type TransactionTypeMap } from "./types";
 
 export const TRANSACTION_TYPE_LABEL: TransactionTypeMap<string> = {
@@ -8,15 +8,33 @@ export const TRANSACTION_TYPE_LABEL: TransactionTypeMap<string> = {
   PIX: "PIX",
 };
 
-export const TRANSACTION_TYPE_COLORS: TransactionTypeMap<ThemeColors> = {
-  CREDIT: "violet",
-  DEBIT: "red",
-  PIX: "green",
-};
-
 export const TRANSACTION_TYPE_OPTIONS: SelectOption[] = Object.entries(
   TRANSACTION_TYPE_LABEL,
 ).map(([value, label]) => ({
   value,
   label,
 }));
+
+export const getTransactionAmountTotal = (transactions: Transaction[]) => {
+  return transactions.reduce(
+    (total, transaction) => total + Number(transaction.amount),
+    0,
+  );
+};
+
+export const getCategoryLabel = (
+  categoryOptions: SelectOption[],
+  categoryId: string,
+) => {
+  return (
+    categoryOptions.find(
+      (categoryOption) => categoryOption.value === categoryId,
+    )?.label ?? "Categoria não encontrada"
+  );
+};
+
+export const getCardLabel = (cards: Card[], cardId: string | null) => {
+  if (!cardId) return undefined;
+
+  return cards.find((card) => card.id === cardId)?.name;
+};
