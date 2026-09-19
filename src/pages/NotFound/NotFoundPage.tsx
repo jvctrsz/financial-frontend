@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 const NotFoundPage = () => {
   return (
     <section className="flex min-h-full items-center justify-center text-app-text">
-      <div className="flex w-full max-w-lg flex-col items-center rounded-2xl border border-app-border bg-surface p-6 text-center shadow-card md:p-8">
+      <div className="flex w-full max-w-lg flex-col items-center rounded-2xl border border-border bg-surface p-6 text-center md:p-8">
         <div className="mb-5 flex size-16 items-center justify-center rounded-2xl bg-primary-soft text-primary">
           <MagnifyingGlassIcon className="size-8" />
         </div>

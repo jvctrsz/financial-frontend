@@ -17,13 +17,11 @@ const InstallmentExpenseRow = ({
   installmentExpense,
   onRemove,
 }: InstallmentExpenseRowProps) => {
-  const purchaseDate = formatDateWithMonthName(
-    installmentExpense.purchaseDate,
-  );
+  const purchaseDate = formatDateWithMonthName(installmentExpense.purchaseDate);
   const isBoleto = installmentExpense.paymentMethod === "BOLETO";
 
   return (
-    <article className="flex flex-col gap-3 border-b border-app-border py-4 last:border-b-0 md:flex-row md:items-center md:justify-between">
+    <article className="flex flex-col gap-3 border-b border-border py-4 last:border-b-0 md:flex-row md:items-center md:justify-between">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-app-bg text-primary">
           <RectangleStackIcon className="size-5" />

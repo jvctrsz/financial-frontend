@@ -38,7 +38,7 @@ const UserMenu = () => {
       {({ open }) => (
         <>
           <PopoverButton className="flex items-center gap-2.5 rounded-xl border-0 bg-transparent py-1.5 pl-1.5 pr-2 text-left transition-colors hover:bg-app-bg focus:outline-none data-open:bg-app-bg">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-primary-light to-primary text-sm font-bold text-white">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-bold text-white">
               {userName.at(0)}
             </span>
             <span className="hidden md:block">
@@ -59,7 +59,7 @@ const UserMenu = () => {
 
           <PopoverPanel
             anchor="bottom end"
-            className="z-50 mt-2 w-52 rounded-xl border border-app-border bg-surface p-2 shadow-soft"
+            className="z-50 mt-2 w-52 rounded-xl border border-border bg-surface p-2 shadow-overlay"
           >
             <UserMenuItem
               to="/perfil"

@@ -38,7 +38,7 @@ const ProfileFields = () => {
         </div>
       </section>
 
-      <section className="flex flex-col gap-4 border-t border-app-border pt-4">
+      <section className="flex flex-col gap-4 border-t border-border pt-4">
         <div>
           <h2 className="text-lg font-bold text-app-text">Alterar senha</h2>
           <p className="text-sm text-text-secondary">

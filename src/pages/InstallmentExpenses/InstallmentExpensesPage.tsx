@@ -48,7 +48,7 @@ const InstallmentExpensesPage = () => {
       }
       isLoading={isLoading}
       hasError={!!error}
-      wrapperClassName="max-w-none shadow-card"
+      wrapperClassName="max-w-none"
       className="flex flex-col"
     >
       {installmentExpenses.length === 0 && (

@@ -34,7 +34,7 @@ export const Panel = ({
     <div
       className={cn(
         "flex w-full max-w-sm flex-col gap-4 p-4",
-        surface && "rounded-2xl border border-app-border bg-surface",
+        surface && "rounded-2xl border border-border bg-surface",
         wrapperClassName,
       )}
     >
@@ -42,7 +42,7 @@ export const Panel = ({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-col">
             {title && (
-              <div className="flex items-center gap-3 text-2xl font-extrabold text-app-text">
+              <div className="flex items-center gap-3 font-display text-2xl font-semibold text-ink">
                 {title}
               </div>
             )}

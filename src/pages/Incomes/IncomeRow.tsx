@@ -11,7 +11,7 @@ interface IncomeRowProps {
 
 const IncomeRow = ({ income, onRemove }: IncomeRowProps) => {
   return (
-    <article className="flex w-full flex-col gap-3 border-b border-app-border py-4 last:border-b-0 md:flex-row md:items-center md:justify-between">
+    <article className="flex w-full flex-col gap-3 border-b border-border py-4 last:border-b-0 md:flex-row md:items-center md:justify-between">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-success-soft text-success">
           <WalletIcon className="size-5" />

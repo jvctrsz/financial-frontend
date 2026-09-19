@@ -2,6 +2,8 @@ import { useRef } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
 import { deleteCategory } from "@/api/categories";
+import PageHeader from "@/components/domain/PageHeader/PageHeader";
+import EmptyState from "@/components/domain/EmptyState/EmptyState";
 import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
@@ -42,23 +44,27 @@ const CategoriesPage = () => {
 
   return (
     <Panel
-      title="Categorias"
-      subtitle="Organize categorias e subcategorias usadas para classificar suas movimentações."
-      actions={
-        <Button type="button" onClick={() => addCategoryRef.current?.show()}>
-          <PlusIcon className="size-4" />
-          Nova categoria
-        </Button>
-      }
       isLoading={isLoading}
       hasError={!!error}
-      wrapperClassName="max-w-none shadow-card"
-      className="flex flex-col"
+      wrapperClassName="max-w-none"
+      className="flex flex-col gap-8"
     >
+      <PageHeader
+        title="Categorias"
+        subtitle="Organize categorias e subcategorias usadas para classificar suas movimentações."
+        actions={
+          <Button type="button" onClick={() => addCategoryRef.current?.show()}>
+            <PlusIcon className="size-4" aria-hidden="true" />
+            Nova categoria
+          </Button>
+        }
+      />
+
       {categories.length === 0 && (
-        <p className="flex flex-col items-center gap-4 p-4 text-center text-sm text-app-text-secondary">
-          Nenhuma categoria cadastrada.
-        </p>
+        <EmptyState
+          title="Nenhuma categoria cadastrada."
+          message="Adicione uma categoria para classificar suas movimentações."
+        />
       )}
 
       {categories.length > 0 && (

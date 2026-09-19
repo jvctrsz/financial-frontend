@@ -57,7 +57,7 @@ const IncomeFields = () => {
           <span className="sr-only">Incluir no cálculo de saldo</span>
           <span
             className={cn(
-              "inline-block size-5 translate-y-0.5 rounded-full bg-surface shadow-card transition-transform",
+              "inline-block size-5 translate-y-0.5 rounded-full bg-surface transition-transform",
               values.includeInBalance ? "translate-x-5" : "translate-x-0.5",
             )}
           />

@@ -17,7 +17,7 @@ const PeriodSummary = ({
   return (
     <section
       className={cn(
-        "grid gap-4 rounded-2xl bg-surface p-5 shadow-card sm:grid-cols-3",
+        "grid gap-4 rounded-2xl bg-surface p-5 sm:grid-cols-3",
         className,
       )}
     >

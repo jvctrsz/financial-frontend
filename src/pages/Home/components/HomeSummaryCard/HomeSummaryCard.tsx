@@ -8,10 +8,7 @@ interface HomeSummaryCardProps {
 
 const HomeSummaryCard = ({ summaryCard }: HomeSummaryCardProps) => {
   return (
-    <Panel
-      wrapperClassName="max-w-none shadow-card"
-      className="flex flex-col gap-3"
-    >
+    <Panel wrapperClassName="max-w-none" className="flex flex-col gap-3">
       <div className="flex items-center gap-3">
         <span
           className={cn(

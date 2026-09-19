@@ -59,7 +59,7 @@ const AsideExpensesPage = () => {
       }
       isLoading={isLoading}
       hasError={!!error}
-      wrapperClassName="max-w-none shadow-card"
+      wrapperClassName="max-w-none"
       className="flex flex-col"
     >
       {asideExpenses.length === 0 && (
