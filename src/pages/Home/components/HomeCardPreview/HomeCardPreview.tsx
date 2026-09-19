@@ -10,10 +10,7 @@ const HomeCardPreview = ({ card }: HomeCardPreviewProps) => {
   return (
     <article
       className={cn(
-        "flex min-h-32 flex-col justify-between rounded-lg p-5 text-surface shadow-card bg-linear-to-br",
-        card.isDefault
-          ? "from-primary to-primary-light"
-          : "from-success to-primary",
+        "flex min-h-32 flex-col justify-between rounded-lg bg-ink p-5 text-surface",
       )}
     >
       <div className="flex items-start justify-between gap-3">

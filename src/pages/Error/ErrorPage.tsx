@@ -9,14 +9,12 @@ import { Button } from "@/components/ui";
 const ErrorPage = () => {
   return (
     <main className="flex min-h-screen items-center justify-center bg-app-bg p-4 text-app-text">
-      <section className="flex w-full max-w-lg flex-col items-center rounded-2xl border border-app-border bg-surface p-6 text-center shadow-card md:p-8">
+      <section className="flex w-full max-w-lg flex-col items-center rounded-2xl border border-border bg-surface p-6 text-center md:p-8">
         <div className="mb-5 flex size-16 items-center justify-center rounded-2xl bg-danger-soft text-danger">
           <ExclamationTriangleIcon className="size-8" />
         </div>
 
-        <h1 className="text-2xl font-extrabold md:text-3xl">
-          Algo deu errado
-        </h1>
+        <h1 className="text-2xl font-extrabold md:text-3xl">Algo deu errado</h1>
         <p className="mt-3 text-sm text-text-secondary md:text-base">
           Não foi possível carregar esta tela. Tente novamente ou volte para o
           início.

@@ -62,7 +62,7 @@ const AsideExpenseFields = () => {
           <span className="sr-only">Gasto recorrente</span>
           <span
             className={cn(
-              "inline-block size-5 translate-y-0.5 rounded-full bg-surface shadow-card transition-transform",
+              "inline-block size-5 translate-y-0.5 rounded-full bg-surface transition-transform",
               values.recurrent ? "translate-x-5" : "translate-x-0.5",
             )}
           />

@@ -8,9 +8,7 @@ interface CardSummaryProps {
 
 const CardSummary = ({ card, className }: CardSummaryProps) => {
   return (
-    <article
-      className={cn("rounded-2xl bg-ink p-5 text-white shadow-card", className)}
-    >
+    <article className={cn("rounded-2xl bg-ink p-5 text-white", className)}>
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-2">
           <p className="break-words text-lg font-semibold">

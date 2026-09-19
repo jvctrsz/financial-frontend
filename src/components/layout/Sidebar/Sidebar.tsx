@@ -23,7 +23,7 @@ const Sidebar = ({
   return (
     <aside
       className={cn(
-        "fixed inset-y-0 left-0 z-50 flex h-screen w-72 shrink-0 -translate-x-full flex-col border-r border-app-border bg-surface shadow-card transition-transform duration-200 lg:sticky lg:top-0 lg:z-40 lg:translate-x-0 lg:shadow-none",
+        "fixed inset-y-0 left-0 z-50 flex h-screen w-72 shrink-0 -translate-x-full flex-col border-r border-border bg-surface transition-transform duration-200 lg:sticky lg:top-0 lg:z-40 lg:translate-x-0",
         mobileOpen && "translate-x-0",
         collapsed ? "lg:w-20" : "lg:w-54",
       )}
@@ -56,7 +56,7 @@ const Sidebar = ({
           className={cn(
             "hidden size-8 shrink-0 items-center justify-center rounded-lg bg-app-bg text-app-text-secondary transition-colors hover:bg-primary-soft hover:text-primary lg:flex",
             collapsed &&
-              "absolute right-0 translate-x-1/2 border border-app-border bg-surface shadow-card",
+              "absolute right-0 translate-x-1/2 border border-border bg-surface",
           )}
         >
           <ChevronRightIcon

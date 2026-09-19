@@ -25,24 +25,19 @@ const CategoryRow = ({
     : "Excluir categoria";
 
   return (
-    <Disclosure
-      as="article"
-      className="border-b border-app-border last:border-b-0"
-    >
+    <Disclosure as="article" className="border-b border-border last:border-b-0">
       {({ open }) => (
         <>
           <div className="flex flex-col gap-3 py-4 md:flex-row md:items-center md:justify-between">
             <DisclosureButton className="flex items-center gap-3 text-left">
               <ChevronDownIcon
                 className={cn(
-                  "size-4 shrink-0 text-app-text-secondary transition-transform",
+                  "size-4 shrink-0 text-text-secondary transition-transform",
                   open && "rotate-180",
                   !hasChildren && "opacity-35",
                 )}
               />
-              <span className="font-semibold text-app-text">
-                {category.name}
-              </span>
+              <span className="font-semibold text-ink">{category.name}</span>
             </DisclosureButton>
 
             <div className="flex flex-wrap gap-2 md:justify-end">
@@ -68,7 +63,7 @@ const CategoryRow = ({
                   key={subcategory.id}
                   className="flex flex-col gap-2 py-2 md:flex-row md:items-center md:justify-between"
                 >
-                  <span className="text-sm font-medium text-app-text">
+                  <span className="text-sm font-medium text-ink">
                     {subcategory.name}
                   </span>
                   <IconButton

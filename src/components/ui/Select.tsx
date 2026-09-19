@@ -58,7 +58,7 @@ export const Select = ({
             </span>
             <ChevronDownIcon className="size-5 text-app-text-secondary" />
           </ListboxButton>
-          <ListboxOptions className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-xl border border-app-border bg-surface p-1 text-sm text-app-text shadow-preview">
+          <ListboxOptions className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-xl border border-border bg-surface p-1 text-sm text-ink shadow-overlay">
             {options.map((option) => (
               <ListboxOption
                 key={option.value}

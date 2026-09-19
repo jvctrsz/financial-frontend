@@ -43,7 +43,7 @@ const SalariesPage = () => {
       }
       isLoading={isLoading}
       hasError={!!error}
-      wrapperClassName="max-w-none shadow-card"
+      wrapperClassName="max-w-none"
       className="flex flex-col"
     >
       {salaries.length === 0 && (

@@ -76,7 +76,7 @@ const FixedExpensesPage = () => {
       }
       isLoading={isFixedExpensesLoading || isTransactionsLoading}
       hasError={!!fixedExpensesError || !!transactionsError}
-      wrapperClassName="max-w-none shadow-card"
+      wrapperClassName="max-w-none"
       className="flex flex-col"
     >
       {fixedExpenses.length === 0 && (

@@ -119,7 +119,7 @@ const FixedExpenseFields = () => {
           <span className="sr-only">Lançar no período atual</span>
           <span
             className={cn(
-              "inline-block size-5 translate-y-0.5 rounded-full bg-surface shadow-card transition-transform",
+              "inline-block size-5 translate-y-0.5 rounded-full bg-surface transition-transform",
               values.startInCurrentPeriod ? "translate-x-5" : "translate-x-0.5",
             )}
           />
