@@ -6,7 +6,7 @@ import { useCards } from "@/hooks/useCards";
 import { useCategoryOptions } from "@/hooks/useCategoryOptions";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useTransactions } from "@/hooks/useTransactions";
-import { usePeriodReport } from "@/pages/Reports/hooks/usePeriodReport";
+import { usePeriodReport } from "@/hooks/usePeriodReport";
 import AddTransaction from "../Transactions/AddTransaction";
 import HomePeriodSummary from "./components/HomePeriodSummary/HomePeriodSummary";
 import HomeRecentTransactions from "./components/HomeRecentTransactions/HomeRecentTransactions";
@@ -26,8 +26,11 @@ const HomePage = () => {
     error: periodError,
     isLoading: isPeriodLoading,
   } = usePeriodReport(balanceReport?.periodId);
-  const { data: cards = [], error: cardsError, isLoading: isCardsLoading } =
-    useCards();
+  const {
+    data: cards = [],
+    error: cardsError,
+    isLoading: isCardsLoading,
+  } = useCards();
   const {
     options: categoryOptions,
     error: categoriesError,
@@ -40,10 +43,7 @@ const HomePage = () => {
     isCardsLoading ||
     isCategoriesLoading;
   const hasError =
-    !!transactionsError ||
-    !!periodError ||
-    !!cardsError ||
-    !!categoriesError;
+    !!transactionsError || !!periodError || !!cardsError || !!categoriesError;
 
   return (
     <Panel

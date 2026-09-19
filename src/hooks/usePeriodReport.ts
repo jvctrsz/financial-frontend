@@ -1,6 +1,6 @@
 import useSWR from "swr";
 import { type BalanceReport } from "@/types/api";
-import { type PeriodReport } from "../types";
+import { type PeriodReport } from "@/pages/Reports/types";
 
 export const usePeriodReport = (periodId?: string) => {
   const {
