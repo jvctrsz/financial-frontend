@@ -18,7 +18,12 @@ const CardsBillingPanel = ({
   selectedDate,
   onSelectedDateChange,
 }: CardsBillingPanelProps) => {
-  const { data: report, error, isLoading } = useBillingReport(billingMonth);
+  const {
+    data: report,
+    error,
+    isLoading,
+    mutate,
+  } = useBillingReport(billingMonth);
   const selectedBilling = report?.cards.find(
     (billingCard) => billingCard.cardId === selectedCard?.id,
   );
@@ -37,6 +42,8 @@ const CardsBillingPanel = ({
       }
       isLoading={isLoading}
       hasError={!!error}
+      onRetry={() => void mutate()}
+      loadingVariant="list"
       wrapperClassName="max-w-none lg:col-span-2"
       className="flex flex-col gap-6"
     >
@@ -45,10 +52,16 @@ const CardsBillingPanel = ({
           <span className="text-sm text-text-secondary">
             {selectedCard.name}
           </span>
-          <MoneyText
-            value={selectedBilling?.total ?? 0}
-            className="font-display text-4xl font-semibold tracking-tight"
-          />
+          {selectedBilling ? (
+            <MoneyText
+              value={selectedBilling.total}
+              className="whitespace-normal wrap-break-word font-display text-4xl font-semibold tracking-tight"
+            />
+          ) : (
+            <span className="font-display text-4xl font-semibold tracking-tight text-text-secondary">
+              Indisponível
+            </span>
+          )}
           <span className="text-sm text-text-secondary">
             Fechamento dia {selectedCard.closingDay}
           </span>

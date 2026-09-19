@@ -52,6 +52,8 @@ const TransactionsPage = () => {
       surface={false}
       isLoading={isLoading}
       hasError={!!error}
+      onRetry={() => void mutate()}
+      loadingVariant="list"
       wrapperClassName="max-w-none p-0"
       className="flex flex-col gap-8"
     >

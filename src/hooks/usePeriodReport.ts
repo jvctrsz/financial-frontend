@@ -7,6 +7,7 @@ export const usePeriodReport = (periodId?: string) => {
     data: balanceReport,
     error: balanceError,
     isLoading: isBalanceLoading,
+    mutate: mutateBalance,
   } = useSWR<BalanceReport>(periodId ? null : "/reports/balance");
 
   const currentPeriodId = periodId ?? balanceReport?.periodId;
@@ -14,13 +15,17 @@ export const usePeriodReport = (periodId?: string) => {
     data,
     error: periodError,
     isLoading: isPeriodLoading,
+    mutate: mutatePeriod,
   } = useSWR<PeriodReport>(
     currentPeriodId ? `/reports/period/${currentPeriodId}` : null,
   );
 
   return {
-    data,
+    data: data?.period.id === currentPeriodId ? data : undefined,
     error: balanceError ?? periodError,
     isLoading: isBalanceLoading || (!!currentPeriodId && isPeriodLoading),
+    mutate: async () => {
+      await Promise.all([mutateBalance(), mutatePeriod()]);
+    },
   };
 };

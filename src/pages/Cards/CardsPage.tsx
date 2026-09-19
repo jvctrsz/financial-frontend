@@ -59,6 +59,8 @@ const CardsPage = () => {
       surface={false}
       isLoading={isLoading}
       hasError={!!error}
+      onRetry={() => void mutate()}
+      loadingVariant="card"
       wrapperClassName="max-w-none p-0"
       className="flex flex-col gap-8"
     >

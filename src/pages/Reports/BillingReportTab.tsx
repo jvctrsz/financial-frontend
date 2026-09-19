@@ -14,7 +14,7 @@ const BillingReportTab = ({
   selectedDate,
   onSelectedDateChange,
 }: BillingReportTabProps) => {
-  const { data: report, error, isLoading } = useBillingReport(month);
+  const { data: report, error, isLoading, mutate } = useBillingReport(month);
 
   return (
     <Panel
@@ -31,6 +31,8 @@ const BillingReportTab = ({
       }
       isLoading={isLoading}
       hasError={!!error}
+      onRetry={() => void mutate()}
+      loadingVariant="list"
       wrapperClassName="max-w-none p-0"
       className="flex flex-col gap-8"
     >

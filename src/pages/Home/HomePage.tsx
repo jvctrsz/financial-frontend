@@ -13,7 +13,7 @@ import HomeRecentTransactions from "./components/HomeRecentTransactions/HomeRece
 
 const HomePage = () => {
   const addModalRef = useRef<AutoModalRef>(null);
-  const { data: currentUser } = useCurrentUser();
+  const { data: currentUser, mutate: mutateCurrentUser } = useCurrentUser();
   const {
     data: transactions = [],
     error: transactionsError,
@@ -25,16 +25,19 @@ const HomePage = () => {
     data: periodReport,
     error: periodError,
     isLoading: isPeriodLoading,
+    mutate: mutatePeriod,
   } = usePeriodReport(balanceReport?.periodId);
   const {
     data: cards = [],
     error: cardsError,
     isLoading: isCardsLoading,
+    mutate: mutateCards,
   } = useCards();
   const {
     options: categoryOptions,
     error: categoriesError,
     isLoading: isCategoriesLoading,
+    mutate: mutateCategories,
   } = useCategoryOptions();
 
   const isLoading =
@@ -44,12 +47,23 @@ const HomePage = () => {
     isCategoriesLoading;
   const hasError =
     !!transactionsError || !!periodError || !!cardsError || !!categoriesError;
+  const handleRetry = async () => {
+    await Promise.all([
+      mutate(),
+      mutatePeriod(),
+      mutateCards(),
+      mutateCategories(),
+      mutateCurrentUser(),
+    ]);
+  };
 
   return (
     <Panel
       surface={false}
       isLoading={isLoading}
       hasError={hasError}
+      loadingVariant="summary"
+      onRetry={() => void handleRetry()}
       wrapperClassName="max-w-none p-0"
       className="flex flex-col gap-8"
     >

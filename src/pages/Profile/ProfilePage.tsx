@@ -19,6 +19,7 @@ const ProfilePage = () => {
         wrapperClassName="max-w-none"
         isLoading={isLoading}
         hasError={!!error}
+        onRetry={() => void mutate()}
       />
     );
   }

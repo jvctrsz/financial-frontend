@@ -1,7 +1,7 @@
 import { cn } from "@/utils/cn";
 import type { ReactNode } from "react";
 import { ErrorState } from "./ErrorState";
-import { Loading } from "./Loading";
+import { Loading, type LoadingVariant } from "./Loading";
 
 export interface PanelProps {
   children?: ReactNode;
@@ -11,6 +11,8 @@ export interface PanelProps {
   footer?: ReactNode;
   isLoading?: boolean;
   hasError?: boolean;
+  onRetry?: () => void;
+  loadingVariant?: LoadingVariant;
   surface?: boolean;
   wrapperClassName?: string;
   className?: string;
@@ -24,6 +26,8 @@ export const Panel = ({
   footer,
   isLoading,
   hasError,
+  onRetry,
+  loadingVariant,
   className,
   wrapperClassName,
   surface = true,
@@ -53,8 +57,8 @@ export const Panel = ({
           {actions && <div className="flex items-center gap-2">{actions}</div>}
         </div>
       )}
-      {hasError && <ErrorState />}
-      {!hasError && isLoading && <Loading />}
+      {hasError && <ErrorState onRetry={onRetry} />}
+      {!hasError && isLoading && <Loading variant={loadingVariant} />}
       {!hasError && !isLoading && <div className={className}>{children}</div>}
       {footer}
     </div>
