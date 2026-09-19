@@ -74,7 +74,8 @@ const AddTransaction = ({ mutate }: AddTransactionProps) => {
           <Panel
             title="Nova transação"
             actions={<CloseButton />}
-            wrapperClassName="max-w-md p-7 shadow-preview"
+            surface={false}
+            wrapperClassName="max-w-md p-6"
             footer={
               <div className="flex justify-end gap-2">
                 <Button
