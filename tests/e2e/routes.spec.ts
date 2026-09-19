@@ -20,7 +20,7 @@ for (const route of [
     await expect(
       main.getByText(route.title, { exact: true }).first(),
     ).toBeVisible();
-    await expect(main.getByText(route.content, { exact: true })).toBeVisible();
+    await expect(main.getByText(route.content, { exact: true }).first()).toBeVisible();
     await expect(
       main.getByText("Houve um erro ao exibir o conteúdo."),
     ).toHaveCount(0);

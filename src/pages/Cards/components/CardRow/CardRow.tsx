@@ -1,42 +1,56 @@
 import { CreditCardIcon, StarIcon } from "@heroicons/react/24/outline";
 import { IconButton } from "@/components/ui";
-import { type Card } from "@/types/api";
+import type { Card } from "@/types/api";
 import { cn } from "@/utils/cn";
 
 interface CardRowProps {
   card: Card;
-  onEdit: (card: Card) => void;
-  onSetDefault: (card: Card) => void;
   onDelete: () => void;
+  onEdit: (card: Card) => void;
+  onSelect: (card: Card) => void;
+  onSetDefault: (card: Card) => void;
+  selected: boolean;
 }
 
-const CardRow = ({ card, onEdit, onSetDefault, onDelete }: CardRowProps) => {
+const CardRow = ({
+  card,
+  onDelete,
+  onEdit,
+  onSelect,
+  onSetDefault,
+  selected,
+}: CardRowProps) => {
   return (
-    <article className="group relative">
-      <div
+    <article className="flex flex-col gap-2">
+      <button
+        type="button"
+        aria-pressed={selected}
+        onClick={() => onSelect(card)}
         className={cn(
-          "flex aspect-video flex-col justify-between rounded-2xl p-5 text-white shadow-soft bg-linear-to-br",
-          card.isDefault
-            ? "from-primary to-primary-light"
-            : "from-success to-primary",
+          "flex min-h-36 flex-col justify-between rounded-2xl bg-ink p-5 text-left text-on-dark transition-colors hover:bg-ink-strong",
+          selected && "ring-2 ring-olive-ink ring-offset-2 ring-offset-bg",
         )}
       >
-        <CreditCardIcon className="size-6 opacity-85" />
-        <div>
-          <h2 className="text-lg font-bold">{card.name}</h2>
-          <p className="mt-0.5 text-sm opacity-85">
-            Fecha todo dia {card.closingDay}
-          </p>
+        <div className="flex items-start justify-between gap-3">
+          <CreditCardIcon className="size-6" aria-hidden="true" />
           {card.isDefault && (
-            <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-white/25 px-3 py-1 text-xs font-semibold text-white">
-              <StarIcon className="size-3" />
-              Padrão
+            <span className="inline-flex items-center gap-1 rounded-lg bg-white/15 px-3 py-1 text-xs font-semibold">
+              <StarIcon className="size-3" aria-hidden="true" />
+              Principal
             </span>
           )}
         </div>
-      </div>
+        <div className="flex flex-col gap-1">
+          <span className="break-words text-lg font-semibold">
+            {card.name || "Cartão sem nome"}
+          </span>
+          <span className="text-sm text-white/70">
+            Fechamento dia {card.closingDay}
+          </span>
+        </div>
+      </button>
 
-      <div className="absolute right-3 top-3 flex gap-1 opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100">
+      <div className="flex justify-end gap-1">
         {!card.isDefault && (
           <IconButton
             name="favorite"
@@ -48,13 +62,13 @@ const CardRow = ({ card, onEdit, onSetDefault, onDelete }: CardRowProps) => {
         <IconButton
           name="edit"
           onClick={() => onEdit(card)}
-          title="Editar"
+          title="Editar cartão"
           aria-label="Editar cartão"
         />
         <IconButton
           name="remove"
           onClick={onDelete}
-          title="Excluir"
+          title="Excluir cartão"
           aria-label="Excluir cartão"
         />
       </div>

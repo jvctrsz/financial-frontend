@@ -1,30 +1,42 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
+import { deleteCard, setDefaultCard } from "@/api/cards";
+import PageHeader from "@/components/domain/PageHeader/PageHeader";
+import EmptyState from "@/components/domain/EmptyState/EmptyState";
 import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
-import { deleteCard, setDefaultCard } from "@/api/cards";
 import { useCards } from "@/hooks/useCards";
 import { type Card } from "@/types/api";
+import { getCurrentReferenceDate, getReferenceMonthQuery } from "@/utils/date";
 import treatGenericError from "@/utils/treatGenericError";
 import AddCards from "./AddCards";
-import EditCards from "./EditCards";
 import CardRow from "./components/CardRow/CardRow";
+import CardsBillingPanel from "./components/CardsBillingPanel/CardsBillingPanel";
+import EditCards from "./EditCards";
 
 const CardsPage = () => {
+  const [billingDate, setBillingDate] = useState(getCurrentReferenceDate);
+  const [selectedCardId, setSelectedCardId] = useState<string>();
   const addCardsRef = useRef<AutoModalRef>(null);
   const editCardsRef = useRef<AutoModalRef>(null);
   const confirmRef = useRef<ConfirmModalRef<string>>(null);
   const { data: cards = [], error, isLoading, mutate } = useCards();
+
+  const selectedCard =
+    cards.find((card) => card.id === selectedCardId) ??
+    cards.find((card) => card.isDefault) ??
+    cards[0];
+  const billingMonth = getReferenceMonthQuery(billingDate);
 
   const handleSetDefault = async (card: Card) => {
     try {
       await setDefaultCard(card.id);
       toast.success("Cartão padrão atualizado com sucesso.");
       await mutate();
-    } catch (setDefaultError) {
-      treatGenericError(setDefaultError);
+    } catch (requestError) {
+      treatGenericError(requestError);
     }
   };
 
@@ -37,43 +49,69 @@ const CardsPage = () => {
       await deleteCard(card.id);
       toast.success("Cartão excluído com sucesso.");
       await mutate();
-    } catch (error) {
-      treatGenericError(error);
+    } catch (requestError) {
+      treatGenericError(requestError);
     }
   };
 
   return (
     <Panel
-      title="Cartões"
-      subtitle="Gerencie os cartões usados nas faturas e transações de crédito."
-      actions={
-        <Button type="button" onClick={() => addCardsRef.current?.show()}>
-          <PlusIcon className="size-4" />
-          Novo cartão
-        </Button>
-      }
+      surface={false}
       isLoading={isLoading}
       hasError={!!error}
-      wrapperClassName="max-w-none shadow-card"
-      className="flex flex-col gap-4"
+      wrapperClassName="max-w-none p-0"
+      className="flex flex-col gap-8"
     >
+      <PageHeader
+        title="Cartões"
+        subtitle="Cartões cadastrados e despesas vinculadas ao mês selecionado."
+        actions={
+          <Button type="button" onClick={() => addCardsRef.current?.show()}>
+            <PlusIcon className="size-4" aria-hidden="true" />
+            Novo cartão
+          </Button>
+        }
+      />
+
       {cards.length === 0 && (
-        <p className="flex flex-col items-center gap-4 p-4 text-center text-sm text-app-text-secondary">
-          Nenhum cartão cadastrado ainda.
-        </p>
+        <EmptyState
+          title="Nenhum cartão cadastrado."
+          message="Adicione um cartão para acompanhar suas despesas vinculadas."
+        />
       )}
 
       {cards.length > 0 && (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {cards.map((card) => (
-            <CardRow
-              key={card.id}
-              card={card}
-              onEdit={(currentCard) => editCardsRef.current?.show(currentCard)}
-              onSetDefault={handleSetDefault}
-              onDelete={() => confirmRef.current?.show(card.name)}
-            />
-          ))}
+        <div className="grid gap-8 lg:grid-cols-3">
+          <section
+            aria-labelledby="cards-selection"
+            className="flex flex-col gap-4 lg:col-span-1"
+          >
+            <h2 id="cards-selection" className="text-lg font-semibold text-ink">
+              Seus cartões
+            </h2>
+            <div className="flex flex-col gap-4">
+              {cards.map((card) => (
+                <CardRow
+                  key={card.id}
+                  card={card}
+                  onDelete={() => confirmRef.current?.show(card.name)}
+                  onEdit={(currentCard) =>
+                    editCardsRef.current?.show(currentCard)
+                  }
+                  onSelect={(currentCard) => setSelectedCardId(currentCard.id)}
+                  onSetDefault={handleSetDefault}
+                  selected={selectedCard?.id === card.id}
+                />
+              ))}
+            </div>
+          </section>
+
+          <CardsBillingPanel
+            billingMonth={billingMonth}
+            selectedCard={selectedCard}
+            selectedDate={billingDate}
+            onSelectedDateChange={setBillingDate}
+          />
         </div>
       )}
 

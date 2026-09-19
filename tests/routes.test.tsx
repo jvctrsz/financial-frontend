@@ -42,7 +42,7 @@ describe("rotas autenticadas com API simulada", () => {
     expect(
       (await main.findAllByText(title, { exact: true })).length,
     ).toBeGreaterThan(0);
-    expect(await main.findByText(content, { exact: true })).toBeVisible();
+    expect((await main.findAllByText(content, { exact: true })).length).toBeGreaterThan(0);
     expect(
       main.queryByText("Houve um erro ao exibir o conteúdo."),
     ).not.toBeInTheDocument();
@@ -70,6 +70,25 @@ describe("rotas autenticadas com API simulada", () => {
     ).toBeVisible();
     expect(main.queryByText("Cartão Teste A")).not.toBeInTheDocument();
     expect(failedRequests).toBe(1);
+  });
+
+  it("associa a fatura ao cartão selecionado", async () => {
+    const user = userEvent.setup();
+    await renderRoute("/cartoes");
+    const main = within(await screen.findByRole("main"));
+
+    expect(
+      await main.findByText("Compra parcelada de teste"),
+    ).toBeVisible();
+
+    await user.click(
+      main.getByRole("button", { name: /Cartão Teste B/ }),
+    );
+
+    expect(
+      await main.findByText("Compra no cartão secundário de teste"),
+    ).toBeVisible();
+    expect(main.queryByText("Compra parcelada de teste")).not.toBeInTheDocument();
   });
 
   it("navega da Home para Transações pelo link existente", async () => {
