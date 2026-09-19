@@ -1,9 +1,7 @@
 import { useState } from "react";
+import PageHeader from "@/components/domain/PageHeader/PageHeader";
 import { Panel, Tabs } from "@/components/ui";
-import {
-  getCurrentReferenceDate,
-  getReferenceMonthQuery,
-} from "@/utils/date";
+import { getCurrentReferenceDate, getReferenceMonthQuery } from "@/utils/date";
 import BillingReportTab from "./BillingReportTab";
 import PeriodReportTab from "./PeriodReportTab";
 
@@ -15,9 +13,14 @@ const ReportsPage = () => {
     <Panel
       title="Relatórios"
       subtitle="Acompanhe o resultado do período atual e consulte suas faturas mensais."
-      wrapperClassName="max-w-none shadow-card"
-      className="flex flex-col gap-4"
+      surface={false}
+      wrapperClassName="max-w-none p-0"
+      className="flex flex-col gap-8"
     >
+      <PageHeader
+        title="Relatórios"
+        subtitle="Acompanhe o resultado do período atual e consulte suas faturas mensais."
+      />
       <Tabs
         items={[
           {

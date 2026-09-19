@@ -1,5 +1,5 @@
+import MoneyText from "@/components/domain/MoneyText/MoneyText";
 import { Input, Panel } from "@/components/ui";
-import { formatCurrency } from "@/utils/currency";
 import { formatDateWithMonthName } from "@/utils/date";
 import { useBillingReport } from "@/hooks/useBillingReport";
 
@@ -18,9 +18,8 @@ const BillingReportTab = ({
 
   return (
     <Panel
-      title={
-        <h2 className="text-base font-bold text-app-text">Faturas do mês</h2>
-      }
+      surface={false}
+      title={<h2 className="text-lg font-semibold text-ink">Faturas do mês</h2>}
       actions={
         <Input
           name="billing-month"
@@ -32,71 +31,79 @@ const BillingReportTab = ({
       }
       isLoading={isLoading}
       hasError={!!error}
-      wrapperClassName="max-w-none shadow-card"
-      className="flex flex-col gap-4"
+      wrapperClassName="max-w-none p-0"
+      className="flex flex-col gap-8"
     >
       {report && (
         <>
-          <Panel
-            wrapperClassName="max-w-none border-primary bg-linear-to-br from-primary to-primary-light text-surface shadow-soft"
-            className="flex items-center justify-between gap-4"
-          >
-            <span className="text-sm font-semibold text-surface/85">
+          <section className="flex items-center justify-between gap-4 border-b border-border pb-6">
+            <span className="text-sm text-text-secondary">
               Total das faturas
             </span>
-            <strong className="text-2xl font-extrabold">
-              {formatCurrency(report.total)}
-            </strong>
-          </Panel>
+            <MoneyText
+              value={report.total}
+              className="font-display text-3xl font-semibold tracking-tight sm:text-4xl"
+            />
+          </section>
 
           {report.cards.length === 0 && (
-            <p className="p-4 text-center text-sm text-app-text-secondary">
+            <p className="text-sm text-text-secondary">
               Nenhuma fatura encontrada para este mês.
             </p>
           )}
 
-          <section className="grid gap-4 lg:grid-cols-2">
-            {report.cards.map((card) => (
-              <Panel
-                key={card.cardId}
-                wrapperClassName="max-w-none gap-0 overflow-hidden p-0 shadow-card"
-                className="flex flex-col"
-              >
-                <header className="flex flex-col gap-1 bg-linear-to-br from-primary to-primary-light p-4 text-surface">
-                  <span className="text-sm font-bold">{card.cardName}</span>
-                  <strong className="text-2xl font-extrabold">
-                    {formatCurrency(card.total)}
-                  </strong>
-                </header>
-                <div className="flex flex-col px-4 py-2">
+          {report.cards.length > 0 && (
+            <section className="flex flex-col" aria-label="Faturas por cartão">
+              {report.cards.map((card) => (
+                <article
+                  key={card.cardId}
+                  className="flex flex-col gap-4 border-b border-border py-5 first:pt-0 last:border-b-0 last:pb-0"
+                >
+                  <header className="flex items-center justify-between gap-4">
+                    <h3 className="min-w-0 break-words text-base font-semibold text-ink">
+                      {card.cardName}
+                    </h3>
+                    <MoneyText
+                      value={card.total}
+                      className="shrink-0 text-base font-semibold"
+                    />
+                  </header>
+
                   {card.transactions.length === 0 && (
-                    <p className="py-5 text-center text-sm text-app-text-secondary">
+                    <p className="text-sm text-text-secondary">
                       Nenhuma transação nesta fatura.
                     </p>
                   )}
 
-                  {card.transactions.map((transaction) => (
-                    <div
-                      key={transaction.id}
-                      className="flex items-center justify-between gap-4 border-b border-app-border py-3 last:border-b-0"
-                    >
-                      <div className="flex min-w-0 flex-col">
-                        <span className="wrap-break-word text-sm font-semibold text-app-text">
-                          {transaction.description}
-                        </span>
-                        <span className="text-xs text-app-text-secondary">
-                          {formatDateWithMonthName(transaction.transactionDate)}
-                        </span>
-                      </div>
-                      <strong className="shrink-0 text-sm text-app-text">
-                        {formatCurrency(transaction.amount)}
-                      </strong>
+                  {card.transactions.length > 0 && (
+                    <div className="flex flex-col pl-4">
+                      {card.transactions.map((transaction) => (
+                        <div
+                          key={transaction.id}
+                          className="flex items-center justify-between gap-4 border-t border-border py-3 first:border-t-0"
+                        >
+                          <div className="flex min-w-0 flex-col gap-1">
+                            <span className="wrap-break-word text-sm font-medium text-ink">
+                              {transaction.description}
+                            </span>
+                            <span className="text-xs text-text-secondary">
+                              {formatDateWithMonthName(
+                                transaction.transactionDate,
+                              )}
+                            </span>
+                          </div>
+                          <MoneyText
+                            value={transaction.amount}
+                            className="shrink-0 text-sm font-semibold"
+                          />
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              </Panel>
-            ))}
-          </section>
+                  )}
+                </article>
+              ))}
+            </section>
+          )}
         </>
       )}
     </Panel>
