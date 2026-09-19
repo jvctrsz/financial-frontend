@@ -102,7 +102,8 @@ const ConfirmModalInner = <T,>(
     <AutoModal ref={modalRef}>
       <Panel
         title={title}
-        wrapperClassName="max-w-sm p-7 shadow-preview"
+        surface={false}
+        wrapperClassName="max-w-sm p-6"
         className="flex flex-col gap-4"
         footer={
           <div className="flex justify-end gap-2">

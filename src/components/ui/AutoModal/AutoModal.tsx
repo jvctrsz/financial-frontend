@@ -34,9 +34,11 @@ export const AutoModal = forwardRef<AutoModalRef, AutoModalProps>(
     return (
       <AutoModalContext.Provider value={{ data, hide }}>
         <Dialog open={isOpen} onClose={hide} className="relative z-50">
-          <div className="fixed inset-0 bg-app-text/45 backdrop-blur-sm" />
-          <div className="fixed inset-0 flex items-center justify-center p-5">
-            <DialogPanel className="w-full max-w-md">{children}</DialogPanel>
+          <div className="fixed inset-0 bg-app-text/45" />
+          <div className="fixed inset-0 flex min-h-full items-end justify-center overflow-y-auto p-4 sm:items-center sm:p-6">
+            <DialogPanel className="w-full max-w-md overflow-hidden rounded-3xl bg-surface shadow-overlay">
+              {children}
+            </DialogPanel>
           </div>
         </Dialog>
       </AutoModalContext.Provider>
