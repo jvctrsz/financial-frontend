@@ -1,7 +1,7 @@
 import { Input, Panel } from "@/components/ui";
 import { formatCurrency } from "@/utils/currency";
 import { formatDateWithMonthName } from "@/utils/date";
-import { useBillingReport } from "./hooks/useBillingReport";
+import { useBillingReport } from "@/hooks/useBillingReport";
 
 interface BillingReportTabProps {
   month: string;
