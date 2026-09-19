@@ -9,6 +9,7 @@ import { jotaiStore } from "../src/atoms/store";
 import { router } from "../src/routes";
 import { TEST_API_URL } from "./constants";
 import { apiRequests, server } from "./mocks/server";
+import { getMockResponse } from "./mocks/responses";
 
 const renderRoute = async (path: string) => {
   await act(() => router.navigate(path));
@@ -72,6 +73,31 @@ describe("rotas autenticadas com API simulada", () => {
     ).toBeVisible();
     expect(main.queryByText("Cartão Teste A")).not.toBeInTheDocument();
     expect(failedRequests).toBe(1);
+  });
+
+  it("repete uma consulta com falha recuperável sem trocar de página", async () => {
+    let attempts = 0;
+    server.use(
+      http.get(`${TEST_API_URL}/cards`, () => {
+        attempts += 1;
+        if (attempts === 1) {
+          return HttpResponse.json({ message: "Falha temporária" }, { status: 500 });
+        }
+        return HttpResponse.json(
+          getMockResponse("GET", `${TEST_API_URL}/cards`) as Record<string, unknown>,
+        );
+      }),
+    );
+
+    await renderRoute("/cartoes");
+    const main = within(await screen.findByRole("main"));
+    await userEvent.click(await main.findByRole("button", { name: "Tentar novamente" }));
+
+    expect(
+      (await main.findAllByText("Cartão Teste A", { exact: true })).length,
+    ).toBeGreaterThan(0);
+    expect(attempts).toBe(2);
+    expect(router.state.location.pathname).toBe("/cartoes");
   });
 
   it("associa a fatura ao cartão selecionado", async () => {

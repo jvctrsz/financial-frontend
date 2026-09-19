@@ -5,7 +5,7 @@ import { formatDateWithMonthName } from "@/utils/date";
 import { usePeriodReport } from "@/hooks/usePeriodReport";
 
 const PeriodReportTab = () => {
-  const { data: report, error, isLoading } = usePeriodReport();
+  const { data: report, error, isLoading, mutate } = usePeriodReport();
 
   return (
     <Panel
@@ -18,6 +18,8 @@ const PeriodReportTab = () => {
       }
       isLoading={isLoading}
       hasError={!!error}
+      onRetry={() => void mutate()}
+      loadingVariant="summary"
       wrapperClassName="max-w-none p-0"
       className="flex flex-col gap-8"
     >

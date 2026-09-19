@@ -76,6 +76,7 @@ const FixedExpensesPage = () => {
       }
       isLoading={isFixedExpensesLoading || isTransactionsLoading}
       hasError={!!fixedExpensesError || !!transactionsError}
+      onRetry={() => void Promise.all([mutate(), mutateTransactions()])}
       wrapperClassName="max-w-none"
       className="flex flex-col"
     >

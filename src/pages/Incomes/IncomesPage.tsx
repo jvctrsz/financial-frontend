@@ -65,6 +65,7 @@ const IncomesPage = () => {
       }
       isLoading={isLoading}
       hasError={!!error}
+      onRetry={() => void mutate()}
       wrapperClassName="max-w-none"
       className="flex flex-col"
     >

@@ -9,6 +9,7 @@ interface MoneyTextProps {
   tone?: MoneyTextTone;
   sign?: MoneyTextSign;
   className?: string;
+  "aria-label"?: string;
 }
 
 const TONE_STYLES: Record<MoneyTextTone, string> = {
@@ -22,11 +23,15 @@ const MoneyText = ({
   tone = "default",
   sign = "none",
   className,
+  "aria-label": ariaLabel,
 }: MoneyTextProps) => {
   const prefix = sign === "plus" ? "+ " : sign === "minus" ? "− " : "";
 
   return (
-    <span className={cn("money tabular-nums", TONE_STYLES[tone], className)}>
+    <span
+      aria-label={ariaLabel}
+      className={cn("money tabular-nums", TONE_STYLES[tone], className)}
+    >
       {prefix}
       {formatCurrency(value)}
     </span>
