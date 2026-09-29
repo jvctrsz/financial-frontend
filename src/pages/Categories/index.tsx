@@ -44,17 +44,18 @@ const CategoriesPage = () => {
 
   return (
     <Panel
+      surface={false}
       isLoading={isLoading}
       hasError={!!error}
       onRetry={() => void mutate()}
-      wrapperClassName="max-w-none"
+      wrapperClassName="max-w-none p-0"
       className="flex flex-col gap-8"
     >
       <PageHeader
         title="Categorias"
-        subtitle="Organize categorias e subcategorias usadas para classificar suas movimentações."
+        subtitle="Organize suas movimentações por categoria."
         actions={
-          <Button type="button" onClick={() => addCategoryRef.current?.show()}>
+          <Button type="button" className="bg-ink text-white hover:bg-ink-strong" onClick={() => addCategoryRef.current?.show()}>
             <PlusIcon className="size-4" aria-hidden="true" />
             Nova categoria
           </Button>
