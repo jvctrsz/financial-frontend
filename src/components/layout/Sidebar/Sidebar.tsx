@@ -54,7 +54,7 @@ const Sidebar = ({
           onClick={onToggleCollapsed}
           aria-label={collapsed ? "Expandir sidebar" : "Colapsar sidebar"}
           className={cn(
-            "hidden size-8 shrink-0 items-center justify-center rounded-lg bg-app-bg text-app-text-secondary transition-colors hover:bg-primary-soft hover:text-primary lg:flex",
+            "hidden size-11 shrink-0 items-center justify-center rounded-lg bg-app-bg text-app-text-secondary transition-colors hover:bg-primary-soft hover:text-primary lg:flex",
             collapsed &&
               "absolute right-0 translate-x-1/2 border border-border bg-surface",
           )}

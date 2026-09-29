@@ -31,6 +31,30 @@ test.describe("auditoria de acessibilidade e reflow", () => {
             (id && document.querySelector(`label[for="${id}"]`)),
           );
         });
+        const interactiveTargets = [
+          ...document.querySelectorAll(
+            "button, input, select, textarea, nav a",
+          ),
+        ]
+          .filter((element) => {
+            const style = window.getComputedStyle(element);
+            const rect = element.getBoundingClientRect();
+            return (
+              style.display !== "none" &&
+              style.visibility !== "hidden" &&
+              rect.width > 0 &&
+              rect.height > 0
+            );
+          })
+          .map((element) => {
+            const rect = element.getBoundingClientRect();
+            return {
+              tag: element.tagName,
+              name: element.textContent?.trim() || element.getAttribute("aria-label"),
+              width: rect.width,
+              height: rect.height,
+            };
+          });
 
         return {
           mainCount: document.querySelectorAll("main").length,
@@ -41,7 +65,8 @@ test.describe("auditoria de acessibilidade e reflow", () => {
             .length,
           hasHorizontalOverflow:
             document.documentElement.scrollWidth >
-            document.documentElement.clientWidth,
+            window.innerWidth,
+          interactiveTargets,
         };
       });
 
@@ -51,6 +76,18 @@ test.describe("auditoria de acessibilidade e reflow", () => {
       expect(audit.labelledFields).toBe(true);
       expect(audit.activeNavigation).toBeGreaterThan(0);
       expect(audit.hasHorizontalOverflow).toBe(false);
+      expect(
+        audit.interactiveTargets.filter(
+          ({ width, height }) => width < 44 || height < 44,
+        ),
+      ).toEqual([]);
+
+      const firstButton = page.locator("button:visible").first();
+      await firstButton.focus();
+      await expect(firstButton).toBeFocused();
+      await expect
+        .poll(() => firstButton.evaluate((button) => getComputedStyle(button).outlineStyle))
+        .not.toBe("none");
     });
   }
 
@@ -63,7 +100,68 @@ test.describe("auditoria de acessibilidade e reflow", () => {
     await createButton.click();
     const dialogTitle = page.getByText("Nova transação", { exact: true });
     await expect(dialogTitle).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => document.activeElement?.closest('[role="dialog"]') !== null,
+        ),
+      )
+      .toBe(true);
     await page.keyboard.press("Escape");
     await expect(dialogTitle).toBeHidden();
+    await expect(createButton).toBeFocused();
+  });
+
+  test("seleÃ§Ã£o de cartÃ£o Ã© operÃ¡vel por teclado e anuncia o estado", async ({
+    page,
+  }) => {
+    await page.goto("/cartoes");
+    const secondaryCard = page.getByRole("button").filter({ hasText: "Teste B" });
+
+    await secondaryCard.focus();
+    await page.keyboard.press("Enter");
+    await expect(secondaryCard).toHaveAttribute("aria-pressed", "true");
+    await expect(
+      page.getByText(/Compra no cart.*secund.*teste/),
+    ).toBeVisible();
+  });
+
+  test("mantÃ©m reflow e conteÃºdo acessÃ­vel com zoom de 200%", async ({
+    page,
+  }) => {
+    const originalViewport = page.viewportSize();
+    test.skip(
+      !originalViewport || originalViewport.width !== 390,
+      "A matriz de zoom Ã© auditada no viewport mÃ³vel de referÃªncia.",
+    );
+    await page.goto("/transacoes");
+    const viewport = originalViewport;
+    if (!viewport) throw new Error("Viewport do teste nÃ£o configurado.");
+    await page.setViewportSize({
+      width: Math.floor(viewport.width / 2),
+      height: Math.floor(viewport.height / 2),
+    });
+
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => document.documentElement.scrollWidth <= window.innerWidth,
+        ),
+      )
+      .toBe(true);
+    await expect(page.getByRole("button").filter({ hasText: "Novo" })).toBeVisible();
+  });
+
+  test("permite trocar a aba de relatÃ³rios por teclado", async ({ page }) => {
+    await page.goto("/relatorios");
+    const tabs = page.getByRole("tab");
+    await expect(tabs).toHaveCount(2);
+
+    await tabs.first().focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("tabpanel")).toBeVisible();
   });
 });

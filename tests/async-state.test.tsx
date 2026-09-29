@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { ErrorState } from "../src/components/ui/ErrorState";
 import { Panel } from "../src/components/ui/Panel";
+import { Toast } from "../src/components/ui/Toast";
 import HomePeriodSummary from "../src/pages/Home/components/HomePeriodSummary/HomePeriodSummary";
 
 describe("estados assíncronos e valores extremos", () => {
@@ -19,6 +20,19 @@ describe("estados assíncronos e valores extremos", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Falha controlada");
     fireEvent.click(screen.getByRole("button", { name: "Tentar novamente" }));
     expect(onRetry).toHaveBeenCalledOnce();
+  });
+
+  it("anuncia sucesso e erro com a semÃ¢ntica de live region correta", () => {
+    const { rerender } = render(
+      <Toast variant="success" description="Registro salvo." />,
+    );
+
+    expect(screen.getByRole("status")).toHaveAttribute("aria-live", "polite");
+    expect(screen.getByText("Registro salvo.")).toBeVisible();
+
+    rerender(<Toast variant="danger" description="Falha ao salvar." />);
+    expect(screen.getByRole("alert")).toHaveAttribute("aria-live", "assertive");
+    expect(screen.getByText("Falha ao salvar.")).toBeVisible();
   });
 
   it("preserva saldo negativo e comunica valor indisponível", () => {
