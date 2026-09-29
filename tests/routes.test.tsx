@@ -81,17 +81,25 @@ describe("rotas autenticadas com API simulada", () => {
       http.get(`${TEST_API_URL}/cards`, () => {
         attempts += 1;
         if (attempts === 1) {
-          return HttpResponse.json({ message: "Falha temporária" }, { status: 500 });
+          return HttpResponse.json(
+            { message: "Falha temporária" },
+            { status: 500 },
+          );
         }
         return HttpResponse.json(
-          getMockResponse("GET", `${TEST_API_URL}/cards`) as Record<string, unknown>,
+          getMockResponse("GET", `${TEST_API_URL}/cards`) as Record<
+            string,
+            unknown
+          >,
         );
       }),
     );
 
     await renderRoute("/cartoes");
     const main = within(await screen.findByRole("main"));
-    await userEvent.click(await main.findByRole("button", { name: "Tentar novamente" }));
+    await userEvent.click(
+      await main.findByRole("button", { name: "Tentar novamente" }),
+    );
 
     expect(
       (await main.findAllByText("Cartão Teste A", { exact: true })).length,

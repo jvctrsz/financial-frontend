@@ -53,7 +53,7 @@ const MoreNavigation = ({ mobile = false }: MoreNavigationProps) => {
     <Popover className={cn("relative", mobile && "flex-1")}>
       <PopoverButton
         className={cn(
-          "flex min-h-11 w-full items-center justify-center rounded-full border-0 bg-transparent px-3 font-medium text-app-text-secondary transition-colors hover:bg-app-bg data-open:text-olive-ink",
+          "flex min-h-11 min-w-0 w-full items-center justify-center rounded-full border-0 bg-transparent px-3 font-medium text-app-text-secondary transition-colors hover:bg-app-bg data-open:text-olive-ink",
           mobile ? "flex-col gap-1 text-xs" : "gap-2 text-sm",
         )}
       >

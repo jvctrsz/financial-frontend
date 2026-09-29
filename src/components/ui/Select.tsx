@@ -46,7 +46,7 @@ export const Select = ({
           <ListboxButton
             id={name}
             className={cn(
-              "flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-control-border bg-surface px-3 py-2 text-left text-base text-app-text outline-none transition-colors focus:border-primary focus:shadow-focus-primary disabled:cursor-not-allowed disabled:bg-primary-soft disabled:text-text-secondary",
+              "box-border flex min-h-12 min-w-0 w-full max-w-full items-center justify-between gap-3 rounded-xl border border-control-border bg-surface px-3 py-2 text-left text-base text-app-text outline-none transition-colors focus:border-primary focus:shadow-focus-primary disabled:cursor-not-allowed disabled:bg-primary-soft disabled:text-text-secondary",
               error &&
                 "border-danger focus:border-danger focus:shadow-focus-danger",
             )}

@@ -106,7 +106,7 @@ const AppLayout = () => {
           end
           className={({ isActive }) =>
             cn(
-              "flex min-h-11 flex-1 flex-col items-center justify-center gap-1 rounded-full text-xs font-medium text-app-text-secondary",
+              "flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-full text-xs font-medium text-app-text-secondary",
               isActive && "font-semibold text-olive-ink",
             )
           }
@@ -118,7 +118,7 @@ const AppLayout = () => {
           to="/transacoes"
           className={({ isActive }) =>
             cn(
-              "flex min-h-11 flex-1 flex-col items-center justify-center gap-1 rounded-full text-xs font-medium text-app-text-secondary",
+              "flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-full text-xs font-medium text-app-text-secondary",
               isActive && "font-semibold text-olive-ink",
             )
           }
@@ -130,7 +130,7 @@ const AppLayout = () => {
           to="/cartoes"
           className={({ isActive }) =>
             cn(
-              "flex min-h-11 flex-1 flex-col items-center justify-center gap-1 rounded-full text-xs font-medium text-app-text-secondary",
+              "flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-full text-xs font-medium text-app-text-secondary",
               isActive && "font-semibold text-olive-ink",
             )
           }
