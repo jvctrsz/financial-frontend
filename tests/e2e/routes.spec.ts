@@ -20,7 +20,9 @@ for (const route of [
     await expect(
       main.getByText(route.title, { exact: true }).first(),
     ).toBeVisible();
-    await expect(main.getByText(route.content, { exact: true }).first()).toBeVisible();
+    await expect(
+      main.getByText(route.content, { exact: true }).first(),
+    ).toBeVisible();
     await expect(
       main.getByText("Houve um erro ao exibir o conteúdo."),
     ).toHaveCount(0);
@@ -39,13 +41,10 @@ test("navega entre as três rotas pelos links da Home", async ({ page }) => {
     page.getByText("Compra parcelada de teste", { exact: true }),
   ).toBeVisible();
   await page.goBack();
-  const cardsLink =
-    (page.viewportSize()?.width ?? 0) >= 1024
-      ? page.getByRole("link", { name: "Cartões", exact: true }).first()
-      : page.locator("nav.bottom-nav").getByRole("link", {
-          name: "Cartões",
-          exact: true,
-        });
+  await expect(
+    page.getByRole("heading", { name: "Meu mês", level: 1 }),
+  ).toBeVisible();
+  const cardsLink = page.locator('a[href="/cartoes"]:visible').last();
   await cardsLink.click();
   await expect(page).toHaveURL("/cartoes");
   await expect(page.getByRole("button", { name: "Novo cartão" })).toBeVisible();

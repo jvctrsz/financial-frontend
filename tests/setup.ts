@@ -5,7 +5,10 @@ import { accessTokenAtom, authStatusAtom } from "../src/atoms/auth";
 import { jotaiStore } from "../src/atoms/store";
 import { apiFailures, apiRequests, server } from "./mocks/server";
 
-// As rotas reais usam lazy(): o primeiro teste inclui a transformação dos módulos.
+import "../src/pages/Home/HomePage";
+import "../src/pages/Transactions/TransactionsPage";
+import "../src/pages/Cards/CardsPage";
+
 configure({ asyncUtilTimeout: 5000 });
 
 beforeAll(() => server.listen({ onUnhandledRequest: "error" }));

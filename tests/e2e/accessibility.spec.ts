@@ -95,6 +95,7 @@ test.describe("auditoria de acessibilidade e reflow", () => {
     page,
   }) => {
     await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Meu mês", level: 1 })).toBeVisible();
     const createButton = page.getByRole("button", { name: "Novo lançamento" });
     await expect(createButton).toBeVisible();
     await createButton.click();
