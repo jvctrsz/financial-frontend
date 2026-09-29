@@ -37,7 +37,7 @@ const UserMenu = () => {
     <Popover className="relative">
       {({ open }) => (
         <>
-          <PopoverButton className="flex items-center gap-2.5 rounded-xl border-0 bg-transparent py-1.5 pl-1.5 pr-2 text-left transition-colors hover:bg-app-bg data-open:bg-app-bg">
+          <PopoverButton className="flex items-center gap-2.5 rounded-xl border-0 bg-transparent py-1.5 pl-1.5 pr-2 text-left transition-colors hover:bg-app-bg focus:outline-none data-open:bg-app-bg">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-bold text-white">
               {userName.at(0)}
             </span>
