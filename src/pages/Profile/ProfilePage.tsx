@@ -1,5 +1,11 @@
 import { Form, Formik, type FormikHelpers } from "formik";
 import { object, string } from "yup";
+import {
+  MAX_NAME_LENGTH,
+  MAX_PASSWORD_LENGTH,
+  emailSchema,
+  textSchema,
+} from "@/utils/validation";
 import toast from "react-hot-toast";
 import { Button, Panel } from "@/components/ui";
 import { updateCurrentUser } from "@/api/users";
@@ -33,21 +39,23 @@ const ProfilePage = () => {
   };
 
   const profileSchema = object({
-    name: string().required("é um campo obrigatório."),
-    email: string()
-      .email("deve ser um email válido.")
-      .required("é um campo obrigatório."),
-    password: string().test(
-      "minimum-length",
-      "deve ter no mínimo 8 caracteres.",
-      (password) => !password || password.length >= 8,
-    ),
-    currentPassword: string().when(["email", "password"], {
-      is: (email: string, password?: string) =>
-        email !== initialValues.email || !!password,
-      then: (schema) =>
-        schema.required("é obrigatória para alterar email ou senha."),
-    }),
+    name: textSchema(MAX_NAME_LENGTH),
+    email: emailSchema(),
+    password: string()
+      .max(MAX_PASSWORD_LENGTH, "deve ter no máximo 128 caracteres.")
+      .test(
+        "minimum-length",
+        "deve ter no mínimo 8 caracteres.",
+        (password) => !password || password.length >= 8,
+      ),
+    currentPassword: string()
+      .max(MAX_PASSWORD_LENGTH)
+      .when(["email", "password"], {
+        is: (email: string, password?: string) =>
+          email !== initialValues.email || !!password,
+        then: (schema) =>
+          schema.required("é obrigatória para alterar email ou senha."),
+      }),
   });
 
   const handleSubmit = async (
