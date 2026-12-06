@@ -10,6 +10,8 @@ export const getUpdateUserPayload = (
   if (values.name !== initialValues.name) payload.name = values.name;
   if (values.email !== initialValues.email) payload.email = values.email;
   if (values.password) payload.password = values.password;
+  if (payload.email || payload.password)
+    payload.currentPassword = values.currentPassword;
 
   return payload;
 };
