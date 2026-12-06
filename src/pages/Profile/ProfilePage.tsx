@@ -3,6 +3,7 @@ import { object, string } from "yup";
 import toast from "react-hot-toast";
 import { Button, Panel } from "@/components/ui";
 import { updateCurrentUser } from "@/api/users";
+import { unauthenticUser } from "@/atoms/auth";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import ProfileFields from "./ProfileFields";
 import { type ProfileFormValues } from "./types";
@@ -28,6 +29,7 @@ const ProfilePage = () => {
     name: currentUser.name,
     email: currentUser.email,
     password: "",
+    currentPassword: "",
   };
 
   const profileSchema = object({
@@ -40,6 +42,12 @@ const ProfilePage = () => {
       "deve ter no mínimo 8 caracteres.",
       (password) => !password || password.length >= 8,
     ),
+    currentPassword: string().when(["email", "password"], {
+      is: (email: string, password?: string) =>
+        email !== initialValues.email || !!password,
+      then: (schema) =>
+        schema.required("é obrigatória para alterar email ou senha."),
+    }),
   });
 
   const handleSubmit = async (
@@ -55,8 +63,16 @@ const ProfilePage = () => {
 
     try {
       const updatedUser = await updateCurrentUser(payload);
+
+      if (payload.password) {
+        toast.success("Senha alterada. Entre novamente.");
+        unauthenticUser();
+        return;
+      }
+
       await mutate(updatedUser, { revalidate: true });
       await setFieldValue("password", "", false);
+      await setFieldValue("currentPassword", "", false);
       toast.success("Perfil atualizado com sucesso.");
     } catch {
       return;

@@ -55,6 +55,24 @@ const ProfileFields = () => {
           className="max-w-md"
         />
       </section>
+
+      <section className="flex flex-col gap-4 border-t border-border pt-4">
+        <div>
+          <h2 className="text-lg font-bold text-app-text">Confirmação</h2>
+          <p className="text-sm text-text-secondary">
+            Informe sua senha atual para alterar email ou senha.
+          </p>
+        </div>
+        <PasswordInput
+          name="currentPassword"
+          label="Senha atual"
+          placeholder="********"
+          value={values.currentPassword}
+          onChange={handleChange}
+          error={touched.currentPassword ? errors.currentPassword : undefined}
+          className="max-w-md"
+        />
+      </section>
     </div>
   );
 };
