@@ -1,6 +1,7 @@
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
-import { number, object, string } from "yup";
+import { object, string } from "yup";
+import { moneySchema } from "@/utils/validation";
 import { createSalary } from "@/api/salaries";
 import { Button, CloseButton, Panel, useAutoModal } from "@/components/ui";
 import treatGenericError from "@/utils/treatGenericError";
@@ -20,10 +21,7 @@ const AddSalary = ({ mutate }: AddSalaryProps) => {
   };
 
   const salarySchema = object({
-    amount: number()
-      .typeError("deve ser um número.")
-      .required("é um campo obrigatório.")
-      .moreThan(0, "deve ser maior que 0."),
+    amount: moneySchema(),
     paidAt: string().required("é um campo obrigatório."),
   });
 

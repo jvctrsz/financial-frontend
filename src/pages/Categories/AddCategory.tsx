@@ -1,6 +1,7 @@
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
-import { object, string } from "yup";
+import { object } from "yup";
+import { MAX_NAME_LENGTH, textSchema } from "@/utils/validation";
 import { createCategory } from "@/api/categories";
 import { Button, CloseButton, Panel, useAutoModal } from "@/components/ui";
 import treatGenericError from "@/utils/treatGenericError";
@@ -28,7 +29,7 @@ const AddCategory = ({ mutate }: AddCategoryProps) => {
   };
 
   const categorySchema = object({
-    name: string().required("é um campo obrigatório."),
+    name: textSchema(MAX_NAME_LENGTH),
   });
 
   const handleSubmit = async (

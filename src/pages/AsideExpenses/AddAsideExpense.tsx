@@ -1,6 +1,11 @@
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
-import { boolean, number, object, string } from "yup";
+import { boolean, object, string } from "yup";
+import {
+  MAX_DESCRIPTION_LENGTH,
+  moneySchema,
+  textSchema,
+} from "@/utils/validation";
 import { createAsideExpense } from "@/api/asideExpenses";
 import { Button, CloseButton, Panel, useAutoModal } from "@/components/ui";
 import treatGenericError from "@/utils/treatGenericError";
@@ -23,11 +28,8 @@ const AddAsideExpense = ({ mutate }: AddAsideExpenseProps) => {
   };
 
   const asideExpenseSchema = object({
-    description: string().required("é um campo obrigatório."),
-    amount: number()
-      .typeError("deve ser um número.")
-      .required("é um campo obrigatório.")
-      .moreThan(0, "deve ser maior que 0."),
+    description: textSchema(MAX_DESCRIPTION_LENGTH),
+    amount: moneySchema(),
     startMonth: string().required("é um campo obrigatório."),
     recurrent: boolean().required(),
     endMonth: string().when(

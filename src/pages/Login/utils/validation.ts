@@ -1,10 +1,7 @@
-import { object, string } from "yup";
+import { object } from "yup";
+import { emailSchema, passwordSchema } from "@/utils/validation";
 
 export const loginSchema = object({
-  email: string()
-    .email("deve ser um email válido.")
-    .required("é um campo obrigatório."),
-  password: string()
-    .required("é um campo obrigatório.")
-    .min(8, "deve ter no mínimo 8 caracteres."),
+  email: emailSchema(),
+  password: passwordSchema(),
 });

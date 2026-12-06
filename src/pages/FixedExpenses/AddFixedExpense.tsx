@@ -1,6 +1,7 @@
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
 import { mixed, number, object, string } from "yup";
+import { MAX_NAME_LENGTH, moneySchema, textSchema } from "@/utils/validation";
 import { createFixedExpense } from "@/api/fixedExpenses";
 import { Button, CloseButton, Panel, useAutoModal } from "@/components/ui";
 import treatGenericError from "@/utils/treatGenericError";
@@ -29,11 +30,8 @@ const AddFixedExpense = ({ mutate }: AddFixedExpenseProps) => {
   };
 
   const fixedExpenseSchema = object({
-    name: string().required("é um campo obrigatório."),
-    amount: number()
-      .typeError("deve ser um número.")
-      .required("é um campo obrigatório.")
-      .moreThan(0, "deve ser maior que 0."),
+    name: textSchema(MAX_NAME_LENGTH),
+    amount: moneySchema(),
     categoryId: string().required("é um campo obrigatório."),
     paymentMethod: mixed<FixedExpensePaymentMethod>()
       .oneOf(["CREDIT", "DEBIT", "PIX"])

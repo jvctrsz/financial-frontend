@@ -1,6 +1,13 @@
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
 import { number, object, string } from "yup";
+import {
+  MAX_DESCRIPTION_LENGTH,
+  MAX_INSTALLMENTS,
+  moneySchema,
+  positiveAmountSchema,
+  textSchema,
+} from "@/utils/validation";
 import { createInstallmentExpense } from "@/api/installmentExpenses";
 import { Button, CloseButton, Panel, useAutoModal } from "@/components/ui";
 import treatGenericError from "@/utils/treatGenericError";
@@ -27,20 +34,15 @@ const AddInstallmentExpense = ({ mutate }: AddInstallmentExpenseProps) => {
   };
 
   const installmentExpenseSchema = object({
-    description: string().required("é um campo obrigatório."),
-    totalAmount: number()
-      .typeError("deve ser um número.")
-      .required("é um campo obrigatório.")
-      .moreThan(0, "deve ser maior que 0."),
-    installmentAmount: number()
-      .typeError("deve ser um número.")
-      .required("é um campo obrigatório.")
-      .moreThan(0, "deve ser maior que 0."),
+    description: textSchema(MAX_DESCRIPTION_LENGTH),
+    totalAmount: moneySchema(),
+    installmentAmount: positiveAmountSchema(),
     totalInstallments: number()
       .typeError("deve ser um número.")
       .required("é um campo obrigatório.")
       .integer("deve ser um número inteiro.")
-      .moreThan(0, "deve ser maior que 0."),
+      .moreThan(0, "deve ser maior que 0.")
+      .max(MAX_INSTALLMENTS, "deve ser no máximo 72."),
     paymentMethod: string()
       .oneOf(["CREDIT_CARD", "BOLETO"])
       .required("é um campo obrigatório."),

@@ -1,7 +1,12 @@
 import { format } from "date-fns";
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
-import { mixed, number, object, string } from "yup";
+import { mixed, object, string } from "yup";
+import {
+  MAX_DESCRIPTION_LENGTH,
+  moneySchema,
+  textSchema,
+} from "@/utils/validation";
 import { createTransaction } from "@/api/transactions";
 import { Button, CloseButton, Panel, useAutoModal } from "@/components/ui";
 import { type TransactionType } from "@/types/api";
@@ -29,11 +34,8 @@ const AddTransaction = ({ mutate }: AddTransactionProps) => {
     type: mixed<TransactionType>()
       .oneOf(["CREDIT", "DEBIT", "PIX"])
       .required("é um campo obrigatório."),
-    amount: number()
-      .typeError("deve ser um número.")
-      .required("é um campo obrigatório.")
-      .moreThan(0, "deve ser maior que 0."),
-    description: string().required("é um campo obrigatório."),
+    amount: moneySchema(),
+    description: textSchema(MAX_DESCRIPTION_LENGTH),
     transactionDate: string().required("é um campo obrigatório."),
     categoryId: string().required("é um campo obrigatório."),
     cardId: string(),

@@ -1,6 +1,11 @@
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
-import { boolean, number, object, string } from "yup";
+import { boolean, object, string } from "yup";
+import {
+  MAX_DESCRIPTION_LENGTH,
+  moneySchema,
+  textSchema,
+} from "@/utils/validation";
 import { createIncome } from "@/api/incomes";
 import { Button, CloseButton, Panel, useAutoModal } from "@/components/ui";
 import treatGenericError from "@/utils/treatGenericError";
@@ -26,11 +31,8 @@ const AddIncome = ({ mutate }: AddIncomeProps) => {
   };
 
   const incomeSchema = object({
-    description: string().required("é um campo obrigatório."),
-    amount: number()
-      .typeError("deve ser um número.")
-      .required("é um campo obrigatório.")
-      .moreThan(0, "deve ser maior que 0."),
+    description: textSchema(MAX_DESCRIPTION_LENGTH),
+    amount: moneySchema(),
     month: string().required("é um campo obrigatório."),
     includeInBalance: boolean().required(),
   });
