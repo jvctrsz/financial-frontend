@@ -1,3 +1,5 @@
+import { parseMoney } from "@/utils/currency";
+import { monthToApi } from "@/utils/date";
 import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
@@ -52,7 +54,7 @@ const AddFixedExpense = () => {
     try {
       await createFixedExpense({
         name: values.name,
-        amount: Number(values.amount),
+        amount: parseMoney(values.amount),
         categoryId: values.categoryId,
         paymentMethod: values.paymentMethod,
         chargeDay: Number(values.chargeDay),
@@ -60,7 +62,7 @@ const AddFixedExpense = () => {
           cardId: values.cardId || null,
         }),
         ...(values.endMonth && {
-          endMonth: values.endMonth,
+          endMonth: monthToApi(values.endMonth),
         }),
         startInCurrentPeriod: values.startInCurrentPeriod,
       });

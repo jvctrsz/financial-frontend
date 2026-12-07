@@ -1,3 +1,4 @@
+import { sumMoney } from "@/utils/currency";
 import MoneyText from "@/components/domain/MoneyText/MoneyText";
 import PeriodLabel from "@/components/domain/PeriodLabel/PeriodLabel";
 import type { PeriodReport } from "@/pages/Reports/types";
@@ -13,8 +14,11 @@ const HomePeriodSummary = ({
   periodReport,
 }: HomePeriodSummaryProps) => {
   const totals = periodReport?.totals;
-  const incomes = (totals?.salary ?? 0) + (totals?.incomes ?? 0);
-  const expenses = (totals?.transactions ?? 0) + (totals?.asideExpenses ?? 0);
+  const incomes = sumMoney([totals?.salary ?? 0, totals?.incomes ?? 0]);
+  const expenses = sumMoney([
+    totals?.transactions ?? 0,
+    totals?.asideExpenses ?? 0,
+  ]);
 
   return (
     <section className="flex flex-col gap-6" aria-labelledby="period-title">

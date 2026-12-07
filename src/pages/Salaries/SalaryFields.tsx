@@ -11,9 +11,7 @@ const SalaryFields = () => {
       <Input
         name="amount"
         label="Valor"
-        type="number"
-        min={0}
-        step="0.01"
+        inputMode="decimal"
         placeholder="Ex: 3000"
         value={values.amount}
         onChange={handleChange}

@@ -1,3 +1,4 @@
+import { sumMoney } from "@/utils/currency";
 import { type SelectOption } from "@/components/ui/Select";
 import { type Card, type Transaction } from "@/types/api";
 import { sortTransactionsByDate } from "@/utils/transactions";
@@ -9,10 +10,7 @@ export interface HomeCategorySummary {
 }
 
 export const getTransactionAmountTotal = (transactions: Transaction[]) => {
-  return transactions.reduce(
-    (total, transaction) => total + Number(transaction.amount),
-    0,
-  );
+  return sumMoney(transactions.map((transaction) => transaction.amount));
 };
 
 export const getDefaultCard = (cards: Card[]) => {
@@ -58,7 +56,7 @@ export const getCategorySummaries = (
       return {
         ...totals,
         [categoryName]:
-          (totals[categoryName] ?? 0) + Number(transaction.amount),
+          sumMoney([totals[categoryName] ?? 0, transaction.amount]),
       };
     },
     {},

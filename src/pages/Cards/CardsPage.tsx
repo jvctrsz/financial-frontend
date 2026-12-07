@@ -9,7 +9,7 @@ import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useCards } from "@/hooks/useCards";
 import { type Card } from "@/types/api";
-import { getCurrentReferenceDate, getReferenceMonthQuery } from "@/utils/date";
+import { currentMonthSaoPaulo } from "@/utils/date";
 import treatGenericError from "@/utils/treatGenericError";
 import AddCards from "./AddCards";
 import CardRow from "./components/CardRow/CardRow";
@@ -17,7 +17,7 @@ import CardsBillingPanel from "./components/CardsBillingPanel/CardsBillingPanel"
 import EditCards from "./EditCards";
 
 const CardsPage = () => {
-  const [billingDate, setBillingDate] = useState(getCurrentReferenceDate);
+  const [billingMonth, setBillingMonth] = useState(currentMonthSaoPaulo);
   const [selectedCardId, setSelectedCardId] = useState<string>();
   const addCardsRef = useRef<AutoModalRef>(null);
   const editCardsRef = useRef<AutoModalRef>(null);
@@ -28,7 +28,6 @@ const CardsPage = () => {
     cards.find((card) => card.id === selectedCardId) ??
     cards.find((card) => card.isDefault) ??
     cards[0];
-  const billingMonth = getReferenceMonthQuery(billingDate);
 
   const handleSetDefault = async (card: Card) => {
     try {
@@ -103,8 +102,7 @@ const CardsPage = () => {
           <CardsBillingPanel
             billingMonth={billingMonth}
             selectedCard={selectedCard}
-            selectedDate={billingDate}
-            onSelectedDateChange={setBillingDate}
+            onBillingMonthChange={setBillingMonth}
           />
         </div>
       )}

@@ -1,11 +1,11 @@
-import { type ChangeEvent } from "react";
 import { useFormikContext } from "formik";
 import { Input, Select } from "@/components/ui";
 import { type SelectOption } from "@/components/ui/Select";
 import { useCardOptions } from "@/hooks/useCardOptions";
 import { useCategoryOptions } from "@/hooks/useCategoryOptions";
 import { type InstallmentExpenseFormValues } from "./types";
-import { getCalculatedInstallmentAmount } from "./utils/functions";
+import { formatCurrency } from "@/utils/currency";
+import { getInstallmentSplit } from "./utils/functions";
 
 const PAYMENT_METHOD_OPTIONS: SelectOption[] = [
   { value: "CREDIT_CARD", label: "Cartão de crédito" },
@@ -21,25 +21,7 @@ const InstallmentExpenseFields = () => {
 
   const isCreditCard = values.paymentMethod === "CREDIT_CARD";
 
-  const handleTotalAmountChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const totalAmount = event.target.value;
-    setFieldValue("totalAmount", totalAmount);
-    setFieldValue(
-      "installmentAmount",
-      getCalculatedInstallmentAmount(totalAmount, values.totalInstallments),
-    );
-  };
-
-  const handleTotalInstallmentsChange = (
-    event: ChangeEvent<HTMLInputElement>,
-  ) => {
-    const totalInstallments = event.target.value;
-    setFieldValue("totalInstallments", totalInstallments);
-    setFieldValue(
-      "installmentAmount",
-      getCalculatedInstallmentAmount(values.totalAmount, totalInstallments),
-    );
-  };
+  const split = getInstallmentSplit(values.totalAmount, values.totalInstallments);
 
   return (
     <div className="flex flex-col gap-4">
@@ -54,12 +36,10 @@ const InstallmentExpenseFields = () => {
       <Input
         name="totalAmount"
         label="Valor total"
-        type="number"
-        min={0}
-        step="0.01"
+        inputMode="decimal"
         placeholder="Ex: 1200"
         value={values.totalAmount}
-        onChange={handleTotalAmountChange}
+        onChange={handleChange}
         error={touched.totalAmount ? errors.totalAmount : undefined}
       />
       <Input
@@ -78,20 +58,17 @@ const InstallmentExpenseFields = () => {
         step="1"
         placeholder="Ex: 6"
         value={values.totalInstallments}
-        onChange={handleTotalInstallmentsChange}
+        onChange={handleChange}
         error={touched.totalInstallments ? errors.totalInstallments : undefined}
       />
-      <Input
-        name="installmentAmount"
-        label="Valor da parcela"
-        type="number"
-        min={0}
-        step="any"
-        placeholder="Ex: 200"
-        value={values.installmentAmount}
-        disabled
-        error={touched.installmentAmount ? errors.installmentAmount : undefined}
-      />
+      {split && (
+        <p className="text-sm text-text-secondary" aria-live="polite">
+          Parcelas:{" "}
+          {split.first === split.regular
+            ? `${values.totalInstallments} × ${formatCurrency(split.regular)}`
+            : `${formatCurrency(split.first)} + ${Number(values.totalInstallments) - 1} × ${formatCurrency(split.regular)}`}
+        </p>
+      )}
       <Select
         name="paymentMethod"
         label="Forma de pagamento"

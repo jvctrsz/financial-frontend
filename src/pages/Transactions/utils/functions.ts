@@ -1,3 +1,4 @@
+import { sumMoney } from "@/utils/currency";
 import { type SelectOption } from "@/components/ui/Select";
 import { type Card, type Transaction } from "@/types/api";
 import { type TransactionTypeMap } from "./types";
@@ -16,10 +17,7 @@ export const TRANSACTION_TYPE_OPTIONS: SelectOption[] = Object.entries(
 }));
 
 export const getTransactionAmountTotal = (transactions: Transaction[]) => {
-  return transactions.reduce(
-    (total, transaction) => total + Number(transaction.amount),
-    0,
-  );
+  return sumMoney(transactions.map((transaction) => transaction.amount));
 };
 
 export const getCategoryLabel = (

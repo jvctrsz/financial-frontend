@@ -1,9 +1,10 @@
 import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
 import { deleteAsideExpense, finishAsideExpense } from "@/api/asideExpenses";
-import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
+import { AutoModal, Button, ConfirmModal, Input, Panel } from "@/components/ui";
+import { monthToApi } from "@/utils/date";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useAsideExpenses } from "@/hooks/useAsideExpenses";
@@ -14,6 +15,7 @@ const AsideExpensesPage = () => {
   const revalidateFinance = useRevalidateFinance();
   const addModalRef = useRef<AutoModalRef>(null);
   const finishConfirmRef = useRef<ConfirmModalRef<string>>(null);
+  const [finishMonth, setFinishMonth] = useState("");
   const removeConfirmRef = useRef<ConfirmModalRef<string>>(null);
   const {
     data: asideExpenses = [],
@@ -23,7 +25,10 @@ const AsideExpensesPage = () => {
   } = useAsideExpenses();
 
   const handleConfirmFinish = async (asideExpenseId: string) => {
-    await finishAsideExpense(asideExpenseId);
+    await finishAsideExpense(
+      asideExpenseId,
+      finishMonth ? monthToApi(finishMonth) : undefined,
+    );
     toast.success("Recorrência finalizada com sucesso.");
     await revalidateFinance();
   };
@@ -67,7 +72,10 @@ const AsideExpensesPage = () => {
           <AsideExpenseRow
             key={asideExpense.id}
             asideExpense={asideExpense}
-            onFinish={() => finishConfirmRef.current?.show(asideExpense.id)}
+            onFinish={() => {
+              setFinishMonth("");
+              finishConfirmRef.current?.show(asideExpense.id);
+            }}
             onRemove={() => removeConfirmRef.current?.show(asideExpense.id)}
           />
         ))}
@@ -78,11 +86,19 @@ const AsideExpensesPage = () => {
         ref={finishConfirmRef}
         mode="warning"
         title="Finalizar recorrência"
-        description="Deseja encerrar esta recorrência no mês atual? Os meses já calculados no histórico não serão afetados; apenas os períodos futuros deixarão de considerar este gasto."
+        description="Deseja encerrar esta recorrência? Sem mês escolhido, ela termina no mês atual. Os meses já calculados no histórico não serão afetados; apenas os períodos futuros deixarão de considerar este gasto."
         showInput={false}
         confirmLabel="Finalizar"
         onConfirm={handleConfirmFinish}
-      />
+      >
+        <Input
+          name="finish-month"
+          label="Mês de encerramento (opcional)"
+          type="month"
+          value={finishMonth}
+          onChange={(event) => setFinishMonth(event.target.value)}
+        />
+      </ConfirmModal>
       <ConfirmModal
         ref={removeConfirmRef}
         title="Remover gasto à parte"

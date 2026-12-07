@@ -1,3 +1,4 @@
+import { parseMoney } from "@/utils/currency";
 import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
@@ -29,7 +30,7 @@ const AddSalary = () => {
   ) => {
     try {
       await createSalary({
-        amount: Number(values.amount),
+        amount: parseMoney(values.amount),
         paidAt: values.paidAt,
       });
       toast.success("Salário cadastrado com sucesso.");

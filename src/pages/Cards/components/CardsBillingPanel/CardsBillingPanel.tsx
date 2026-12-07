@@ -8,15 +8,13 @@ import { useBillingReport } from "@/hooks/useBillingReport";
 interface CardsBillingPanelProps {
   billingMonth: string;
   selectedCard?: Card;
-  selectedDate: string;
-  onSelectedDateChange: (date: string) => void;
+  onBillingMonthChange: (month: string) => void;
 }
 
 const CardsBillingPanel = ({
   billingMonth,
   selectedCard,
-  selectedDate,
-  onSelectedDateChange,
+  onBillingMonthChange,
 }: CardsBillingPanelProps) => {
   const {
     data: report,
@@ -35,9 +33,11 @@ const CardsBillingPanel = ({
         <Input
           name="card-billing-month"
           label="Mês da fatura"
-          type="date"
-          value={selectedDate}
-          onChange={(event) => onSelectedDateChange(event.target.value)}
+          type="month"
+          value={billingMonth}
+          onChange={(event) =>
+            event.target.value && onBillingMonthChange(event.target.value)
+          }
         />
       }
       isLoading={isLoading}

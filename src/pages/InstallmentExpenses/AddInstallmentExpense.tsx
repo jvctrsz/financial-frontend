@@ -1,3 +1,5 @@
+import { parseMoney } from "@/utils/currency";
+import { getInstallmentSplit } from "./utils/functions";
 import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
@@ -6,13 +8,12 @@ import {
   MAX_DESCRIPTION_LENGTH,
   MAX_INSTALLMENTS,
   moneySchema,
-  positiveAmountSchema,
   textSchema,
 } from "@/utils/validation";
 import { createInstallmentExpense } from "@/api/installmentExpenses";
 import { Button, CloseButton, Panel, useAutoModal } from "@/components/ui";
 import treatGenericError from "@/utils/treatGenericError";
-import { getCurrentReferenceDate } from "@/utils/date";
+import { todaySaoPaulo } from "@/utils/date";
 import InstallmentExpenseFields from "./InstallmentExpenseFields";
 import { type InstallmentExpenseFormValues } from "./types";
 
@@ -23,10 +24,9 @@ const AddInstallmentExpense = () => {
   const initialValues: InstallmentExpenseFormValues = {
     description: "",
     totalAmount: "",
-    installmentAmount: "",
     totalInstallments: "",
     paymentMethod: "",
-    purchaseDate: getCurrentReferenceDate(),
+    purchaseDate: todaySaoPaulo(),
     categoryId: "",
     cardId: "",
   };
@@ -34,7 +34,6 @@ const AddInstallmentExpense = () => {
   const installmentExpenseSchema = object({
     description: textSchema(MAX_DESCRIPTION_LENGTH),
     totalAmount: moneySchema(),
-    installmentAmount: positiveAmountSchema(),
     totalInstallments: number()
       .typeError("deve ser um número.")
       .required("é um campo obrigatório.")
@@ -54,12 +53,16 @@ const AddInstallmentExpense = () => {
     { setSubmitting }: FormikHelpers<InstallmentExpenseFormValues>,
   ) => {
     try {
-      if (!values.paymentMethod) return;
+      const split = getInstallmentSplit(
+        values.totalAmount,
+        values.totalInstallments,
+      );
+      if (!values.paymentMethod || !split) return;
 
       await createInstallmentExpense({
         description: values.description,
-        totalAmount: Number(values.totalAmount),
-        installmentAmount: Number(values.installmentAmount),
+        totalAmount: parseMoney(values.totalAmount),
+        installmentAmount: split.regular,
         totalInstallments: Number(values.totalInstallments),
         paymentMethod: values.paymentMethod,
         purchaseDate: values.purchaseDate,

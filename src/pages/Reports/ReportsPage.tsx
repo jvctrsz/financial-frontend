@@ -1,13 +1,12 @@
 import { useState } from "react";
 import PageHeader from "@/components/domain/PageHeader/PageHeader";
 import { Panel, Tabs } from "@/components/ui";
-import { getCurrentReferenceDate, getReferenceMonthQuery } from "@/utils/date";
+import { currentMonthSaoPaulo } from "@/utils/date";
 import BillingReportTab from "./BillingReportTab";
 import PeriodReportTab from "./PeriodReportTab";
 
 const ReportsPage = () => {
-  const [billingDate, setBillingDate] = useState(getCurrentReferenceDate);
-  const billingMonth = getReferenceMonthQuery(billingDate);
+  const [billingMonth, setBillingMonth] = useState(currentMonthSaoPaulo);
 
   return (
     <Panel
@@ -32,8 +31,7 @@ const ReportsPage = () => {
             content: (
               <BillingReportTab
                 month={billingMonth}
-                selectedDate={billingDate}
-                onSelectedDateChange={setBillingDate}
+                onMonthChange={setBillingMonth}
               />
             ),
           },

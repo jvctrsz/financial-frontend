@@ -16,9 +16,10 @@ export const deleteAsideExpense = async (id: string) => {
   return data;
 };
 
-export const finishAsideExpense = async (id: string) => {
+export const finishAsideExpense = async (id: string, endMonth?: string) => {
   const { data } = await api.patch<AsideExpense>(
     `/aside-expenses/${id}/finish`,
+    { endMonth },
   );
   return data;
 };

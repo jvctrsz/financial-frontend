@@ -2,7 +2,6 @@ import { format, parse } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 const API_DATE_FORMAT = "yyyy-MM-dd";
-const API_MONTH_FORMAT = "yyyy-MM";
 
 export const parseDateOnly = (date: string | Date) => {
   if (date instanceof Date) return date;
@@ -20,10 +19,14 @@ export const formatDateAsDayMonthYear = (date: string | Date) => {
   return format(parseDateOnly(date), "dd/MM/yyyy", { locale: ptBR });
 };
 
-export const getCurrentReferenceDate = () => {
-  return format(new Date(), API_DATE_FORMAT);
-};
+const saoPauloDateFormatter = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Sao_Paulo",
+});
 
-export const getReferenceMonthQuery = (date: string) => {
-  return format(parseDateOnly(date), API_MONTH_FORMAT);
-};
+// A API decide "hoje" no fuso de São Paulo; o navegador pode estar em outro.
+export const todaySaoPaulo = () => saoPauloDateFormatter.format(new Date());
+
+export const currentMonthSaoPaulo = () => todaySaoPaulo().slice(0, 7);
+
+// Campos de mês (yyyy-MM) vão para a API como o primeiro dia do mês.
+export const monthToApi = (month: string) => `${month}-01`;

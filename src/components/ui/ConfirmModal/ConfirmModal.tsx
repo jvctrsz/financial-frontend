@@ -58,6 +58,7 @@ const ConfirmModalInner = <T,>(
     cancelLabel = "Cancelar",
     confirmLabel = "Confirmar",
     onConfirm,
+    children,
   }: ConfirmModalProps<T>,
   ref: Ref<ConfirmModalRef<T>>,
 ) => {
@@ -136,6 +137,7 @@ const ConfirmModalInner = <T,>(
           <div className="shrink-0">{icon}</div>
           <p className="text-sm text-text-secondary">{currentDescription}</p>
         </div>
+        {children}
         {showInput && (
           <Input
             name="confirmValue"
