@@ -42,10 +42,6 @@ export interface FinancialPeriod {
 
 export type TransactionType = "CREDIT" | "DEBIT" | "PIX";
 export type InstallmentExpensePaymentMethod = "CREDIT_CARD" | "BOLETO";
-export type InstallmentTemporalStatus =
-  | "HISTORICAL"
-  | "CURRENT_BILLING"
-  | "FUTURE";
 
 export interface Transaction {
   id: string;
@@ -64,18 +60,6 @@ export interface Transaction {
   paid: boolean | null;
   deletedAt: string | null;
   createdAt: string;
-}
-
-export interface InstallmentTransaction {
-  id: string;
-  installmentNumber: number | null;
-  amount: string;
-  transactionDate: string;
-  billingDate: string;
-  periodId: string | null;
-  deletedAt: string | null;
-  type: TransactionType;
-  temporalStatus: InstallmentTemporalStatus;
 }
 
 export interface InstallmentExpense {
@@ -100,7 +84,6 @@ export interface InstallmentExpense {
     id: string;
     name: string;
   } | null;
-  transactions: InstallmentTransaction[];
 }
 
 export interface BalanceReport {
