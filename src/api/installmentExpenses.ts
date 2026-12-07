@@ -4,7 +4,7 @@ import {
   type InstallmentExpensePaymentMethod,
 } from "@/types/api";
 
-export interface InstallmentExpensePayload {
+interface InstallmentExpensePayload {
   description: string;
   totalAmount: number;
   installmentAmount: number;

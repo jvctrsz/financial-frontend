@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { ErrorState } from "./ErrorState";
 import { Loading, type LoadingVariant } from "./Loading";
 
-export interface AsyncStateProps {
+interface AsyncStateProps {
   children?: ReactNode;
   isLoading?: boolean;
   hasError?: boolean;

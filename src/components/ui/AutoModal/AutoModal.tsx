@@ -12,7 +12,7 @@ export interface AutoModalRef<Data = unknown> {
   hide: () => void;
 }
 
-export interface AutoModalProps {
+interface AutoModalProps {
   children: ReactNode;
 }
 

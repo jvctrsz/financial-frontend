@@ -1,7 +1,7 @@
 import api from "./client";
 import { type Category } from "@/types/api";
 
-export interface CategoryPayload {
+interface CategoryPayload {
   name: string;
   parentId?: string;
 }

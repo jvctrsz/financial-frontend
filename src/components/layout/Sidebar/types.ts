@@ -1,6 +1,6 @@
 import { type ComponentType, type SVGProps } from "react";
 
-export type SidebarIcon = ComponentType<SVGProps<SVGSVGElement>>;
+type SidebarIcon = ComponentType<SVGProps<SVGSVGElement>>;
 
 export interface NavLeaf {
   label: string;
@@ -9,7 +9,7 @@ export interface NavLeaf {
   children?: never;
 }
 
-export interface NavGroup {
+interface NavGroup {
   label: string;
   icon: SidebarIcon;
   children: NavLeaf[];

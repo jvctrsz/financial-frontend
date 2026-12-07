@@ -14,7 +14,7 @@ export interface SelectOption {
   label: string;
 }
 
-export interface SelectProps {
+interface SelectProps {
   name: string;
   label?: string;
   value: string;

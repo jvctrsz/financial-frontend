@@ -1,10 +1,10 @@
 import { parseMoney } from "./currency";
 import { number, string } from "yup";
 
-export const MAX_MONEY_AMOUNT = 9_999_999_999.99;
+const MAX_MONEY_AMOUNT = 9_999_999_999.99;
 export const MAX_NAME_LENGTH = 100;
 export const MAX_DESCRIPTION_LENGTH = 255;
-export const MAX_EMAIL_LENGTH = 254;
+const MAX_EMAIL_LENGTH = 254;
 export const MAX_PASSWORD_LENGTH = 128;
 export const MAX_INSTALLMENTS = 72;
 
@@ -19,7 +19,7 @@ const toMoneyNumber = (_: unknown, original: unknown) =>
       : undefined
     : original;
 
-export const positiveAmountSchema = () =>
+const positiveAmountSchema = () =>
   number()
     .transform(toMoneyNumber)
     .typeError("deve ser um número.")

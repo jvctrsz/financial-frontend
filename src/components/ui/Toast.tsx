@@ -9,7 +9,7 @@ import { cn } from "@/utils/cn";
 
 type ToastVariant = "success" | "danger" | "warning" | "info";
 
-export interface ToastProps {
+interface ToastProps {
   variant: ToastVariant;
   description: string;
   className?: string;

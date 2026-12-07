@@ -1,4 +1,4 @@
-export interface PeriodReportTotals {
+interface PeriodReportTotals {
   salary: number;
   incomes: number;
   transactions: number;
@@ -6,7 +6,7 @@ export interface PeriodReportTotals {
   available: number;
 }
 
-export interface PeriodReportCategory {
+interface PeriodReportCategory {
   category: string;
   total: number;
   children: {
@@ -26,7 +26,7 @@ export interface PeriodReport {
   byCategory: PeriodReportCategory[];
 }
 
-export interface BillingTransaction {
+interface BillingTransaction {
   id: string;
   description: string;
   amount: number;
@@ -34,7 +34,7 @@ export interface BillingTransaction {
   billingDate: string;
 }
 
-export interface BillingCard {
+interface BillingCard {
   cardId: string;
   cardName: string;
   total: number;

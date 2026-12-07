@@ -10,7 +10,7 @@ const BADGE_SIZE_STYLES: Record<BadgeSize, string> = {
   lg: "text-sm",
 };
 
-export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
+interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   color?: ThemeColors;
   size?: BadgeSize;
 }

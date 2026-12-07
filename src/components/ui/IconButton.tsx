@@ -21,7 +21,7 @@ type IconsNames =
   | "remove"
   | "view";
 
-export interface IconButtonProps extends Omit<
+interface IconButtonProps extends Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   "children"
 > {

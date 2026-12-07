@@ -2,7 +2,7 @@ import { type InputHTMLAttributes } from "react";
 import { cn } from "../../utils/cn";
 import { Label } from "./Label";
 
-export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   name: string;
   label?: string;
   error?: string;

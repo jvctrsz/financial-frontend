@@ -1,4 +1,4 @@
-export interface LabelProps {
+interface LabelProps {
   htmlFor: string;
   children: string;
 }

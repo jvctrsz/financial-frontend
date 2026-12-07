@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-export interface AutoModalContextValue<Data = unknown> {
+interface AutoModalContextValue<Data = unknown> {
   data?: Data;
   hide: () => void;
 }

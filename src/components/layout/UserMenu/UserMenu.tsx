@@ -1,6 +1,5 @@
 import {
   ChevronDownIcon,
-  Cog6ToothIcon,
   UserIcon,
 } from "@heroicons/react/24/outline";
 import { ArrowRightStartOnRectangleIcon } from "@heroicons/react/24/solid";
@@ -47,14 +46,6 @@ const UserMenu = () => {
               icon={<UserIcon className="size-4 text-app-text-secondary" />}
             >
               Perfil
-            </UserMenuItem>
-            <UserMenuItem
-              to="/settings"
-              icon={
-                <Cog6ToothIcon className="size-4 text-app-text-secondary" />
-              }
-            >
-              Configurações
             </UserMenuItem>
             <div className="mx-1 my-1.5 h-px bg-app-border" />
             <UserMenuItem

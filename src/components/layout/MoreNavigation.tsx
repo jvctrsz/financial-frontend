@@ -1,33 +1,13 @@
 import {
-  ArchiveBoxIcon,
   ArrowRightStartOnRectangleIcon,
-  CalendarDaysIcon,
-  ChartBarSquareIcon,
-  CurrencyDollarIcon,
-  RectangleStackIcon,
-  TagIcon,
+  PlusIcon,
   UserIcon,
-  WalletIcon,
 } from "@heroicons/react/24/outline";
-import { PlusIcon } from "@heroicons/react/24/outline";
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { Link, NavLink } from "react-router-dom";
 import { clearSession } from "@/utils/clearSession";
 import { cn } from "@/utils/cn";
-
-const MORE_LINKS = [
-  { label: "Categorias", path: "/categorias", icon: TagIcon },
-  {
-    label: "Gastos parcelados",
-    path: "/gastos-parcelados",
-    icon: RectangleStackIcon,
-  },
-  { label: "Gastos fixos", path: "/gastos-fixos", icon: CalendarDaysIcon },
-  { label: "Gastos à parte", path: "/gastos-a-parte", icon: ArchiveBoxIcon },
-  { label: "Entradas", path: "/entradas", icon: WalletIcon },
-  { label: "Salários", path: "/salarios", icon: CurrencyDollarIcon },
-  { label: "Relatórios", path: "/relatorios", icon: ChartBarSquareIcon },
-];
+import { MORE_NAVIGATION } from "./Sidebar/navigation";
 
 interface MoreNavigationProps {
   mobile?: boolean;
@@ -50,7 +30,7 @@ const MoreNavigation = ({ mobile = false }: MoreNavigationProps) => {
         className="z-50 mb-3 w-64 rounded-xl border border-app-border bg-surface p-2 shadow-overlay"
       >
         <nav aria-label="Outras áreas" className="flex flex-col gap-1">
-          {MORE_LINKS.map(({ label, path, icon: Icon }) => (
+          {MORE_NAVIGATION.map(({ label, path, icon: Icon }) => (
             <NavLink
               key={path}
               to={path}

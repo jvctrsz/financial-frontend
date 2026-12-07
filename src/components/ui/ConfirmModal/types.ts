@@ -2,10 +2,6 @@ import type { ReactNode } from "react";
 
 export type ConfirmMode = "alert" | "warning" | "info" | "success";
 
-export interface ConfirmConfig<T = string> {
-  value: T;
-}
-
 export interface ConfirmModalRef<T = string> {
   show: (value: T) => void;
 }

@@ -1,6 +1,6 @@
 export type LoadingVariant = "summary" | "list" | "card";
 
-export interface LoadingProps {
+interface LoadingProps {
   message?: string;
   variant?: LoadingVariant;
 }
