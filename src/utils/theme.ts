@@ -24,11 +24,11 @@ export const ThemeColors = {
 
 export type ThemeColors = (typeof ThemeColors)[keyof typeof ThemeColors];
 
-export interface ThemeConfig {
+interface ThemeConfig {
   color: ThemeColors;
 }
 
-export const defaultConfig: ThemeConfig = {
+const defaultConfig: ThemeConfig = {
   color: ThemeColors.violet,
 };
 

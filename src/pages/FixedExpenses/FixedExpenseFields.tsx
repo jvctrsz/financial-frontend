@@ -2,13 +2,11 @@ import {
   NoCardHint,
   NoSubcategoryHint,
 } from "@/components/domain/PrerequisiteHint/PrerequisiteHint";
-import { Switch } from "@headlessui/react";
 import { useFormikContext } from "formik";
-import { Input, Select } from "@/components/ui";
+import { Input, Select, Toggle } from "@/components/ui";
 import { useCardOptions } from "@/hooks/useCardOptions";
 import { useCategoryOptions } from "@/hooks/useCategoryOptions";
 import { TRANSACTION_TYPE_OPTIONS } from "@/pages/Transactions/utils/functions";
-import { cn } from "@/utils/cn";
 import { type FixedExpenseFormValues } from "./types";
 
 const FixedExpenseFields = () => {
@@ -112,22 +110,11 @@ const FixedExpenseFields = () => {
             Cria a primeira transação junto com o cadastro.
           </span>
         </div>
-        <Switch
+        <Toggle
           checked={values.startInCurrentPeriod}
           onChange={(checked) => setFieldValue("startInCurrentPeriod", checked)}
-          className={cn(
-            "relative inline-flex h-6 w-11 shrink-0 rounded-full transition-colors",
-            values.startInCurrentPeriod ? "bg-primary" : "bg-app-border",
-          )}
-        >
-          <span className="sr-only">Lançar no período atual</span>
-          <span
-            className={cn(
-              "inline-block size-5 translate-y-0.5 rounded-full bg-surface transition-transform",
-              values.startInCurrentPeriod ? "translate-x-5" : "translate-x-0.5",
-            )}
-          />
-        </Switch>
+          label="Lançar no período atual"
+        />
       </div>
     </div>
   );

@@ -1,7 +1,5 @@
-import { Switch } from "@headlessui/react";
 import { useFormikContext } from "formik";
-import { Input } from "@/components/ui";
-import { cn } from "@/utils/cn";
+import { Input, Toggle } from "@/components/ui";
 import { type AsideExpenseFormValues } from "./types";
 
 const AsideExpenseFields = () => {
@@ -49,22 +47,11 @@ const AsideExpenseFields = () => {
             Repete a reserva mensalmente a partir da data inicial.
           </span>
         </div>
-        <Switch
+        <Toggle
           checked={values.recurrent}
           onChange={handleRecurrentChange}
-          className={cn(
-            "relative inline-flex h-6 w-11 shrink-0 rounded-full transition-colors",
-            values.recurrent ? "bg-primary" : "bg-app-border",
-          )}
-        >
-          <span className="sr-only">Gasto recorrente</span>
-          <span
-            className={cn(
-              "inline-block size-5 translate-y-0.5 rounded-full bg-surface transition-transform",
-              values.recurrent ? "translate-x-5" : "translate-x-0.5",
-            )}
-          />
-        </Switch>
+          label="Gasto recorrente"
+        />
       </div>
       {values.recurrent && (
         <Input

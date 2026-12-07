@@ -1,8 +1,8 @@
 import { cn } from "@/utils/cn";
 import { formatCurrency } from "@/utils/currency";
 
-export type MoneyTextTone = "default" | "income" | "expense";
-export type MoneyTextSign = "plus" | "minus" | "none";
+type MoneyTextTone = "default" | "income" | "expense";
+type MoneyTextSign = "plus" | "minus" | "none";
 
 interface MoneyTextProps {
   value: number | string;

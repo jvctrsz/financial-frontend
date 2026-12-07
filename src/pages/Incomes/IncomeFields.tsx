@@ -1,7 +1,5 @@
-import { Switch } from "@headlessui/react";
 import { useFormikContext } from "formik";
-import { Input } from "@/components/ui";
-import { cn } from "@/utils/cn";
+import { Input, Toggle } from "@/components/ui";
 import { type IncomeFormValues } from "./types";
 
 const IncomeFields = () => {
@@ -44,22 +42,11 @@ const IncomeFields = () => {
             Quando ativo, esta entrada compõe o saldo disponível.
           </span>
         </div>
-        <Switch
+        <Toggle
           checked={values.includeInBalance}
           onChange={(checked) => setFieldValue("includeInBalance", checked)}
-          className={cn(
-            "relative inline-flex h-6 w-11 shrink-0 rounded-full transition-colors",
-            values.includeInBalance ? "bg-primary" : "bg-app-border",
-          )}
-        >
-          <span className="sr-only">Incluir no cálculo de saldo</span>
-          <span
-            className={cn(
-              "inline-block size-5 translate-y-0.5 rounded-full bg-surface transition-transform",
-              values.includeInBalance ? "translate-x-5" : "translate-x-0.5",
-            )}
-          />
-        </Switch>
+          label="Incluir no cálculo de saldo"
+        />
       </div>
     </div>
   );

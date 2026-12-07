@@ -1,7 +1,7 @@
 import api from "./client";
 import { type Transaction, type TransactionType } from "@/types/api";
 
-export interface TransactionPayload {
+interface TransactionPayload {
   description: string;
   amount: number;
   transactionDate: string;

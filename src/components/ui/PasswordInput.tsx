@@ -3,7 +3,7 @@ import { type InputHTMLAttributes, useState } from "react";
 import { cn } from "../../utils/cn";
 import { Label } from "./Label";
 
-export interface PasswordInputProps
+interface PasswordInputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
   name: string;
   label?: string;

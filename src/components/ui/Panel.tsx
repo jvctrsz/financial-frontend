@@ -1,7 +1,7 @@
 import { cn } from "@/utils/cn";
 import type { ReactNode } from "react";
 
-export interface PanelProps {
+interface PanelProps {
   children?: ReactNode;
   title?: ReactNode;
   subtitle?: string;

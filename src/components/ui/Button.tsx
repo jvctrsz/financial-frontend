@@ -6,7 +6,7 @@ import {
 import { cn } from "@/utils/cn";
 import { Theme, type ThemeColors } from "@/utils/theme";
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
   color?: ThemeColors;
   colorType?: ColorType;

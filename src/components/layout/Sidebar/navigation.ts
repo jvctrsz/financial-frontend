@@ -10,9 +10,10 @@ import {
   ArchiveBoxIcon,
   ChartBarSquareIcon,
 } from "@heroicons/react/24/outline";
-import { type NavItem } from "./types";
+import { type NavItem, type NavLeaf } from "./types";
 
-export const NAVIGATION: NavItem[] = [
+// Atalhos fixos no cabeçalho (tablet) e na barra inferior (celular).
+export const PRIMARY_NAVIGATION: NavLeaf[] = [
   {
     label: "Mês",
     icon: HomeIcon,
@@ -28,6 +29,10 @@ export const NAVIGATION: NavItem[] = [
     icon: CreditCardIcon,
     path: "/cartoes",
   },
+];
+
+// Restante, no menu "Mais".
+export const MORE_NAVIGATION: NavLeaf[] = [
   {
     label: "Categorias",
     icon: TagIcon,
@@ -63,4 +68,9 @@ export const NAVIGATION: NavItem[] = [
     icon: ChartBarSquareIcon,
     path: "/relatorios",
   },
+];
+
+export const NAVIGATION: NavItem[] = [
+  ...PRIMARY_NAVIGATION,
+  ...MORE_NAVIGATION,
 ];

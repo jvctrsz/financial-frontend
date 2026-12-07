@@ -9,7 +9,7 @@ interface TabsItem {
   content: ReactNode;
 }
 
-export interface TabsProps {
+interface TabsProps {
   items: TabsItem[];
   color?: ThemeColors;
 }

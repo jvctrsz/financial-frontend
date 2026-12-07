@@ -4,7 +4,7 @@ import {
   type Salary,
 } from "@/types/api";
 
-export interface SalaryPayload {
+interface SalaryPayload {
   amount: number;
   paidAt: string;
 }

@@ -32,7 +32,7 @@ export interface Salary {
   createdAt: string;
 }
 
-export type PeriodSummary = Pick<
+type PeriodSummary = Pick<
   FinancialPeriod,
   "id" | "startedAt" | "endedAt" | "referenceMonth"
 >;
@@ -41,7 +41,7 @@ export interface SalaryWithPeriods extends Salary {
   periods: PeriodSummary[];
 }
 
-export interface FinancialPeriod {
+interface FinancialPeriod {
   id: string;
   userId: string;
   salaryId: string;

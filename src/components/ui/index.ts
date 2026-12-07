@@ -12,6 +12,7 @@ export { Loading } from "./Loading";
 export { Panel } from "./Panel";
 export { PasswordInput } from "./PasswordInput";
 export { Select } from "./Select";
+export { Toggle } from "./Toggle";
 export { Toast } from "./Toast";
 export { Tabs } from "./Tabs";
 export { CloseButton } from "./CloseButton";

@@ -1,7 +1,7 @@
 import api from "./client";
 import { type Card } from "@/types/api";
 
-export interface CardPayload {
+interface CardPayload {
   name: string;
   closingDay: number;
 }
