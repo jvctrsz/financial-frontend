@@ -21,7 +21,7 @@ const CardsPage = () => {
   const [selectedCardId, setSelectedCardId] = useState<string>();
   const addCardsRef = useRef<AutoModalRef>(null);
   const editCardsRef = useRef<AutoModalRef>(null);
-  const confirmRef = useRef<ConfirmModalRef<string>>(null);
+  const confirmRef = useRef<ConfirmModalRef<Card>>(null);
   const { data: cards = [], error, isLoading, mutate } = useCards();
 
   const selectedCard =
@@ -40,18 +40,10 @@ const CardsPage = () => {
     }
   };
 
-  const handleConfirmRemove = async (cardName: string) => {
-    const card = cards.find((currentCard) => currentCard.name === cardName);
-
-    if (!card) return;
-
-    try {
-      await deleteCard(card.id);
-      toast.success("Cartão excluído com sucesso.");
-      await mutate();
-    } catch (requestError) {
-      treatGenericError(requestError);
-    }
+  const handleConfirmRemove = async (card: Card) => {
+    await deleteCard(card.id);
+    toast.success("Cartão excluído com sucesso.");
+    await mutate();
   };
 
   return (
@@ -96,7 +88,7 @@ const CardsPage = () => {
                 <CardRow
                   key={card.id}
                   card={card}
-                  onDelete={() => confirmRef.current?.show(card.name)}
+                  onDelete={() => confirmRef.current?.show(card)}
                   onEdit={(currentCard) =>
                     editCardsRef.current?.show(currentCard)
                   }
@@ -126,7 +118,13 @@ const CardsPage = () => {
       <ConfirmModal
         ref={confirmRef}
         title="Excluir cartão"
-        description="Deseja realmente excluir o cartão <strong>[VALUE]</strong>? Esta ação não pode ser desfeita."
+        description={(card) => (
+          <>
+            Deseja realmente excluir o cartão <strong>{card.name}</strong>? Esta
+            ação não pode ser desfeita.
+          </>
+        )}
+        getLabel={(card) => card.name}
         confirmLabel="Excluir"
         onConfirm={handleConfirmRemove}
       />

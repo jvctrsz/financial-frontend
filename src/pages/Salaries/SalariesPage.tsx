@@ -7,7 +7,6 @@ import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useSalaries } from "@/hooks/useSalaries";
-import treatGenericError from "@/utils/treatGenericError";
 import AddSalary from "./AddSalary";
 import SalaryRow from "./SalaryRow";
 import { getCurrentSalary } from "./utils/functions";
@@ -24,13 +23,9 @@ const SalariesPage = () => {
 
     if (!salary) return;
 
-    try {
-      await deleteSalary(salary.id);
-      toast.success("Salário excluído com sucesso.");
-      await revalidateFinance();
-    } catch (error) {
-      treatGenericError(error);
-    }
+    await deleteSalary(salary.id);
+    toast.success("Salário excluído com sucesso.");
+    await revalidateFinance();
   };
 
   return (

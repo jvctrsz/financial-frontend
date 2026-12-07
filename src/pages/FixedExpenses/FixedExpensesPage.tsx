@@ -9,7 +9,6 @@ import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useFixedExpenses } from "@/hooks/useFixedExpenses";
 import { useTransactions } from "@/hooks/useTransactions";
-import treatGenericError from "@/utils/treatGenericError";
 import AddFixedExpense from "./AddFixedExpense";
 import FixedExpenseRow from "./FixedExpenseRow";
 import { getTransactionByFixedExpenseId } from "./utils/functions";
@@ -40,13 +39,9 @@ const FixedExpensesPage = () => {
 
     if (!currentTransaction) return;
 
-    try {
-      await payTransaction(currentTransaction.id);
-      toast.success("Gasto fixo marcado como pago.");
-      await revalidateFinance();
-    } catch (error) {
-      treatGenericError(error);
-    }
+    await payTransaction(currentTransaction.id);
+    toast.success("Gasto fixo marcado como pago.");
+    await revalidateFinance();
   };
 
   const handleConfirmRemove = async (fixedExpenseId: string) => {
@@ -56,13 +51,9 @@ const FixedExpensesPage = () => {
 
     if (!fixedExpense) return;
 
-    try {
-      await deleteFixedExpense(fixedExpense.id);
-      toast.success("Gasto fixo excluído com sucesso.");
-      await revalidateFinance();
-    } catch (error) {
-      treatGenericError(error);
-    }
+    await deleteFixedExpense(fixedExpense.id);
+    toast.success("Gasto fixo excluído com sucesso.");
+    await revalidateFinance();
   };
 
   return (

@@ -5,33 +5,14 @@ import {
 } from "@heroicons/react/24/outline";
 import { ArrowRightStartOnRectangleIcon } from "@heroicons/react/24/solid";
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
-import { logout } from "@/api/auth";
-import { unauthenticUser } from "@/atoms/auth";
-import treatGenericError from "@/utils/treatGenericError";
-import { useNavigate } from "react-router-dom";
+import { clearSession } from "@/utils/clearSession";
 import UserMenuItem from "./UserMenuItem";
 import { cn } from "@/utils/cn";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 
 const UserMenu = () => {
-  const navigate = useNavigate();
   const { data: currentUser } = useCurrentUser();
   const userName = currentUser?.name ?? "";
-
-  const clearSession = () => {
-    unauthenticUser();
-    navigate("/login", { replace: true });
-  };
-
-  const handleLogout = async () => {
-    try {
-      await logout();
-    } catch (error) {
-      treatGenericError(error);
-    } finally {
-      clearSession();
-    }
-  };
 
   return (
     <Popover className="relative">
@@ -77,7 +58,7 @@ const UserMenu = () => {
             </UserMenuItem>
             <div className="mx-1 my-1.5 h-px bg-app-border" />
             <UserMenuItem
-              onClick={handleLogout}
+              onClick={clearSession}
               variant="danger"
               icon={
                 <ArrowRightStartOnRectangleIcon className="size-4 text-danger" />

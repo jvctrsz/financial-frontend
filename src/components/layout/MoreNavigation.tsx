@@ -11,10 +11,8 @@ import {
 } from "@heroicons/react/24/outline";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
-import { logout } from "@/api/auth";
-import { unauthenticUser } from "@/atoms/auth";
-import treatGenericError from "@/utils/treatGenericError";
+import { Link, NavLink } from "react-router-dom";
+import { clearSession } from "@/utils/clearSession";
 import { cn } from "@/utils/cn";
 
 const MORE_LINKS = [
@@ -36,19 +34,6 @@ interface MoreNavigationProps {
 }
 
 const MoreNavigation = ({ mobile = false }: MoreNavigationProps) => {
-  const navigate = useNavigate();
-
-  const handleLogout = async () => {
-    try {
-      await logout();
-    } catch (error) {
-      treatGenericError(error);
-    } finally {
-      unauthenticUser();
-      navigate("/login", { replace: true });
-    }
-  };
-
   return (
     <Popover className={cn("relative", mobile && "flex-1")}>
       <PopoverButton
@@ -90,7 +75,7 @@ const MoreNavigation = ({ mobile = false }: MoreNavigationProps) => {
           </Link>
           <button
             type="button"
-            onClick={handleLogout}
+            onClick={clearSession}
             className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-left text-sm font-medium text-danger transition-colors hover:bg-danger-soft"
           >
             <ArrowRightStartOnRectangleIcon

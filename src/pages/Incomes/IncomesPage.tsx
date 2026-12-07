@@ -7,7 +7,6 @@ import { AutoModal, Button, ConfirmModal, Input, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useIncomes } from "@/hooks/useIncomes";
-import treatGenericError from "@/utils/treatGenericError";
 import AddIncome from "./AddIncome";
 import IncomeRow from "./IncomeRow";
 import {
@@ -33,13 +32,9 @@ const IncomesPage = () => {
 
     if (!income) return;
 
-    try {
-      await deleteIncome(income.id);
-      toast.success("Entrada removida com sucesso.");
-      await revalidateFinance();
-    } catch (error) {
-      treatGenericError(error);
-    }
+    await deleteIncome(income.id);
+    toast.success("Entrada removida com sucesso.");
+    await revalidateFinance();
   };
 
   return (

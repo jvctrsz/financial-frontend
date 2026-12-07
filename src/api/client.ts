@@ -16,19 +16,28 @@ interface RetryableConfig extends InternalAxiosRequestConfig {
 
 let refreshPromise: Promise<string> | null = null;
 
-const refreshAccessTokenOnce = async () => {
+const requestRefresh = async () => {
+  const { data } = await axios.post<{ accessToken: string }>(
+    `${baseUrl}/auth/refresh`,
+    undefined,
+    { withCredentials: true },
+  );
+
+  authenticUser(data.accessToken);
+  return data.accessToken;
+};
+
+// A API revoga o refresh token a cada uso: duas abas renovando juntas derrubam
+// uma delas. O lock faz a segunda esperar e usar o cookie já trocado.
+const requestRefreshInLock = () =>
+  navigator.locks
+    ? navigator.locks.request("auth-refresh", requestRefresh)
+    : requestRefresh();
+
+export const refreshAccessTokenOnce = async () => {
   if (refreshPromise) return refreshPromise;
 
-  refreshPromise = (async () => {
-    const { data } = await axios.post<{ accessToken: string }>(
-      `${baseUrl}/auth/refresh`,
-      undefined,
-      { withCredentials: true },
-    );
-
-    authenticUser(data.accessToken);
-    return data.accessToken;
-  })();
+  refreshPromise = requestRefreshInLock();
 
   try {
     return await refreshPromise;
