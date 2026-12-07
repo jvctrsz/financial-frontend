@@ -9,6 +9,10 @@ export interface TransactionDateGroup {
   transactions: Transaction[];
 }
 
+// Nome vem da própria transação: categoria excluída continua aparecendo no histórico.
+export const getTransactionCategoryLabel = ({ category }: Transaction) =>
+  category.parent ? `${category.parent.name} / ${category.name}` : category.name;
+
 export const sortTransactionsByDate = (transactions: Transaction[]) => {
   return [...transactions].sort(
     (first, second) =>

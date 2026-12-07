@@ -3,24 +3,16 @@ import { Link } from "react-router-dom";
 import EmptyState from "@/components/domain/EmptyState/EmptyState";
 import TransactionRow from "@/components/domain/TransactionRow/TransactionRow";
 import { Button } from "@/components/ui";
-import type { SelectOption } from "@/components/ui/Select";
-import type { Card, Transaction } from "@/types/api";
-import {
-  getCardLabel,
-  getCategoryLabel,
-  getRecentTransactions,
-} from "../../utils/functions";
+import type { Transaction } from "@/types/api";
+import { getTransactionCategoryLabel } from "@/utils/transactions";
+import { getRecentTransactions } from "../../utils/functions";
 
 interface HomeRecentTransactionsProps {
-  cards: Card[];
-  categoryOptions: SelectOption[];
   onCreate: () => void;
   transactions: Transaction[];
 }
 
 const HomeRecentTransactions = ({
-  cards,
-  categoryOptions,
   onCreate,
   transactions,
 }: HomeRecentTransactionsProps) => {
@@ -53,11 +45,8 @@ const HomeRecentTransactions = ({
             <TransactionRow
               key={transaction.id}
               transaction={transaction}
-              categoryName={getCategoryLabel(
-                categoryOptions,
-                transaction.categoryId,
-              )}
-              cardName={getCardLabel(cards, transaction.cardId)}
+              categoryName={getTransactionCategoryLabel(transaction)}
+              cardName={transaction.card?.name}
             />
           ))}
         </div>

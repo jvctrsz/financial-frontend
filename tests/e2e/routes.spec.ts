@@ -29,7 +29,6 @@ for (const route of [
     await expect(page).toHaveURL(route.path);
     expect(apiRequests).toContain(`POST ${TEST_API_URL}/auth/refresh`);
     expect(apiRequests).toContain(`GET ${TEST_API_URL}/users/me`);
-    expect(apiRequests).toContain(`GET ${TEST_API_URL}/cards`);
   });
 }
 

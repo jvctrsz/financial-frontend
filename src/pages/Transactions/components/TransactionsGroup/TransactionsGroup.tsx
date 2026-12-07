@@ -1,19 +1,16 @@
-import type { SelectOption } from "@/components/ui/Select";
-import type { Card } from "@/types/api";
-import type { TransactionDateGroup } from "@/utils/transactions";
-import { getCardLabel, getCategoryLabel } from "../../utils/functions";
+import type { Transaction } from "@/types/api";
+import {
+  getTransactionCategoryLabel,
+  type TransactionDateGroup,
+} from "@/utils/transactions";
 import TransactionRow from "../../TransactionRow";
 
 interface TransactionsGroupProps {
-  cards: Card[];
-  categoryOptions: SelectOption[];
   group: TransactionDateGroup;
-  onRemove: (transactionId: string) => void;
+  onRemove: (transaction: Transaction) => void;
 }
 
 const TransactionsGroup = ({
-  cards,
-  categoryOptions,
   group,
   onRemove,
 }: TransactionsGroupProps) => {
@@ -30,12 +27,9 @@ const TransactionsGroup = ({
         <TransactionRow
           key={transaction.id}
           transaction={transaction}
-          categoryName={getCategoryLabel(
-            categoryOptions,
-            transaction.categoryId,
-          )}
-          cardName={getCardLabel(cards, transaction.cardId)}
-          onRemove={() => onRemove(transaction.id)}
+          categoryName={getTransactionCategoryLabel(transaction)}
+          cardName={transaction.card?.name}
+          onRemove={() => onRemove(transaction)}
         />
       ))}
     </section>

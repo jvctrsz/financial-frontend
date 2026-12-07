@@ -4,7 +4,7 @@ import toast from "react-hot-toast";
 import { deleteCategory } from "@/api/categories";
 import PageHeader from "@/components/domain/PageHeader/PageHeader";
 import EmptyState from "@/components/domain/EmptyState/EmptyState";
-import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
+import { AsyncState, AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useCategories } from "@/hooks/useCategories";
@@ -32,11 +32,7 @@ const CategoriesPage = () => {
   return (
     <Panel
       surface={false}
-      isLoading={isLoading}
-      hasError={!!error}
-      onRetry={() => void mutate()}
       wrapperClassName="max-w-none p-0"
-      className="flex flex-col gap-8"
     >
       <PageHeader
         title="Categorias"
@@ -49,23 +45,29 @@ const CategoriesPage = () => {
         }
       />
 
-      {categories.length === 0 && (
-        <EmptyState
-          title="Nenhuma categoria cadastrada."
-          message="Adicione uma categoria para classificar suas movimentações."
-        />
-      )}
+      <AsyncState
+        isLoading={isLoading}
+        hasError={!!error}
+        onRetry={() => void mutate()}
+        className="flex flex-col gap-8"
+      >
+        {categories.length === 0 && (
+          <EmptyState
+            title="Nenhuma categoria cadastrada."
+            message="Adicione uma categoria para classificar suas movimentações."
+          />
+        )}
 
-      {categories.length > 0 && (
-        <CategoryList
-          categories={categories}
-          onAddSubcategory={handleAddSubcategory}
-          onDelete={(category: CategoryItem) =>
-            confirmRef.current?.show(category)
-          }
-        />
-      )}
-
+        {categories.length > 0 && (
+          <CategoryList
+            categories={categories}
+            onAddSubcategory={handleAddSubcategory}
+            onDelete={(category: CategoryItem) =>
+              confirmRef.current?.show(category)
+            }
+          />
+        )}
+      </AsyncState>
       <AutoModal ref={addCategoryRef}>
         <AddCategory mutate={mutate} />
       </AutoModal>

@@ -3,7 +3,14 @@ import { useRef, useState } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
 import { deleteIncome } from "@/api/incomes";
-import { AutoModal, Button, ConfirmModal, Input, Panel } from "@/components/ui";
+import {
+  AsyncState,
+  AutoModal,
+  Button,
+  ConfirmModal,
+  Input,
+  Panel,
+} from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useIncomes } from "@/hooks/useIncomes";
@@ -50,7 +57,6 @@ const IncomesPage = () => {
           />
           <Button
             type="button"
-            className="self-end"
             onClick={() => addModalRef.current?.show()}
           >
             <PlusIcon className="size-4" />
@@ -58,26 +64,29 @@ const IncomesPage = () => {
           </Button>
         </div>
       }
-      isLoading={isLoading}
-      hasError={!!error}
-      onRetry={() => void mutate()}
       wrapperClassName="max-w-none"
-      className="flex flex-col"
     >
-      {incomes.length === 0 && (
-        <p className="flex flex-col items-center gap-4 p-4 text-center text-sm text-app-text-secondary">
-          Nenhuma entrada cadastrada para este mês.
-        </p>
-      )}
+      <AsyncState
+        isLoading={isLoading}
+        hasError={!!error}
+        onRetry={() => void mutate()}
+        className="flex flex-col"
+      >
+        {incomes.length === 0 && (
+          <p className="flex flex-col items-center gap-4 p-4 text-center text-sm text-app-text-secondary">
+            Nenhuma entrada cadastrada para este mês.
+          </p>
+        )}
 
-      {incomes.length > 0 &&
-        incomes.map((income) => (
-          <IncomeRow
-            key={income.id}
-            income={income}
-            onRemove={() => confirmRef.current?.show(income.id)}
-          />
-        ))}
+        {incomes.length > 0 &&
+          incomes.map((income) => (
+            <IncomeRow
+              key={income.id}
+              income={income}
+              onRemove={() => confirmRef.current?.show(income.id)}
+            />
+          ))}
+      </AsyncState>
       <AutoModal ref={addModalRef}>
         <AddIncome />
       </AutoModal>

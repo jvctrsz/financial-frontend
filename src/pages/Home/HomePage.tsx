@@ -1,24 +1,24 @@
 import { useRef } from "react";
-import { AutoModal, Panel } from "@/components/ui";
+import { AsyncState, AutoModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import PageHeader from "@/components/domain/PageHeader/PageHeader";
-import { useCards } from "@/hooks/useCards";
-import { useCategoryOptions } from "@/hooks/useCategoryOptions";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useTransactions } from "@/hooks/useTransactions";
 import { usePeriodReport } from "@/hooks/usePeriodReport";
 import AddTransaction from "../Transactions/AddTransaction";
+import HomeOnboarding from "./components/HomeOnboarding/HomeOnboarding";
 import HomePeriodSummary from "./components/HomePeriodSummary/HomePeriodSummary";
 import HomeRecentTransactions from "./components/HomeRecentTransactions/HomeRecentTransactions";
 
 const HomePage = () => {
   const addModalRef = useRef<AutoModalRef>(null);
-  const { data: currentUser, mutate: mutateCurrentUser } = useCurrentUser();
+  const { data: currentUser } = useCurrentUser();
   const {
     data: transactions = [],
     error: transactionsError,
     isLoading: isTransactionsLoading,
     balanceReport,
+    hasNoPeriod,
     mutate,
   } = useTransactions();
   const {
@@ -26,44 +26,11 @@ const HomePage = () => {
     error: periodError,
     isLoading: isPeriodLoading,
     mutate: mutatePeriod,
-  } = usePeriodReport(balanceReport?.periodId);
-  const {
-    data: cards = [],
-    error: cardsError,
-    isLoading: isCardsLoading,
-    mutate: mutateCards,
-  } = useCards();
-  const {
-    options: categoryOptions,
-    error: categoriesError,
-    isLoading: isCategoriesLoading,
-    mutate: mutateCategories,
-  } = useCategoryOptions();
-
-  const isLoading =
-    isTransactionsLoading ||
-    isPeriodLoading ||
-    isCardsLoading ||
-    isCategoriesLoading;
-  const hasError =
-    !!transactionsError || !!periodError || !!cardsError || !!categoriesError;
-  const handleRetry = async () => {
-    await Promise.all([
-      mutate(),
-      mutatePeriod(),
-      mutateCards(),
-      mutateCategories(),
-      mutateCurrentUser(),
-    ]);
-  };
+  } = usePeriodReport();
 
   return (
     <Panel
       surface={false}
-      isLoading={isLoading}
-      hasError={hasError}
-      loadingVariant="summary"
-      onRetry={() => void handleRetry()}
       wrapperClassName="max-w-none p-0"
       className="flex flex-col gap-8"
     >
@@ -71,16 +38,34 @@ const HomePage = () => {
         title="Meu mês"
         subtitle={currentUser?.name ? `Olá, ${currentUser.name}` : undefined}
       />
-      <HomePeriodSummary
-        balanceReport={balanceReport}
-        periodReport={periodReport}
-      />
-      <HomeRecentTransactions
-        cards={cards}
-        categoryOptions={categoryOptions}
-        onCreate={() => addModalRef.current?.show()}
-        transactions={transactions}
-      />
+      {hasNoPeriod ? (
+        <HomeOnboarding />
+      ) : (
+        <>
+          <AsyncState
+            isLoading={isPeriodLoading}
+            hasError={!!periodError}
+            onRetry={() => void mutatePeriod()}
+            loadingVariant="summary"
+          >
+            <HomePeriodSummary
+              balanceReport={balanceReport}
+              periodReport={periodReport}
+            />
+          </AsyncState>
+          <AsyncState
+            isLoading={isTransactionsLoading}
+            hasError={!!transactionsError}
+            onRetry={() => void mutate()}
+            loadingVariant="list"
+          >
+            <HomeRecentTransactions
+              onCreate={() => addModalRef.current?.show()}
+              transactions={transactions}
+            />
+          </AsyncState>
+        </>
+      )}
       <AutoModal ref={addModalRef}>
         <AddTransaction />
       </AutoModal>

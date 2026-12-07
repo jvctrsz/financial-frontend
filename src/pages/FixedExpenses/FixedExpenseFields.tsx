@@ -1,3 +1,7 @@
+import {
+  NoCardHint,
+  NoSubcategoryHint,
+} from "@/components/domain/PrerequisiteHint/PrerequisiteHint";
 import { Switch } from "@headlessui/react";
 import { useFormikContext } from "formik";
 import { Input, Select } from "@/components/ui";
@@ -61,6 +65,7 @@ const FixedExpenseFields = () => {
         placeholder={
           isCategoriesLoading ? "Carregando categorias" : "Selecione"
         }
+        emptyMessage={<NoSubcategoryHint />}
         disabled={isCategoriesLoading}
         error={touched.categoryId ? errors.categoryId : undefined}
       />
@@ -80,6 +85,7 @@ const FixedExpenseFields = () => {
             value={values.cardId}
             onChange={(value) => setFieldValue("cardId", value)}
             options={cardOptions}
+          emptyMessage={<NoCardHint />}
             placeholder={isCardsLoading ? "Carregando cartões" : "Selecione"}
             disabled={isCardsLoading}
             error={touched.cardId ? errors.cardId : undefined}
