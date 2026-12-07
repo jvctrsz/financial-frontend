@@ -4,7 +4,7 @@ import { PlusIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
 import { deleteFixedExpense } from "@/api/fixedExpenses";
 import { payTransaction } from "@/api/transactions";
-import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
+import { AsyncState, AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useFixedExpenses } from "@/hooks/useFixedExpenses";
@@ -66,31 +66,34 @@ const FixedExpensesPage = () => {
           Novo gasto
         </Button>
       }
-      isLoading={isFixedExpensesLoading || isTransactionsLoading}
-      hasError={!!fixedExpensesError || !!transactionsError}
-      onRetry={() => void Promise.all([mutate(), mutateTransactions()])}
       wrapperClassName="max-w-none"
-      className="flex flex-col"
     >
-      {fixedExpenses.length === 0 && (
-        <p className="flex flex-col items-center gap-4 p-4 text-center text-sm text-app-text-secondary">
-          Nenhum gasto fixo cadastrado ainda.
-        </p>
-      )}
+      <AsyncState
+        isLoading={isFixedExpensesLoading || isTransactionsLoading}
+        hasError={!!fixedExpensesError || !!transactionsError}
+        onRetry={() => void Promise.all([mutate(), mutateTransactions()])}
+        className="flex flex-col"
+      >
+        {fixedExpenses.length === 0 && (
+          <p className="flex flex-col items-center gap-4 p-4 text-center text-sm text-app-text-secondary">
+            Nenhum gasto fixo cadastrado ainda.
+          </p>
+        )}
 
-      {fixedExpenses.length > 0 &&
-        fixedExpenses.map((fixedExpense) => (
-          <FixedExpenseRow
-            key={fixedExpense.id}
-            fixedExpense={fixedExpense}
-            currentTransaction={getTransactionByFixedExpenseId(
-              transactions,
-              fixedExpense.id,
-            )}
-            onPay={() => payConfirmRef.current?.show(fixedExpense.id)}
-            onRemove={() => removeConfirmRef.current?.show(fixedExpense.id)}
-          />
-        ))}
+        {fixedExpenses.length > 0 &&
+          fixedExpenses.map((fixedExpense) => (
+            <FixedExpenseRow
+              key={fixedExpense.id}
+              fixedExpense={fixedExpense}
+              currentTransaction={getTransactionByFixedExpenseId(
+                transactions,
+                fixedExpense.id,
+              )}
+              onPay={() => payConfirmRef.current?.show(fixedExpense.id)}
+              onRemove={() => removeConfirmRef.current?.show(fixedExpense.id)}
+            />
+          ))}
+      </AsyncState>
       <AutoModal ref={addModalRef}>
         <AddFixedExpense />
       </AutoModal>

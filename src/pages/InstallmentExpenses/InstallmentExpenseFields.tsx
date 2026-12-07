@@ -1,3 +1,7 @@
+import {
+  NoCardHint,
+  NoSubcategoryHint,
+} from "@/components/domain/PrerequisiteHint/PrerequisiteHint";
 import { useFormikContext } from "formik";
 import { Input, Select } from "@/components/ui";
 import { type SelectOption } from "@/components/ui/Select";
@@ -89,6 +93,7 @@ const InstallmentExpenseFields = () => {
             value={values.cardId}
             onChange={(value) => setFieldValue("cardId", value)}
             options={cardOptions}
+          emptyMessage={<NoCardHint />}
             placeholder={isCardsLoading ? "Carregando cartões" : "Selecione"}
             disabled={isCardsLoading}
             error={touched.cardId ? errors.cardId : undefined}
@@ -107,6 +112,7 @@ const InstallmentExpenseFields = () => {
         placeholder={
           isCategoriesLoading ? "Carregando categorias" : "Selecione"
         }
+        emptyMessage={<NoSubcategoryHint />}
         disabled={isCategoriesLoading}
         error={touched.categoryId ? errors.categoryId : undefined}
       />

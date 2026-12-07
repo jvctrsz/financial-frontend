@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import {
   Listbox,
   ListboxButton,
@@ -23,6 +24,8 @@ export interface SelectProps {
   disabled?: boolean;
   error?: string;
   className?: string;
+  // Mostrado quando não há opções (ex.: pré-requisito ainda não cadastrado).
+  emptyMessage?: ReactNode;
 }
 
 export const Select = ({
@@ -35,6 +38,7 @@ export const Select = ({
   disabled,
   error,
   className,
+  emptyMessage,
 }: SelectProps) => {
   const selectedOption = options.find((option) => option.value === value);
 
@@ -81,6 +85,9 @@ export const Select = ({
           </ListboxOptions>
         </div>
       </Listbox>
+      {emptyMessage && !disabled && options.length === 0 && (
+        <span className="mt-1 text-xs text-text-secondary">{emptyMessage}</span>
+      )}
       {error && (
         <span id={`${name}-error`} className="text-xs font-medium text-danger">
           {label ? `${label} ${error}` : error}

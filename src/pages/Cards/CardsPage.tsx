@@ -4,7 +4,7 @@ import toast from "react-hot-toast";
 import { deleteCard, setDefaultCard } from "@/api/cards";
 import PageHeader from "@/components/domain/PageHeader/PageHeader";
 import EmptyState from "@/components/domain/EmptyState/EmptyState";
-import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
+import { AsyncState, AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useCards } from "@/hooks/useCards";
@@ -48,12 +48,7 @@ const CardsPage = () => {
   return (
     <Panel
       surface={false}
-      isLoading={isLoading}
-      hasError={!!error}
-      onRetry={() => void mutate()}
-      loadingVariant="card"
       wrapperClassName="max-w-none p-0"
-      className="flex flex-col gap-8"
     >
       <PageHeader
         title="Cartões"
@@ -66,47 +61,54 @@ const CardsPage = () => {
         }
       />
 
-      {cards.length === 0 && (
-        <EmptyState
-          title="Nenhum cartão cadastrado."
-          message="Adicione um cartão para acompanhar suas despesas vinculadas."
-        />
-      )}
-
-      {cards.length > 0 && (
-        <div className="grid gap-8 lg:grid-cols-3">
-          <section
-            aria-labelledby="cards-selection"
-            className="flex flex-col gap-4 lg:col-span-1"
-          >
-            <h2 id="cards-selection" className="text-lg font-semibold text-ink">
-              Seus cartões
-            </h2>
-            <div className="flex flex-col gap-4">
-              {cards.map((card) => (
-                <CardRow
-                  key={card.id}
-                  card={card}
-                  onDelete={() => confirmRef.current?.show(card)}
-                  onEdit={(currentCard) =>
-                    editCardsRef.current?.show(currentCard)
-                  }
-                  onSelect={(currentCard) => setSelectedCardId(currentCard.id)}
-                  onSetDefault={handleSetDefault}
-                  selected={selectedCard?.id === card.id}
-                />
-              ))}
-            </div>
-          </section>
-
-          <CardsBillingPanel
-            billingMonth={billingMonth}
-            selectedCard={selectedCard}
-            onBillingMonthChange={setBillingMonth}
+      <AsyncState
+        isLoading={isLoading}
+        hasError={!!error}
+        onRetry={() => void mutate()}
+        loadingVariant="card"
+        className="flex flex-col gap-8"
+      >
+        {cards.length === 0 && (
+          <EmptyState
+            title="Nenhum cartão cadastrado."
+            message="Adicione um cartão para acompanhar suas despesas vinculadas."
           />
-        </div>
-      )}
+        )}
 
+        {cards.length > 0 && (
+          <div className="grid gap-8 lg:grid-cols-3">
+            <section
+              aria-labelledby="cards-selection"
+              className="flex flex-col gap-4 lg:col-span-1"
+            >
+              <h2 id="cards-selection" className="text-lg font-semibold text-ink">
+                Seus cartões
+              </h2>
+              <div className="flex flex-col gap-4">
+                {cards.map((card) => (
+                  <CardRow
+                    key={card.id}
+                    card={card}
+                    onDelete={() => confirmRef.current?.show(card)}
+                    onEdit={(currentCard) =>
+                      editCardsRef.current?.show(currentCard)
+                    }
+                    onSelect={(currentCard) => setSelectedCardId(currentCard.id)}
+                    onSetDefault={handleSetDefault}
+                    selected={selectedCard?.id === card.id}
+                  />
+                ))}
+              </div>
+            </section>
+
+            <CardsBillingPanel
+              billingMonth={billingMonth}
+              selectedCard={selectedCard}
+              onBillingMonthChange={setBillingMonth}
+            />
+          </div>
+        )}
+      </AsyncState>
       <AutoModal ref={addCardsRef}>
         <AddCards />
       </AutoModal>

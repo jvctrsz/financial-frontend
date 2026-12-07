@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
 import { deleteAsideExpense, finishAsideExpense } from "@/api/asideExpenses";
-import { AutoModal, Button, ConfirmModal, Input, Panel } from "@/components/ui";
+import { AsyncState, AutoModal, Button, ConfirmModal, Input, Panel } from "@/components/ui";
 import { monthToApi } from "@/utils/date";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
@@ -55,30 +55,33 @@ const AsideExpensesPage = () => {
           Novo gasto
         </Button>
       }
-      isLoading={isLoading}
-      hasError={!!error}
-      onRetry={() => void mutate()}
       wrapperClassName="max-w-none"
-      className="flex flex-col"
     >
-      {asideExpenses.length === 0 && (
-        <p className="flex flex-col items-center gap-4 p-4 text-center text-sm text-app-text-secondary">
-          Nenhum gasto à parte cadastrado ainda.
-        </p>
-      )}
+      <AsyncState
+        isLoading={isLoading}
+        hasError={!!error}
+        onRetry={() => void mutate()}
+        className="flex flex-col"
+      >
+        {asideExpenses.length === 0 && (
+          <p className="flex flex-col items-center gap-4 p-4 text-center text-sm text-app-text-secondary">
+            Nenhum gasto à parte cadastrado ainda.
+          </p>
+        )}
 
-      {asideExpenses.length > 0 &&
-        asideExpenses.map((asideExpense) => (
-          <AsideExpenseRow
-            key={asideExpense.id}
-            asideExpense={asideExpense}
-            onFinish={() => {
-              setFinishMonth("");
-              finishConfirmRef.current?.show(asideExpense.id);
-            }}
-            onRemove={() => removeConfirmRef.current?.show(asideExpense.id)}
-          />
-        ))}
+        {asideExpenses.length > 0 &&
+          asideExpenses.map((asideExpense) => (
+            <AsideExpenseRow
+              key={asideExpense.id}
+              asideExpense={asideExpense}
+              onFinish={() => {
+                setFinishMonth("");
+                finishConfirmRef.current?.show(asideExpense.id);
+              }}
+              onRemove={() => removeConfirmRef.current?.show(asideExpense.id)}
+            />
+          ))}
+      </AsyncState>
       <AutoModal ref={addModalRef}>
         <AddAsideExpense />
       </AutoModal>

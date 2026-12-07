@@ -1,32 +1,27 @@
 import useSWR from "swr";
 import { keys } from "@/api/keys";
-import { type BalanceReport } from "@/types/api";
 import { type PeriodReport } from "@/pages/Reports/types";
+import { useBalance } from "./useBalance";
 
-export const usePeriodReport = (periodId?: string) => {
-  const {
-    data: balanceReport,
-    error: balanceError,
-    isLoading: isBalanceLoading,
-    mutate: mutateBalance,
-  } = useSWR<BalanceReport>(periodId ? null : keys.balance);
+// Sem periodId, usa o período atual.
+export const usePeriodReport = (selectedPeriodId?: string) => {
+  const balance = useBalance();
+  const periodId = selectedPeriodId ?? balance.data?.periodId;
 
-  const currentPeriodId = periodId ?? balanceReport?.periodId;
   const {
     data,
     error: periodError,
     isLoading: isPeriodLoading,
-    mutate: mutatePeriod,
-  } = useSWR<PeriodReport>(
-    currentPeriodId ? keys.period(currentPeriodId) : null,
-  );
+    mutate,
+  } = useSWR<PeriodReport>(periodId ? keys.period(periodId) : null);
 
   return {
-    data: data?.period.id === currentPeriodId ? data : undefined,
-    error: balanceError ?? periodError,
-    isLoading: isBalanceLoading || (!!currentPeriodId && isPeriodLoading),
+    data: data?.period.id === periodId ? data : undefined,
+    error: balance.error ?? periodError,
+    isLoading: balance.isLoading || (!!periodId && isPeriodLoading),
     mutate: async () => {
-      await Promise.all([mutateBalance(), mutatePeriod()]);
+      await Promise.all([balance.mutate(), mutate()]);
     },
+    hasNoPeriod: balance.hasNoPeriod,
   };
 };

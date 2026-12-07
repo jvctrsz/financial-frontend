@@ -24,8 +24,8 @@ const TransactionRow = ({
 }: TransactionRowProps) => {
   const transactionDate = formatDateAsDayMonthYear(transaction.transactionDate);
   const hasFixedExpense = transaction.fixedExpenseId !== null;
-  const isRemovable =
-    !transaction.fixedExpenseId && !transaction.installmentExpenseId;
+  // Parcela sai pelo gasto parcelado; ocorrência de gasto fixo pode ser excluída sozinha.
+  const isRemovable = !transaction.installmentExpenseId;
 
   return (
     <article className="flex flex-wrap items-center gap-3 border-b border-border py-4 last:border-b-0">

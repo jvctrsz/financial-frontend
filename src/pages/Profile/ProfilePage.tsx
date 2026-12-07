@@ -8,7 +8,7 @@ import {
   textSchema,
 } from "@/utils/validation";
 import toast from "react-hot-toast";
-import { Button, Panel } from "@/components/ui";
+import { AsyncState, Button, Panel } from "@/components/ui";
 import { updateCurrentUser } from "@/api/users";
 import { unauthenticUser } from "@/atoms/auth";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
@@ -25,10 +25,13 @@ const ProfilePage = () => {
         title="Perfil"
         subtitle="Gerencie suas informações pessoais e credenciais de acesso."
         wrapperClassName="max-w-none"
-        isLoading={isLoading}
-        hasError={!!error}
-        onRetry={() => void mutate()}
-      />
+      >
+        <AsyncState
+          isLoading={isLoading}
+          hasError={!!error}
+          onRetry={() => void mutate()}
+        />
+      </Panel>
     );
   }
 
@@ -103,7 +106,6 @@ const ProfilePage = () => {
             title="Perfil"
             subtitle="Gerencie suas informações pessoais e credenciais de acesso."
             wrapperClassName="max-w-none"
-            className="flex flex-col gap-4"
             footer={
               <div className="flex justify-end border-t border-app-border pt-4">
                 <Button

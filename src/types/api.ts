@@ -32,6 +32,15 @@ export interface Salary {
   createdAt: string;
 }
 
+export type PeriodSummary = Pick<
+  FinancialPeriod,
+  "id" | "startedAt" | "endedAt" | "referenceMonth"
+>;
+
+export interface SalaryWithPeriods extends Salary {
+  periods: PeriodSummary[];
+}
+
 export interface FinancialPeriod {
   id: string;
   userId: string;
@@ -62,6 +71,8 @@ export interface Transaction {
   paid: boolean | null;
   deletedAt: string | null;
   createdAt: string;
+  category: { id: string; name: string; parent: { id: string; name: string } | null };
+  card: { id: string; name: string } | null;
 }
 
 export interface InstallmentExpense {

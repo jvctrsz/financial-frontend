@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
 import { deleteInstallmentExpense } from "@/api/installmentExpenses";
-import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
+import { AsyncState, AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useInstallmentExpenses } from "@/hooks/useInstallmentExpenses";
@@ -43,26 +43,29 @@ const InstallmentExpensesPage = () => {
           Novo gasto
         </Button>
       }
-      isLoading={isLoading}
-      hasError={!!error}
-      onRetry={() => void mutate()}
       wrapperClassName="max-w-none"
-      className="flex flex-col"
     >
-      {installmentExpenses.length === 0 && (
-        <p className="flex flex-col items-center gap-4 p-4 text-center text-sm text-app-text-secondary">
-          Nenhum gasto parcelado cadastrado ainda.
-        </p>
-      )}
+      <AsyncState
+        isLoading={isLoading}
+        hasError={!!error}
+        onRetry={() => void mutate()}
+        className="flex flex-col"
+      >
+        {installmentExpenses.length === 0 && (
+          <p className="flex flex-col items-center gap-4 p-4 text-center text-sm text-app-text-secondary">
+            Nenhum gasto parcelado cadastrado ainda.
+          </p>
+        )}
 
-      {installmentExpenses.length > 0 &&
-        installmentExpenses.map((installmentExpense) => (
-          <InstallmentExpenseRow
-            key={installmentExpense.id}
-            installmentExpense={installmentExpense}
-            onRemove={() => confirmRef.current?.show(installmentExpense.id)}
-          />
-        ))}
+        {installmentExpenses.length > 0 &&
+          installmentExpenses.map((installmentExpense) => (
+            <InstallmentExpenseRow
+              key={installmentExpense.id}
+              installmentExpense={installmentExpense}
+              onRemove={() => confirmRef.current?.show(installmentExpense.id)}
+            />
+          ))}
+      </AsyncState>
       <AutoModal ref={addModalRef}>
         <AddInstallmentExpense />
       </AutoModal>

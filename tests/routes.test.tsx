@@ -10,7 +10,7 @@ import { router } from "../src/routes";
 import { TEST_API_URL, TEST_TOKEN } from "./constants";
 import { apiRequests, server } from "./mocks/server";
 import { getMockResponse } from "./mocks/responses";
-import { positiveBalance, transactions, user } from "./fixtures/financial";
+import { positiveBalance, positivePeriod, transactions, user } from "./fixtures/financial";
 
 const renderRoute = async (path: string) => {
   await act(() => router.navigate(path));
@@ -53,7 +53,6 @@ describe("rotas autenticadas com API simulada", () => {
     expect(router.state.location.pathname).toBe(path);
     expect(apiRequests).toContain(`POST ${TEST_API_URL}/auth/refresh`);
     expect(apiRequests).toContain(`GET ${TEST_API_URL}/users/me`);
-    expect(apiRequests).toContain(`GET ${TEST_API_URL}/cards`);
   });
 
   it("mostra erro local quando /cards falha, sem dados ou consulta externa", async () => {
@@ -294,5 +293,73 @@ describe("formulários", () => {
 
     await waitFor(() => expect(body).toBeDefined());
     expect(body).toMatchObject({ amount: 1234.56, endMonth: "2027-03-01", chargeDay: 17 });
+  });
+});
+
+describe("estados de tela e períodos", () => {
+  const noPeriod = () =>
+    server.use(
+      http.get(`${TEST_API_URL}/reports/balance`, () =>
+        HttpResponse.json(
+          { statusCode: 404, code: "NO_SALARY_PERIOD", message: "Sem período" },
+          { status: 404 },
+        ),
+      ),
+    );
+
+  it.each([
+    { path: "/", content: "Primeiros passos" },
+    { path: "/transacoes", content: "Nenhum período aberto." },
+  ])("conta nova em $path vê onboarding, não erro", async ({ path, content }) => {
+    noPeriod();
+    await renderRoute(path);
+    const main = within(await screen.findByRole("main"));
+    expect(await main.findByText(content)).toBeVisible();
+    expect(main.queryByText("Houve um erro ao exibir o conteúdo.")).not.toBeInTheDocument();
+  });
+
+  it("abre lançamentos e relatório de um período anterior", async () => {
+    const previousPeriodId = "00000000-0000-4000-8000-000000000003";
+    server.use(
+      http.get(`${TEST_API_URL}/transactions`, ({ request }) =>
+        new URL(request.url).searchParams.get("periodId") === previousPeriodId
+          ? HttpResponse.json([{ ...transactions[0], id: "old", description: "Compra de agosto" }])
+          : HttpResponse.json(transactions),
+      ),
+      http.get(`${TEST_API_URL}/reports/period/${previousPeriodId}`, () =>
+        HttpResponse.json({
+          ...positivePeriod,
+          period: { ...positivePeriod.period, id: previousPeriodId, startedAt: "2026-08-07" },
+          totals: { ...positivePeriod.totals, available: 321 },
+        }),
+      ),
+    );
+    const userEv = userEvent.setup();
+    await renderRoute("/transacoes");
+    const main = within(await screen.findByRole("main"));
+    await userEv.click(await main.findByLabelText(/^Período/));
+    await userEv.click(await screen.findByRole("option", { name: /07\/08\/2026/ }));
+    expect(await main.findByText("Compra de agosto")).toBeVisible();
+
+    await act(() => router.navigate("/relatorios"));
+    const reports = within(await screen.findByRole("main"));
+    expect(await reports.findByText(/2.000,00/)).toBeVisible();
+    const periodButton = reports.getByRole("button", { name: /^Período:/ });
+    await userEv.click(periodButton);
+    await userEv.click(await screen.findByRole("option", { name: /07\/08\/2026/ }));
+    expect(await reports.findByText(/321,00/)).toBeVisible();
+  });
+
+  it("avisa quando não há subcategoria e libera excluir ocorrência de gasto fixo", async () => {
+    server.use(http.get(`${TEST_API_URL}/categories`, () => HttpResponse.json([])));
+    const userEv = userEvent.setup();
+    await renderRoute("/transacoes");
+    const main = within(await screen.findByRole("main"));
+    expect(await main.findByText("Despesa fixa paga de teste")).toBeVisible();
+    expect(main.getAllByRole("button", { name: "Remover transação" })).toHaveLength(4);
+
+    await userEv.click(main.getByRole("button", { name: /Novo lançamento/ }));
+    const dialog = within(await screen.findByRole("dialog"));
+    expect(await dialog.findByText("Nenhuma subcategoria cadastrada.", { exact: false })).toBeVisible();
   });
 });

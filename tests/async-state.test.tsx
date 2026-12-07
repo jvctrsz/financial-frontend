@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { ErrorState } from "../src/components/ui/ErrorState";
-import { Panel } from "../src/components/ui/Panel";
+import { AsyncState } from "../src/components/ui/AsyncState";
 import { Toast } from "../src/components/ui/Toast";
 import HomePeriodSummary from "../src/pages/Home/components/HomePeriodSummary/HomePeriodSummary";
 
 describe("estados assíncronos e valores extremos", () => {
   it("renderiza skeleton de resumo sem fabricar moeda durante o carregamento", () => {
-    render(<Panel isLoading loadingVariant="summary" />);
+    render(<AsyncState isLoading loadingVariant="summary" />);
 
     expect(screen.getByRole("status")).toBeVisible();
     expect(screen.queryByText(/R\$/)).not.toBeInTheDocument();

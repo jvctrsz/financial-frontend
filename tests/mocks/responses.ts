@@ -1,4 +1,4 @@
-import { billing, cards, categories, emptyBilling, positiveBalance, positivePeriod, transactions, user } from "../fixtures/financial";
+import { billing, cards, categories, emptyBilling, positiveBalance, positivePeriod, salaries, transactions, user } from "../fixtures/financial";
 import { TEST_API_URL, TEST_TOKEN } from "../constants";
 
 // Chaves completas: um parâmetro ou método inesperado não recebe sucesso falso.
@@ -8,6 +8,7 @@ const responses: Record<string, unknown> = {
   [`GET ${TEST_API_URL}/cards`]: cards,
   [`GET ${TEST_API_URL}/categories`]: categories,
   [`GET ${TEST_API_URL}/reports/balance`]: positiveBalance,
+  [`GET ${TEST_API_URL}/salaries`]: salaries,
   [`GET ${TEST_API_URL}/transactions?periodId=${positiveBalance.periodId}`]: transactions,
   [`GET ${TEST_API_URL}/reports/period/${positiveBalance.periodId}`]: positivePeriod,
   [`GET ${TEST_API_URL}/reports/billing?month=2026-09`]: billing,

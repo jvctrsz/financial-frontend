@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
 import { deleteSalary } from "@/api/salaries";
-import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
+import { AsyncState, AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useSalaries } from "@/hooks/useSalaries";
@@ -38,28 +38,30 @@ const SalariesPage = () => {
           Novo salário
         </Button>
       }
-      isLoading={isLoading}
-      hasError={!!error}
-      onRetry={() => void mutate()}
       wrapperClassName="max-w-none"
-      className="flex flex-col"
     >
-      {salaries.length === 0 && (
-        <p className="flex flex-col items-center gap-4 p-4 text-center text-sm text-app-text-secondary">
-          Nenhum salário cadastrado ainda.
-        </p>
-      )}
+      <AsyncState
+        isLoading={isLoading}
+        hasError={!!error}
+        onRetry={() => void mutate()}
+        className="flex flex-col"
+      >
+        {salaries.length === 0 && (
+          <p className="flex flex-col items-center gap-4 p-4 text-center text-sm text-app-text-secondary">
+            Nenhum salário cadastrado ainda.
+          </p>
+        )}
 
-      {salaries.length > 0 &&
-        salaries.map((salary) => (
-          <SalaryRow
-            key={salary.id}
-            salary={salary}
-            isCurrent={salary.id === currentSalary?.id}
-            onRemove={() => confirmRef.current?.show(salary.id)}
-          />
-        ))}
-
+        {salaries.length > 0 &&
+          salaries.map((salary) => (
+            <SalaryRow
+              key={salary.id}
+              salary={salary}
+              isCurrent={salary.id === currentSalary?.id}
+              onRemove={() => confirmRef.current?.show(salary.id)}
+            />
+          ))}
+      </AsyncState>
       <AutoModal ref={addSalaryRef}>
         <AddSalary />
       </AutoModal>
