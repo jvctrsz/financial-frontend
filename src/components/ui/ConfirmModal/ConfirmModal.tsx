@@ -3,7 +3,6 @@ import {
   ExclamationTriangleIcon,
   InformationCircleIcon,
 } from "@heroicons/react/24/outline";
-import parse from "html-react-parser";
 import {
   forwardRef,
   type ReactElement,
@@ -21,6 +20,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Panel } from "@/components/ui/Panel";
 import type { ThemeColors } from "@/utils/theme";
+import treatGenericError from "@/utils/treatGenericError";
 import type { ConfirmModalProps, ConfirmModalRef, ConfirmMode } from "./types";
 
 type ModeStyle = {
@@ -54,6 +54,7 @@ const ConfirmModalInner = <T,>(
     mode = "alert",
     showInput = true,
     placeholder,
+    getLabel = String,
     cancelLabel = "Cancelar",
     confirmLabel = "Confirmar",
     onConfirm,
@@ -74,11 +75,12 @@ const ConfirmModalInner = <T,>(
   }));
 
   const { icon, confirmColor } = CONFIRM_MODE_STYLES[mode];
-  const currentValueLabel = String(currentValue ?? "");
-
-  const parsedDescription = parse(
-    description.replaceAll("[VALUE]", currentValueLabel),
-  );
+  const currentValueLabel =
+    currentValue === undefined ? "" : getLabel(currentValue);
+  const currentDescription =
+    typeof description === "function"
+      ? currentValue !== undefined && description(currentValue)
+      : description;
   const inputPlaceholder = (
     placeholder ?? "Digite [VALUE] para confirmar"
   ).replaceAll("[VALUE]", currentValueLabel);
@@ -93,6 +95,9 @@ const ConfirmModalInner = <T,>(
     try {
       await onConfirm(currentValue);
       modalRef.current?.hide();
+    } catch (error) {
+      // Mantém o modal aberto para o usuário tentar de novo ou cancelar.
+      treatGenericError(error);
     } finally {
       setIsLoading(false);
     }
@@ -129,7 +134,7 @@ const ConfirmModalInner = <T,>(
       >
         <div className="flex flex-col sm:flex-row items-start gap-3">
           <div className="shrink-0">{icon}</div>
-          <p className="text-sm text-text-secondary">{parsedDescription}</p>
+          <p className="text-sm text-text-secondary">{currentDescription}</p>
         </div>
         {showInput && (
           <Input

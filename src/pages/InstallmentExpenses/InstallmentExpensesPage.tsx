@@ -7,7 +7,6 @@ import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useInstallmentExpenses } from "@/hooks/useInstallmentExpenses";
-import treatGenericError from "@/utils/treatGenericError";
 import AddInstallmentExpense from "./AddInstallmentExpense";
 import InstallmentExpenseRow from "./InstallmentExpenseRow";
 
@@ -29,13 +28,9 @@ const InstallmentExpensesPage = () => {
 
     if (!installmentExpense) return;
 
-    try {
-      await deleteInstallmentExpense(installmentExpense.id);
-      toast.success("Gasto parcelado excluído com sucesso.");
-      await revalidateFinance();
-    } catch (error) {
-      treatGenericError(error);
-    }
+    await deleteInstallmentExpense(installmentExpense.id);
+    toast.success("Gasto parcelado excluído com sucesso.");
+    await revalidateFinance();
   };
 
   return (

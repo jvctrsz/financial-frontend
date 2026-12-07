@@ -7,7 +7,6 @@ import { AutoModal, Button, ConfirmModal, Panel } from "@/components/ui";
 import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useAsideExpenses } from "@/hooks/useAsideExpenses";
-import treatGenericError from "@/utils/treatGenericError";
 import AddAsideExpense from "./AddAsideExpense";
 import AsideExpenseRow from "./AsideExpenseRow";
 
@@ -24,13 +23,9 @@ const AsideExpensesPage = () => {
   } = useAsideExpenses();
 
   const handleConfirmFinish = async (asideExpenseId: string) => {
-    try {
-      await finishAsideExpense(asideExpenseId);
-      toast.success("Recorrência finalizada com sucesso.");
-      await revalidateFinance();
-    } catch (error) {
-      treatGenericError(error);
-    }
+    await finishAsideExpense(asideExpenseId);
+    toast.success("Recorrência finalizada com sucesso.");
+    await revalidateFinance();
   };
 
   const handleConfirmRemove = async (asideExpenseId: string) => {
@@ -40,13 +35,9 @@ const AsideExpensesPage = () => {
 
     if (!asideExpense) return;
 
-    try {
-      await deleteAsideExpense(asideExpense.id);
-      toast.success("Gasto à parte removido com sucesso.");
-      await revalidateFinance();
-    } catch (error) {
-      treatGenericError(error);
-    }
+    await deleteAsideExpense(asideExpense.id);
+    toast.success("Gasto à parte removido com sucesso.");
+    await revalidateFinance();
   };
 
   return (

@@ -4,7 +4,7 @@ import RegisterFields from "./RegisterFields";
 import { registerSchema } from "./utils/validation";
 import { type RegisterFormValues } from "./utils/types";
 import { Button, Panel } from "@/components/ui";
-import { register } from "@/api/auth";
+import { login, register } from "@/api/auth";
 import { authenticUser, unauthenticUser } from "@/atoms/auth";
 import { normalizeRegisterPayload } from "./utils/functions";
 import { AuthSidePage } from "@/components/domain";
@@ -26,7 +26,12 @@ const RegisterPage = () => {
     { setSubmitting }: FormikHelpers<RegisterFormValues>,
   ) => {
     try {
-      const { accessToken } = await register(normalizeRegisterPayload(values));
+      const payload = normalizeRegisterPayload(values);
+      await register(payload);
+      const { accessToken } = await login({
+        email: payload.email,
+        password: payload.password,
+      });
       authenticUser(accessToken);
 
       toast.success("Registro realizado com sucesso.");
@@ -59,7 +64,7 @@ const RegisterPage = () => {
                 disabled={isSubmitting}
                 loading={isSubmitting}
               >
-                Entrar
+                Criar conta
               </Button>
               <p className="text-center text-sm text-text-secondary">
                 Já tem conta?{" "}

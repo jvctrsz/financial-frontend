@@ -9,37 +9,24 @@ import { type AutoModalRef } from "@/components/ui/AutoModal/AutoModal";
 import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useCategories } from "@/hooks/useCategories";
 import { type Category, type CategoryTreeNode } from "@/types/api";
-import treatGenericError from "@/utils/treatGenericError";
 import AddCategory from "./AddCategory";
 import CategoryList from "./CategoryList";
 
+type CategoryItem = Pick<Category, "id" | "name">;
+
 const CategoriesPage = () => {
   const addCategoryRef = useRef<AutoModalRef>(null);
-  const confirmRef = useRef<ConfirmModalRef<string>>(null);
+  const confirmRef = useRef<ConfirmModalRef<CategoryItem>>(null);
   const { data: categories = [], error, isLoading, mutate } = useCategories();
 
   const handleAddSubcategory = (category: CategoryTreeNode) => {
     addCategoryRef.current?.show({ parentId: category.id });
   };
 
-  const handleConfirmRemove = async (categoryName: string) => {
-    const rootCategory = categories.find(
-      (category) => category.name === categoryName,
-    );
-    const childCategory = categories
-      .flatMap((category) => category.children)
-      .find((category) => category.name === categoryName);
-    const category = rootCategory ?? childCategory;
-
-    if (!category) return;
-
-    try {
-      await deleteCategory(category.id);
-      toast.success("Categoria excluída com sucesso.");
-      await mutate();
-    } catch (error) {
-      treatGenericError(error);
-    }
+  const handleConfirmRemove = async (category: CategoryItem) => {
+    await deleteCategory(category.id);
+    toast.success("Categoria excluída com sucesso.");
+    await mutate();
   };
 
   return (
@@ -73,8 +60,8 @@ const CategoriesPage = () => {
         <CategoryList
           categories={categories}
           onAddSubcategory={handleAddSubcategory}
-          onDelete={(category: Pick<Category, "id" | "name">) =>
-            confirmRef.current?.show(category.name)
+          onDelete={(category: CategoryItem) =>
+            confirmRef.current?.show(category)
           }
         />
       )}
@@ -85,7 +72,13 @@ const CategoriesPage = () => {
       <ConfirmModal
         ref={confirmRef}
         title="Excluir categoria"
-        description="Deseja realmente excluir a categoria <strong>[VALUE]</strong>? Esta ação não pode ser desfeita."
+        description={(category) => (
+          <>
+            Deseja realmente excluir a categoria <strong>{category.name}</strong>?
+            Esta ação não pode ser desfeita.
+          </>
+        )}
+        getLabel={(category) => category.name}
         confirmLabel="Excluir"
         onConfirm={handleConfirmRemove}
       />

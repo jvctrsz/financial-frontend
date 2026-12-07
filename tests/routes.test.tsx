@@ -1,16 +1,16 @@
 import { Provider } from "jotai";
 import { SWRConfig } from "swr";
-import { act, render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { http, HttpResponse } from "msw";
+import { delay, http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 import App from "../src/App";
 import { jotaiStore } from "../src/atoms/store";
 import { router } from "../src/routes";
-import { TEST_API_URL } from "./constants";
+import { TEST_API_URL, TEST_TOKEN } from "./constants";
 import { apiRequests, server } from "./mocks/server";
 import { getMockResponse } from "./mocks/responses";
-import { positiveBalance, transactions } from "./fixtures/financial";
+import { positiveBalance, transactions, user } from "./fixtures/financial";
 
 const renderRoute = async (path: string) => {
   await act(() => router.navigate(path));
@@ -171,5 +171,97 @@ describe("rotas autenticadas com API simulada", () => {
       ),
     ).toBeVisible();
     expect(router.state.location.pathname).toBe("/transacoes");
+  });
+});
+
+describe("sessão e exclusões", () => {
+  it("registra e entra direto na Home", async () => {
+    server.use(
+      http.post(`${TEST_API_URL}/auth/refresh`, () =>
+        HttpResponse.json({ message: "Sem sessão" }, { status: 401 }),
+      ),
+      http.post(`${TEST_API_URL}/auth/register`, () =>
+        HttpResponse.json(user, { status: 201 }),
+      ),
+      http.post(`${TEST_API_URL}/auth/login`, () =>
+        HttpResponse.json({ accessToken: TEST_TOKEN }),
+      ),
+    );
+    const userEv = userEvent.setup();
+    await renderRoute("/registrar");
+
+    await userEv.type(await screen.findByLabelText(/^Nome/), "Pessoa");
+    await userEv.type(screen.getByLabelText(/^Email/), "pessoa@example.invalid");
+    await userEv.type(screen.getByLabelText(/^Senha/), "senha-segura");
+    await userEv.type(screen.getByLabelText(/^Confirmar Senha/), "senha-segura");
+    await userEv.click(screen.getByRole("button", { name: "Criar conta" }));
+
+    expect(
+      await within(await screen.findByRole("main")).findByText("Meu mês"),
+    ).toBeVisible();
+    expect(router.state.location.pathname).toBe("/");
+  });
+
+  it("logout limpa os dados do usuário anterior", async () => {
+    server.use(
+      http.post(`${TEST_API_URL}/auth/logout`, () => new HttpResponse(null, { status: 204 })),
+      http.post(`${TEST_API_URL}/auth/login`, () =>
+        HttpResponse.json({ accessToken: TEST_TOKEN }),
+      ),
+    );
+    const userEv = userEvent.setup();
+    await renderRoute("/");
+    await userEv.click(
+      await screen.findByRole("button", { name: /Pessoa de Teste/ }),
+    );
+    await userEv.click(await screen.findByRole("button", { name: "Sair" }));
+    expect(await screen.findByLabelText(/^Email/)).toBeVisible();
+
+    server.use(
+      http.get(`${TEST_API_URL}/users/me`, async () => {
+        await delay(300);
+        return HttpResponse.json({ ...user, name: "Outra Pessoa" });
+      }),
+    );
+    await userEv.type(screen.getByLabelText(/^Email/), "outra@example.invalid");
+    await userEv.type(screen.getByLabelText(/^Senha/), "senha-segura");
+    await userEv.click(screen.getByRole("button", { name: "Entrar" }));
+
+    await screen.findByRole("main");
+    expect(screen.queryByText(/Pessoa de Teste/)).not.toBeInTheDocument();
+    expect((await screen.findAllByText(/Outra Pessoa/)).length).toBeGreaterThan(0);
+  });
+
+  it("exclui a subcategoria clicada mesmo com nome repetido e mantém o modal se falhar", async () => {
+    const deletedIds: string[] = [];
+    server.use(
+      http.get(`${TEST_API_URL}/categories`, () =>
+        HttpResponse.json([
+          { id: "root-a", name: "Alimentação", children: [{ id: "child-a", name: "Outros" }] },
+          { id: "root-b", name: "Transporte", children: [{ id: "child-b", name: "Outros" }] },
+        ]),
+      ),
+      http.delete(`${TEST_API_URL}/categories/:id`, ({ params }) => {
+        deletedIds.push(String(params.id));
+        return deletedIds.length === 1
+          ? HttpResponse.json({ message: "Falha controlada" }, { status: 400 })
+          : new HttpResponse(null, { status: 204 });
+      }),
+    );
+    const userEv = userEvent.setup();
+    await renderRoute("/categorias");
+    await userEv.click(await screen.findByRole("button", { name: /Transporte/ }));
+    await userEv.click(
+      await screen.findByRole("button", { name: "Excluir subcategoria Outros" }),
+    );
+
+    const dialog = within(await screen.findByRole("dialog"));
+    await userEv.type(dialog.getByPlaceholderText("Digite Outros para confirmar"), "Outros");
+    await userEv.click(dialog.getByRole("button", { name: "Excluir" }));
+    expect(await screen.findByText("Falha controlada")).toBeVisible();
+    expect(screen.getByRole("dialog")).toBeVisible();
+
+    await userEv.click(dialog.getByRole("button", { name: "Excluir" }));
+    await waitFor(() => expect(deletedIds).toEqual(["child-b", "child-b"]));
   });
 });

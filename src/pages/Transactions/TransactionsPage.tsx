@@ -11,7 +11,6 @@ import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useCards } from "@/hooks/useCards";
 import { useCategoryOptions } from "@/hooks/useCategoryOptions";
 import { useTransactions } from "@/hooks/useTransactions";
-import treatGenericError from "@/utils/treatGenericError";
 import { groupTransactionsByDate } from "@/utils/transactions";
 import AddTransaction from "./AddTransaction";
 import TransactionsGroup from "./components/TransactionsGroup/TransactionsGroup";
@@ -38,13 +37,9 @@ const TransactionsPage = () => {
 
     if (!transaction) return;
 
-    try {
-      await deleteTransaction(transaction.id);
-      toast.success("Transação excluída com sucesso.");
-      await revalidateFinance();
-    } catch (requestError) {
-      treatGenericError(requestError);
-    }
+    await deleteTransaction(transaction.id);
+    toast.success("Transação excluída com sucesso.");
+    await revalidateFinance();
   };
 
   const transactionGroups = groupTransactionsByDate(transactions);

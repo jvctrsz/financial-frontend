@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export type ConfirmMode = "alert" | "warning" | "info" | "success";
 
 export interface ConfirmConfig<T = string> {
@@ -10,10 +12,12 @@ export interface ConfirmModalRef<T = string> {
 
 export interface ConfirmModalProps<T = string> {
   title: string;
-  description: string;
+  description: ReactNode | ((value: T) => ReactNode);
   mode?: ConfirmMode;
   showInput?: boolean;
   placeholder?: string;
+  // Texto que o usuário digita para confirmar; padrão: String(value).
+  getLabel?: (value: T) => string;
   cancelLabel?: string;
   confirmLabel?: string;
   onConfirm: (value: T) => void | Promise<void>;

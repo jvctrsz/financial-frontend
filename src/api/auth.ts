@@ -1,5 +1,6 @@
 import type { LoginFormValues } from "@/pages/Login/utils/types";
 import type { RegisterFormValues } from "@/pages/Register/utils/types";
+import type { CurrentUser } from "@/types/api";
 import axios from "axios";
 
 const baseUrl = import.meta.env.VITE_API_URL;
@@ -19,21 +20,11 @@ export const login = async (payload: LoginFormValues) => {
   return data;
 };
 
+// O register não emite tokens; quem chama faz login em seguida.
 export const register = async (payload: RegisterFormValues) => {
-  const { data } = await axios.post<AccessToken>(
+  const { data } = await axios.post<CurrentUser>(
     `${baseUrl}/auth/register`,
     payload,
-    {
-      withCredentials: true,
-    },
-  );
-  return data;
-};
-
-export const refreshAccessToken = async () => {
-  const { data } = await axios.post<AccessToken>(
-    `${baseUrl}/auth/refresh`,
-    undefined,
     {
       withCredentials: true,
     },
