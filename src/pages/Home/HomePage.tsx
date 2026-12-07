@@ -82,7 +82,7 @@ const HomePage = () => {
         transactions={transactions}
       />
       <AutoModal ref={addModalRef}>
-        <AddTransaction mutate={mutate} />
+        <AddTransaction />
       </AutoModal>
     </Panel>
   );

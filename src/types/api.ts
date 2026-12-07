@@ -18,8 +18,10 @@ export interface Category {
   updatedAt: string;
 }
 
-export interface CategoryTreeNode extends Category {
-  children: Category[];
+export interface CategoryTreeNode {
+  id: string;
+  name: string;
+  children: Pick<Category, "id" | "name">[];
 }
 
 export interface Salary {

@@ -1,4 +1,5 @@
 import useSWR from "swr";
+import { keys } from "@/api/keys";
 import { type BalanceReport, type Transaction } from "@/types/api";
 
 export const useTransactions = () => {
@@ -6,7 +7,7 @@ export const useTransactions = () => {
     data: balanceReport,
     error: balanceError,
     isLoading: isBalanceLoading,
-  } = useSWR<BalanceReport>("/reports/balance");
+  } = useSWR<BalanceReport>(keys.balance);
 
   const periodId = balanceReport?.periodId ?? null;
 
@@ -16,7 +17,7 @@ export const useTransactions = () => {
     isLoading: isTransactionsLoading,
     mutate,
   } = useSWR<Transaction[]>(
-    periodId ? `/transactions?periodId=${periodId}` : null,
+    periodId ? keys.transactions(periodId) : null,
   );
 
   return {

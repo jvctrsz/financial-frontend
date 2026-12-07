@@ -10,6 +10,7 @@ import { router } from "../src/routes";
 import { TEST_API_URL } from "./constants";
 import { apiRequests, server } from "./mocks/server";
 import { getMockResponse } from "./mocks/responses";
+import { positiveBalance, transactions } from "./fixtures/financial";
 
 const renderRoute = async (path: string) => {
   await act(() => router.navigate(path));
@@ -123,6 +124,41 @@ describe("rotas autenticadas com API simulada", () => {
     expect(
       main.queryByText("Compra parcelada de teste"),
     ).not.toBeInTheDocument();
+  });
+
+  it("atualiza o saldo da Home depois de criar uma transação", async () => {
+    let created = false;
+    server.use(
+      http.post(`${TEST_API_URL}/transactions`, () => {
+        created = true;
+        return HttpResponse.json(transactions[0]);
+      }),
+      http.get(`${TEST_API_URL}/reports/balance`, () =>
+        HttpResponse.json({
+          ...positiveBalance,
+          available: created ? 1900 : 2000,
+        }),
+      ),
+    );
+    const user = userEvent.setup();
+    await renderRoute("/");
+    const main = within(await screen.findByRole("main"));
+    expect(await main.findByText(/2\.000,00/)).toBeVisible();
+
+    await user.click(main.getByRole("button", { name: /Novo lançamento/ }));
+    const dialog = within(await screen.findByRole("dialog"));
+    await user.type(dialog.getByLabelText(/^Valor/), "100");
+    await user.type(dialog.getByLabelText(/^Descrição/), "Mercado");
+    await user.click(dialog.getByLabelText(/^Categoria/));
+    await user.click(
+      await screen.findByRole("option", {
+        name: "Grupo de teste / Categoria de teste",
+      }),
+    );
+    await user.click(dialog.getByRole("button", { name: "Salvar" }));
+
+    expect(await main.findByText(/1\.900,00/)).toBeVisible();
+    expect(created).toBe(true);
   });
 
   it("navega da Home para Transações pelo link existente", async () => {

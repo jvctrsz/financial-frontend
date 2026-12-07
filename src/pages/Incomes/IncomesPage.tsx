@@ -1,3 +1,4 @@
+import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
 import { useRef, useState } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
@@ -15,6 +16,7 @@ import {
 } from "./utils/functions";
 
 const IncomesPage = () => {
+  const revalidateFinance = useRevalidateFinance();
   const addModalRef = useRef<AutoModalRef>(null);
   const confirmRef = useRef<ConfirmModalRef<string>>(null);
   const [selectedDate, setSelectedDate] = useState(getCurrentReferenceDate);
@@ -34,7 +36,7 @@ const IncomesPage = () => {
     try {
       await deleteIncome(income.id);
       toast.success("Entrada removida com sucesso.");
-      await mutate();
+      await revalidateFinance();
     } catch (error) {
       treatGenericError(error);
     }
@@ -84,7 +86,7 @@ const IncomesPage = () => {
           />
         ))}
       <AutoModal ref={addModalRef}>
-        <AddIncome mutate={mutate} />
+        <AddIncome />
       </AutoModal>
       <ConfirmModal
         ref={confirmRef}

@@ -1,3 +1,4 @@
+import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
 import { number, object, string } from "yup";
@@ -15,11 +16,8 @@ import { getCurrentReferenceDate } from "@/utils/date";
 import InstallmentExpenseFields from "./InstallmentExpenseFields";
 import { type InstallmentExpenseFormValues } from "./types";
 
-interface AddInstallmentExpenseProps {
-  mutate: () => Promise<unknown>;
-}
-
-const AddInstallmentExpense = ({ mutate }: AddInstallmentExpenseProps) => {
+const AddInstallmentExpense = () => {
+  const revalidateFinance = useRevalidateFinance();
   const { hide } = useAutoModal();
 
   const initialValues: InstallmentExpenseFormValues = {
@@ -71,7 +69,7 @@ const AddInstallmentExpense = ({ mutate }: AddInstallmentExpenseProps) => {
         }),
       });
       toast.success("Gasto parcelado cadastrado com sucesso.");
-      await mutate();
+      await revalidateFinance();
       hide();
     } catch (error) {
       treatGenericError(error);

@@ -19,8 +19,8 @@ export const cards: Card[] = [
 ];
 
 export const categories: CategoryTreeNode[] = [
-  { id: "00000000-0000-4000-8000-000000000020", userId, name: "Grupo de teste", parentId: null, deletedAt: null, createdAt, updatedAt: createdAt, children: [
-    { id: "00000000-0000-4000-8000-000000000021", userId, name: "Categoria de teste", parentId: "00000000-0000-4000-8000-000000000020", deletedAt: null, createdAt, updatedAt: createdAt },
+  { id: "00000000-0000-4000-8000-000000000020", name: "Grupo de teste", children: [
+    { id: "00000000-0000-4000-8000-000000000021", name: "Categoria de teste" },
   ] },
 ];
 

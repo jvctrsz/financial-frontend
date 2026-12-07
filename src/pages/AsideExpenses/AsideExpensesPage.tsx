@@ -1,3 +1,4 @@
+import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
 import { useRef } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
@@ -11,6 +12,7 @@ import AddAsideExpense from "./AddAsideExpense";
 import AsideExpenseRow from "./AsideExpenseRow";
 
 const AsideExpensesPage = () => {
+  const revalidateFinance = useRevalidateFinance();
   const addModalRef = useRef<AutoModalRef>(null);
   const finishConfirmRef = useRef<ConfirmModalRef<string>>(null);
   const removeConfirmRef = useRef<ConfirmModalRef<string>>(null);
@@ -25,7 +27,7 @@ const AsideExpensesPage = () => {
     try {
       await finishAsideExpense(asideExpenseId);
       toast.success("Recorrência finalizada com sucesso.");
-      await mutate();
+      await revalidateFinance();
     } catch (error) {
       treatGenericError(error);
     }
@@ -41,7 +43,7 @@ const AsideExpensesPage = () => {
     try {
       await deleteAsideExpense(asideExpense.id);
       toast.success("Gasto à parte removido com sucesso.");
-      await mutate();
+      await revalidateFinance();
     } catch (error) {
       treatGenericError(error);
     }
@@ -79,7 +81,7 @@ const AsideExpensesPage = () => {
           />
         ))}
       <AutoModal ref={addModalRef}>
-        <AddAsideExpense mutate={mutate} />
+        <AddAsideExpense />
       </AutoModal>
       <ConfirmModal
         ref={finishConfirmRef}

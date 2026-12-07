@@ -1,3 +1,4 @@
+import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
 import { boolean, object, string } from "yup";
@@ -16,11 +17,8 @@ import {
   normalizeReferenceMonth,
 } from "./utils/functions";
 
-interface AddIncomeProps {
-  mutate: () => Promise<unknown>;
-}
-
-const AddIncome = ({ mutate }: AddIncomeProps) => {
+const AddIncome = () => {
+  const revalidateFinance = useRevalidateFinance();
   const { hide } = useAutoModal();
 
   const initialValues: IncomeFormValues = {
@@ -49,7 +47,7 @@ const AddIncome = ({ mutate }: AddIncomeProps) => {
         includeInBalance: values.includeInBalance,
       });
       toast.success("Entrada cadastrada com sucesso.");
-      await mutate();
+      await revalidateFinance();
       hide();
     } catch (error) {
       treatGenericError(error);

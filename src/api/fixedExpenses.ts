@@ -11,11 +11,6 @@ export const createFixedExpense = async (
   return data;
 };
 
-export const listFixedExpenses = async () => {
-  const { data } = await api.get<FixedExpense[]>("/fixed-expenses");
-  return data;
-};
-
 export const deleteFixedExpense = async (id: string) => {
   const { data } = await api.delete<FixedExpense>(`/fixed-expenses/${id}`);
   return data;
