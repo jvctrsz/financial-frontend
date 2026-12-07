@@ -15,6 +15,9 @@ beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
 beforeEach(() => {
   apiRequests.length = 0;
   apiFailures.length = 0;
+  // Fixtures são de setembro/2026; sem data fixa as telas pedem o mês real.
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-09-15T16:00:00-04:00"));
   jotaiStore.set(accessTokenAtom, null);
   jotaiStore.set(authStatusAtom, "loading");
   vi.spyOn(console, "error").mockImplementation(() => {});
@@ -22,6 +25,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   server.resetHandlers();
   try {
     expect(apiFailures).toEqual([]);
