@@ -1,5 +1,6 @@
+import { parseMoney } from "@/utils/currency";
+import { todaySaoPaulo } from "@/utils/date";
 import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
-import { format } from "date-fns";
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
 import { mixed, object, string } from "yup";
@@ -23,7 +24,7 @@ const AddTransaction = () => {
     type: "DEBIT",
     amount: "",
     description: "",
-    transactionDate: format(new Date(), "yyyy-MM-dd"),
+    transactionDate: todaySaoPaulo(),
     categoryId: "",
     cardId: "",
   };
@@ -46,7 +47,7 @@ const AddTransaction = () => {
     try {
       await createTransaction({
         type: values.type,
-        amount: Number(values.amount),
+        amount: parseMoney(values.amount),
         description: values.description,
         transactionDate: values.transactionDate,
         categoryId: values.categoryId,

@@ -1,6 +1,6 @@
 import { Provider } from "jotai";
 import { SWRConfig } from "swr";
-import { act, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { delay, http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
@@ -263,5 +263,36 @@ describe("sessão e exclusões", () => {
 
     await userEv.click(dialog.getByRole("button", { name: "Excluir" }));
     await waitFor(() => expect(deletedIds).toEqual(["child-b", "child-b"]));
+  });
+});
+
+describe("formulários", () => {
+  it("envia gasto fixo com fim como primeiro dia do mês e valor em pt-BR", async () => {
+    let body: Record<string, unknown> | undefined;
+    server.use(
+      http.get(`${TEST_API_URL}/fixed-expenses`, () => HttpResponse.json([])),
+      http.post(`${TEST_API_URL}/fixed-expenses`, async ({ request }) => {
+        body = (await request.json()) as Record<string, unknown>;
+        return HttpResponse.json({}, { status: 201 });
+      }),
+    );
+    const userEv = userEvent.setup();
+    await renderRoute("/gastos-fixos");
+    await userEv.click(await screen.findByRole("button", { name: /Novo gasto/ }));
+    const dialog = within(await screen.findByRole("dialog"));
+    await userEv.type(dialog.getByLabelText(/^Nome/), "Aluguel");
+    await userEv.type(dialog.getByLabelText(/^Valor/), "1.234,56");
+    await userEv.type(dialog.getByLabelText(/^Dia da cobrança/), "17");
+    await userEv.click(dialog.getByLabelText(/^Categoria/));
+    await userEv.click(
+      await screen.findByRole("option", { name: "Grupo de teste / Categoria de teste" }),
+    );
+    fireEvent.change(dialog.getByLabelText(/^Até quando/), {
+      target: { value: "2027-03" },
+    });
+    await userEv.click(dialog.getByRole("button", { name: "Salvar" }));
+
+    await waitFor(() => expect(body).toBeDefined());
+    expect(body).toMatchObject({ amount: 1234.56, endMonth: "2027-03-01", chargeDay: 17 });
   });
 });

@@ -30,10 +30,8 @@ const TransactionFields = () => {
       <Input
         name="amount"
         label="Valor"
-        type="number"
-        min={0}
-        step="0.01"
-        placeholder="Ex: 120.50"
+        inputMode="decimal"
+        placeholder="Ex: 120,50"
         value={values.amount}
         onChange={handleChange}
         error={touched.amount ? errors.amount : undefined}

@@ -21,10 +21,8 @@ const IncomeFields = () => {
       <Input
         name="amount"
         label="Valor"
-        type="number"
-        min={0}
-        step="0.01"
-        placeholder="Ex: 850.00"
+        inputMode="decimal"
+        placeholder="Ex: 850,00"
         value={values.amount}
         onChange={handleChange}
         error={touched.amount ? errors.amount : undefined}
@@ -32,7 +30,7 @@ const IncomeFields = () => {
       <Input
         name="month"
         label="Mês"
-        type="date"
+        type="month"
         value={values.month}
         onChange={handleChange}
         error={touched.month ? errors.month : undefined}

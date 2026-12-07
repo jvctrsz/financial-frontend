@@ -5,14 +5,12 @@ import { useBillingReport } from "@/hooks/useBillingReport";
 
 interface BillingReportTabProps {
   month: string;
-  selectedDate: string;
-  onSelectedDateChange: (date: string) => void;
+  onMonthChange: (month: string) => void;
 }
 
 const BillingReportTab = ({
   month,
-  selectedDate,
-  onSelectedDateChange,
+  onMonthChange,
 }: BillingReportTabProps) => {
   const { data: report, error, isLoading, mutate } = useBillingReport(month);
 
@@ -24,9 +22,11 @@ const BillingReportTab = ({
         <Input
           name="billing-month"
           label="Mês da fatura"
-          type="date"
-          value={selectedDate}
-          onChange={(event) => onSelectedDateChange(event.target.value)}
+          type="month"
+          value={month}
+          onChange={(event) =>
+            event.target.value && onMonthChange(event.target.value)
+          }
         />
       }
       isLoading={isLoading}

@@ -34,9 +34,7 @@ const FixedExpenseFields = () => {
       <Input
         name="amount"
         label="Valor"
-        type="number"
-        min={0}
-        step="0.01"
+        inputMode="decimal"
         placeholder="Ex: 1200"
         value={values.amount}
         onChange={handleChange}
@@ -94,7 +92,7 @@ const FixedExpenseFields = () => {
       <Input
         name="endMonth"
         label="Até quando"
-        type="date"
+        type="month"
         value={values.endMonth}
         onChange={handleChange}
         error={touched.endMonth ? errors.endMonth : undefined}

@@ -1,3 +1,4 @@
+import { parseMoney } from "./currency";
 import { number, string } from "yup";
 
 export const MAX_MONEY_AMOUNT = 9_999_999_999.99;
@@ -10,8 +11,17 @@ export const MAX_INSTALLMENTS = 72;
 const hasAtMostTwoDecimals = (value?: number) =>
   value === undefined || Math.abs(value * 100 - Math.round(value * 100)) < 1e-6;
 
+// Campos de valor são texto (vírgula pt-BR); "" fica vazio para cair no "obrigatório".
+const toMoneyNumber = (_: unknown, original: unknown) =>
+  typeof original === "string"
+    ? original.trim()
+      ? parseMoney(original)
+      : undefined
+    : original;
+
 export const positiveAmountSchema = () =>
   number()
+    .transform(toMoneyNumber)
     .typeError("deve ser um número.")
     .required("é um campo obrigatório.")
     .moreThan(0, "deve ser maior que 0.")

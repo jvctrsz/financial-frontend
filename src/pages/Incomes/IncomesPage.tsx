@@ -9,17 +9,13 @@ import { type ConfirmModalRef } from "@/components/ui/ConfirmModal/types";
 import { useIncomes } from "@/hooks/useIncomes";
 import AddIncome from "./AddIncome";
 import IncomeRow from "./IncomeRow";
-import {
-  getCurrentReferenceDate,
-  getReferenceMonthQuery,
-} from "./utils/functions";
+import { currentMonthSaoPaulo } from "@/utils/date";
 
 const IncomesPage = () => {
   const revalidateFinance = useRevalidateFinance();
   const addModalRef = useRef<AutoModalRef>(null);
   const confirmRef = useRef<ConfirmModalRef<string>>(null);
-  const [selectedDate, setSelectedDate] = useState(getCurrentReferenceDate);
-  const selectedMonth = getReferenceMonthQuery(selectedDate);
+  const [selectedMonth, setSelectedMonth] = useState(currentMonthSaoPaulo);
   const {
     data: incomes = [],
     error,
@@ -46,9 +42,11 @@ const IncomesPage = () => {
           <Input
             name="income-month"
             label="Mês"
-            type="date"
-            value={selectedDate}
-            onChange={(event) => setSelectedDate(event.target.value)}
+            type="month"
+            value={selectedMonth}
+            onChange={(event) =>
+              event.target.value && setSelectedMonth(event.target.value)
+            }
           />
           <Button
             type="button"

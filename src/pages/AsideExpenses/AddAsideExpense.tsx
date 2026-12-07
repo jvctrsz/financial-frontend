@@ -1,3 +1,5 @@
+import { parseMoney } from "@/utils/currency";
+import { monthToApi } from "@/utils/date";
 import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
@@ -51,11 +53,11 @@ const AddAsideExpense = () => {
     try {
       await createAsideExpense({
         description: values.description,
-        amount: Number(values.amount),
-        startMonth: values.startMonth,
+        amount: parseMoney(values.amount),
+        startMonth: monthToApi(values.startMonth),
         recurrent: values.recurrent,
         ...(values.recurrent &&
-          values.endMonth && { endMonth: values.endMonth }),
+          values.endMonth && { endMonth: monthToApi(values.endMonth) }),
       });
       toast.success("Gasto à parte cadastrado com sucesso.");
       await revalidateFinance();

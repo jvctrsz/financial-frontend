@@ -21,4 +21,5 @@ export interface ConfirmModalProps<T = string> {
   cancelLabel?: string;
   confirmLabel?: string;
   onConfirm: (value: T) => void | Promise<void>;
+  children?: ReactNode;
 }

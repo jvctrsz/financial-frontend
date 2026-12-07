@@ -26,10 +26,8 @@ const AsideExpenseFields = () => {
       <Input
         name="amount"
         label="Valor"
-        type="number"
-        min={0}
-        step="0.01"
-        placeholder="Ex: 500.00"
+        inputMode="decimal"
+        placeholder="Ex: 500,00"
         value={values.amount}
         onChange={handleChange}
         error={touched.amount ? errors.amount : undefined}
@@ -37,7 +35,7 @@ const AsideExpenseFields = () => {
       <Input
         name="startMonth"
         label="Início"
-        type="date"
+        type="month"
         value={values.startMonth}
         onChange={handleChange}
         error={touched.startMonth ? errors.startMonth : undefined}
@@ -72,7 +70,7 @@ const AsideExpenseFields = () => {
         <Input
           name="endMonth"
           label="Até quando"
-          type="date"
+          type="month"
           value={values.endMonth}
           onChange={handleChange}
           error={touched.endMonth ? errors.endMonth : undefined}

@@ -1,3 +1,4 @@
+import { parseMoney } from "@/utils/currency";
 import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
@@ -12,10 +13,7 @@ import { Button, CloseButton, Panel, useAutoModal } from "@/components/ui";
 import treatGenericError from "@/utils/treatGenericError";
 import IncomeFields from "./IncomeFields";
 import { type IncomeFormValues } from "./types";
-import {
-  getCurrentReferenceDate,
-  normalizeReferenceMonth,
-} from "./utils/functions";
+import { currentMonthSaoPaulo, monthToApi } from "@/utils/date";
 
 const AddIncome = () => {
   const revalidateFinance = useRevalidateFinance();
@@ -24,7 +22,7 @@ const AddIncome = () => {
   const initialValues: IncomeFormValues = {
     description: "",
     amount: "",
-    month: getCurrentReferenceDate(),
+    month: currentMonthSaoPaulo(),
     includeInBalance: false,
   };
 
@@ -42,8 +40,8 @@ const AddIncome = () => {
     try {
       await createIncome({
         description: values.description,
-        amount: Number(values.amount),
-        month: normalizeReferenceMonth(values.month),
+        amount: parseMoney(values.amount),
+        month: monthToApi(values.month),
         includeInBalance: values.includeInBalance,
       });
       toast.success("Entrada cadastrada com sucesso.");
