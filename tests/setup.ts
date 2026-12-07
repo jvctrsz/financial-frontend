@@ -11,6 +11,20 @@ import "../src/pages/Cards/CardsPage";
 
 configure({ asyncUtilTimeout: 5000 });
 
+// jsdom não implementa estas APIs; HeadlessUI (Listbox) e react-hot-toast usam.
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
+window.matchMedia ??= (query: string) =>
+  ({
+    matches: false,
+    media: query,
+    addEventListener() {},
+    removeEventListener() {},
+  }) as unknown as MediaQueryList;
+
 beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
 beforeEach(() => {
   apiRequests.length = 0;

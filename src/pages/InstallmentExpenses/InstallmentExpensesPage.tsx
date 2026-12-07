@@ -1,3 +1,4 @@
+import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
 import { useRef } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
@@ -11,6 +12,7 @@ import AddInstallmentExpense from "./AddInstallmentExpense";
 import InstallmentExpenseRow from "./InstallmentExpenseRow";
 
 const InstallmentExpensesPage = () => {
+  const revalidateFinance = useRevalidateFinance();
   const addModalRef = useRef<AutoModalRef>(null);
   const confirmRef = useRef<ConfirmModalRef<string>>(null);
   const {
@@ -30,7 +32,7 @@ const InstallmentExpensesPage = () => {
     try {
       await deleteInstallmentExpense(installmentExpense.id);
       toast.success("Gasto parcelado excluído com sucesso.");
-      await mutate();
+      await revalidateFinance();
     } catch (error) {
       treatGenericError(error);
     }
@@ -67,7 +69,7 @@ const InstallmentExpensesPage = () => {
           />
         ))}
       <AutoModal ref={addModalRef}>
-        <AddInstallmentExpense mutate={mutate} />
+        <AddInstallmentExpense />
       </AutoModal>
       <ConfirmModal
         ref={confirmRef}

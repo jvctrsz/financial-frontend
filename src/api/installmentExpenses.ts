@@ -25,13 +25,6 @@ export const createInstallmentExpense = async (
   return data;
 };
 
-export const getInstallmentExpenses = async () => {
-  const { data } = await api.get<InstallmentExpense[]>(
-    "/installment-expenses",
-  );
-  return data;
-};
-
 export const deleteInstallmentExpense = async (id: string) => {
   const { data } = await api.delete<InstallmentExpense>(
     `/installment-expenses/${id}`,

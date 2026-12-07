@@ -1,3 +1,4 @@
+import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
 import { mixed, number, object, string } from "yup";
@@ -11,11 +12,8 @@ import {
   type FixedExpensePaymentMethod,
 } from "./types";
 
-interface AddFixedExpenseProps {
-  mutate: () => Promise<unknown>;
-}
-
-const AddFixedExpense = ({ mutate }: AddFixedExpenseProps) => {
+const AddFixedExpense = () => {
+  const revalidateFinance = useRevalidateFinance();
   const { hide } = useAutoModal();
 
   const initialValues: FixedExpenseFormValues = {
@@ -67,7 +65,7 @@ const AddFixedExpense = ({ mutate }: AddFixedExpenseProps) => {
         startInCurrentPeriod: values.startInCurrentPeriod,
       });
       toast.success("Gasto fixo cadastrado com sucesso.");
-      await mutate();
+      await revalidateFinance();
       hide();
     } catch (error) {
       treatGenericError(error);

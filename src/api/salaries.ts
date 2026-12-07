@@ -14,16 +14,6 @@ export const createSalary = async (payload: SalaryPayload) => {
   return data;
 };
 
-export const getSalaries = async () => {
-  const { data } = await api.get<Salary[]>("/salaries");
-  return data;
-};
-
-export const getCurrentSalary = async () => {
-  const { data } = await api.get<Salary>("/salaries/current");
-  return data;
-};
-
 export const deleteSalary = async (id: string) => {
   const { data } = await api.delete<Salary>(`/salaries/${id}`);
   return data;

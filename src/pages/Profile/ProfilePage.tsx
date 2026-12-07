@@ -1,3 +1,4 @@
+import treatGenericError from "@/utils/treatGenericError";
 import { Form, Formik, type FormikHelpers } from "formik";
 import { object, string } from "yup";
 import {
@@ -82,8 +83,8 @@ const ProfilePage = () => {
       await setFieldValue("password", "", false);
       await setFieldValue("currentPassword", "", false);
       toast.success("Perfil atualizado com sucesso.");
-    } catch {
-      return;
+    } catch (error) {
+      treatGenericError(error);
     } finally {
       setSubmitting(false);
     }

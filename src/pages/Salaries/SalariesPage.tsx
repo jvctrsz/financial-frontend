@@ -1,3 +1,4 @@
+import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
 import { useRef } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
@@ -12,6 +13,7 @@ import SalaryRow from "./SalaryRow";
 import { getCurrentSalary } from "./utils/functions";
 
 const SalariesPage = () => {
+  const revalidateFinance = useRevalidateFinance();
   const addSalaryRef = useRef<AutoModalRef>(null);
   const confirmRef = useRef<ConfirmModalRef<string>>(null);
   const { data: salaries = [], error, isLoading, mutate } = useSalaries();
@@ -25,7 +27,7 @@ const SalariesPage = () => {
     try {
       await deleteSalary(salary.id);
       toast.success("Salário excluído com sucesso.");
-      await mutate();
+      await revalidateFinance();
     } catch (error) {
       treatGenericError(error);
     }
@@ -64,7 +66,7 @@ const SalariesPage = () => {
         ))}
 
       <AutoModal ref={addSalaryRef}>
-        <AddSalary mutate={mutate} />
+        <AddSalary />
       </AutoModal>
       <ConfirmModal
         ref={confirmRef}

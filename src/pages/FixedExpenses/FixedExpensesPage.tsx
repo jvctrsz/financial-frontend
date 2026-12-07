@@ -1,3 +1,4 @@
+import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
 import { useRef } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
@@ -14,6 +15,7 @@ import FixedExpenseRow from "./FixedExpenseRow";
 import { getTransactionByFixedExpenseId } from "./utils/functions";
 
 const FixedExpensesPage = () => {
+  const revalidateFinance = useRevalidateFinance();
   const addModalRef = useRef<AutoModalRef>(null);
   const payConfirmRef = useRef<ConfirmModalRef<string>>(null);
   const removeConfirmRef = useRef<ConfirmModalRef<string>>(null);
@@ -41,7 +43,7 @@ const FixedExpensesPage = () => {
     try {
       await payTransaction(currentTransaction.id);
       toast.success("Gasto fixo marcado como pago.");
-      await mutateTransactions();
+      await revalidateFinance();
     } catch (error) {
       treatGenericError(error);
     }
@@ -57,8 +59,7 @@ const FixedExpensesPage = () => {
     try {
       await deleteFixedExpense(fixedExpense.id);
       toast.success("Gasto fixo excluído com sucesso.");
-      await mutate();
-      await mutateTransactions();
+      await revalidateFinance();
     } catch (error) {
       treatGenericError(error);
     }
@@ -100,7 +101,7 @@ const FixedExpensesPage = () => {
           />
         ))}
       <AutoModal ref={addModalRef}>
-        <AddFixedExpense mutate={mutate} />
+        <AddFixedExpense />
       </AutoModal>
       <ConfirmModal
         ref={payConfirmRef}

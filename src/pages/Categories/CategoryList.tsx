@@ -4,7 +4,7 @@ import CategoryRow from "./CategoryRow";
 interface CategoryListProps {
   categories: CategoryTreeNode[];
   onAddSubcategory: (category: CategoryTreeNode) => void;
-  onDelete: (category: Category) => void;
+  onDelete: (category: Pick<Category, "id" | "name">) => void;
 }
 
 const CategoryList = ({

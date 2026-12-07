@@ -6,11 +6,6 @@ export interface CardPayload {
   closingDay: number;
 }
 
-export const listCards = async () => {
-  const { data } = await api.get<Card[]>("/cards");
-  return data;
-};
-
 export const createCard = async (payload: CardPayload) => {
   const { data } = await api.post<Card>("/cards", payload);
   return data;

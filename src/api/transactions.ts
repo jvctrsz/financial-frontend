@@ -15,13 +15,6 @@ export const createTransaction = async (payload: TransactionPayload) => {
   return data;
 };
 
-export const getTransactionsByPeriod = async (periodId: string) => {
-  const { data } = await api.get<Transaction[]>("/transactions", {
-    params: { periodId },
-  });
-  return data;
-};
-
 export const payTransaction = async (id: string) => {
   const { data } = await api.patch<Transaction>(`/transactions/${id}/pay`);
   return data;

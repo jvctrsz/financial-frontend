@@ -1,3 +1,4 @@
+import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
 import { boolean, object, string } from "yup";
@@ -12,11 +13,8 @@ import treatGenericError from "@/utils/treatGenericError";
 import AsideExpenseFields from "./AsideExpenseFields";
 import { type AsideExpenseFormValues } from "./types";
 
-interface AddAsideExpenseProps {
-  mutate: () => Promise<unknown>;
-}
-
-const AddAsideExpense = ({ mutate }: AddAsideExpenseProps) => {
+const AddAsideExpense = () => {
+  const revalidateFinance = useRevalidateFinance();
   const { hide } = useAutoModal();
 
   const initialValues: AsideExpenseFormValues = {
@@ -60,7 +58,7 @@ const AddAsideExpense = ({ mutate }: AddAsideExpenseProps) => {
           values.endMonth && { endMonth: values.endMonth }),
       });
       toast.success("Gasto à parte cadastrado com sucesso.");
-      await mutate();
+      await revalidateFinance();
       hide();
     } catch (error) {
       treatGenericError(error);

@@ -73,7 +73,7 @@ const CategoriesPage = () => {
         <CategoryList
           categories={categories}
           onAddSubcategory={handleAddSubcategory}
-          onDelete={(category: Category) =>
+          onDelete={(category: Pick<Category, "id" | "name">) =>
             confirmRef.current?.show(category.name)
           }
         />

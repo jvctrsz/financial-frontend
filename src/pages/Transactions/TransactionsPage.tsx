@@ -1,3 +1,4 @@
+import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
 import { useRef } from "react";
 import toast from "react-hot-toast";
 import { deleteTransaction } from "@/api/transactions";
@@ -17,6 +18,7 @@ import TransactionsGroup from "./components/TransactionsGroup/TransactionsGroup"
 import TransactionsSummary from "./components/TransactionsSummary/TransactionsSummary";
 
 const TransactionsPage = () => {
+  const revalidateFinance = useRevalidateFinance();
   const addModalRef = useRef<AutoModalRef>(null);
   const confirmRef = useRef<ConfirmModalRef<string>>(null);
   const { data: cards = [] } = useCards();
@@ -39,7 +41,7 @@ const TransactionsPage = () => {
     try {
       await deleteTransaction(transaction.id);
       toast.success("Transação excluída com sucesso.");
-      await mutate();
+      await revalidateFinance();
     } catch (requestError) {
       treatGenericError(requestError);
     }
@@ -101,7 +103,7 @@ const TransactionsPage = () => {
       )}
 
       <AutoModal ref={addModalRef}>
-        <AddTransaction mutate={mutate} />
+        <AddTransaction />
       </AutoModal>
       <ConfirmModal
         ref={confirmRef}

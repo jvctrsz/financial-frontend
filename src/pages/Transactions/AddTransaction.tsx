@@ -1,3 +1,4 @@
+import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
 import { format } from "date-fns";
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
@@ -14,11 +15,8 @@ import treatGenericError from "@/utils/treatGenericError";
 import TransactionFields from "./TransactionFields";
 import { type TransactionFormValues } from "./types";
 
-interface AddTransactionProps {
-  mutate: () => Promise<unknown>;
-}
-
-const AddTransaction = ({ mutate }: AddTransactionProps) => {
+const AddTransaction = () => {
+  const revalidateFinance = useRevalidateFinance();
   const { hide } = useAutoModal();
 
   const initialValues: TransactionFormValues = {
@@ -56,7 +54,7 @@ const AddTransaction = ({ mutate }: AddTransactionProps) => {
           values.type === "CREDIT" && values.cardId ? values.cardId : null,
       });
       toast.success("Transação cadastrada com sucesso.");
-      await mutate();
+      await revalidateFinance();
       hide();
     } catch (error) {
       treatGenericError(error);

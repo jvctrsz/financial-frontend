@@ -1,3 +1,4 @@
+import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
 import { Button, CloseButton, Panel, useAutoModal } from "@/components/ui";
@@ -9,11 +10,8 @@ import { normalizeCardPayload } from "./utils/functions";
 import { cardSchema } from "./utils/validation";
 import { type CardFormValues } from "./utils/types";
 
-interface EditCardsProps {
-  mutate: () => Promise<unknown>;
-}
-
-const EditCards = ({ mutate }: EditCardsProps) => {
+const EditCards = () => {
+  const revalidateFinance = useRevalidateFinance();
   const { data: card, hide } = useAutoModal<Card>();
 
   const initialValues: CardFormValues = {
@@ -33,7 +31,7 @@ const EditCards = ({ mutate }: EditCardsProps) => {
     try {
       await updateCard(card.id, normalizeCardPayload(values));
       toast.success("Cartão atualizado com sucesso.");
-      await mutate();
+      await revalidateFinance();
       hide();
     } catch (error) {
       treatGenericError(error);

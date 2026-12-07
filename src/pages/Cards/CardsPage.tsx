@@ -118,10 +118,10 @@ const CardsPage = () => {
       )}
 
       <AutoModal ref={addCardsRef}>
-        <AddCards mutate={mutate} />
+        <AddCards />
       </AutoModal>
       <AutoModal ref={editCardsRef}>
-        <EditCards mutate={mutate} />
+        <EditCards />
       </AutoModal>
       <ConfirmModal
         ref={confirmRef}

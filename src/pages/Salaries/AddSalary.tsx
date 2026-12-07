@@ -1,3 +1,4 @@
+import { useRevalidateFinance } from "@/hooks/useRevalidateFinance";
 import { Form, Formik, type FormikHelpers } from "formik";
 import toast from "react-hot-toast";
 import { object, string } from "yup";
@@ -8,11 +9,8 @@ import treatGenericError from "@/utils/treatGenericError";
 import SalaryFields from "./SalaryFields";
 import { type SalaryFormValues } from "./types";
 
-interface AddSalaryProps {
-  mutate: () => Promise<unknown>;
-}
-
-const AddSalary = ({ mutate }: AddSalaryProps) => {
+const AddSalary = () => {
+  const revalidateFinance = useRevalidateFinance();
   const { hide } = useAutoModal();
 
   const initialValues: SalaryFormValues = {
@@ -35,7 +33,7 @@ const AddSalary = ({ mutate }: AddSalaryProps) => {
         paidAt: values.paidAt,
       });
       toast.success("Salário cadastrado com sucesso.");
-      await mutate();
+      await revalidateFinance();
       hide();
     } catch (error) {
       treatGenericError(error);
